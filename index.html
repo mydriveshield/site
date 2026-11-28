@@ -3099,7 +3099,7 @@ async function staffSendLink(){
             }
           }
         }
-        const note = document.getElementById('pl-confirm-note'); if(note) note.style.display = 'block';
+        const note = document.getElementById('pl-confirm-note'); if(note){ if(dt.qsYes !== true) note.textContent = 'We filled in the details you gave us on the call. Please check them above. By ticking the box below you also confirm they are correct.'; note.style.display = 'block'; }
       }
       b.innerHTML = (d.mode==='partner' ? '<strong>Pay link '+d.ref+'</strong> for your customer '+esc2((d.customer||{}).first)+' '+esc2((d.customer||{}).last)+', valid until '+d.expires+'.<br>'
                                          : '<strong>Your quote '+d.ref+'</strong>'+(d.staffName ? ' from '+esc2(d.staffName) : '')+', valid until '+d.expires+'.<br>')
