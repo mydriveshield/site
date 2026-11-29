@@ -135,22 +135,33 @@ document.addEventListener('click', function(ev){
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span aria-current="page">Contact</span></nav>
     <h1>Contact MyDriveShield</h1>
-    <p>Questions about a price, a policy or a partnership? Here is how to reach us.</p>
+    <p>Choose the line that matches what you need, so you reach the right team first time.</p>
     <div class="hx-actions"><a href="/?start=warranty#quote" class="btn btn-primary btn-lg">See my price online</a></div>
   </div>
 </section>
 <div class="doc">
-<h2>Talk to us</h2>
-<table class="cmp">
-<tbody>
-<tr><th scope="row">Phone</th><td><a href="tel:0485007300">0485 007 300</a></td></tr>
-<tr><th scope="row">Email</th><td><a href="mailto:quotes@mydriveshield.com.au">quotes@mydriveshield.com.au</a></td></tr>
-<tr><th scope="row">Callback</th><td><a href="/#contact">Request a callback</a> and choose a time</td></tr>
-<tr><th scope="row">Post</th><td>PO Box 1666, Potts Point NSW 1335</td></tr>
-</tbody></table>
-<div class="note"><p><b>Need to claim?</b> Claims go to Integrity Car Care, not to us: <a href="tel:0391206666">03 9120 6666</a> or <a href="mailto:claims@integritywarranty.com.au">claims@integritywarranty.com.au</a>. Call before any repair starts.</p></div>
-<h2>Roadside help</h2>
-<p>If you've broken down, call the 24-hour roadside line on your membership confirmation: <a href="tel:1800422772">1800 422 772</a>. Our sales line isn't an emergency line.</p>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="t-road" viewBox="0 0 24 24"><path d="M3 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /> <path d="M15 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /> <path d="M7 18h8m4 0h2v-6a5 5 0 0 0 -5 -5h-1l1.5 5h4.5" /> <path d="M12 18v-11h3" /> <path d="M3 17v-5h9" /> <path d="M4 12v-6l18 -3v2" /> <path d="M8 12v-4l-4 -2" /></symbol>
+<symbol id="i-claims" viewBox="0 0 24 24"><path d="M11.46 20.846a12 12 0 0 1 -7.96 -14.846a12 12 0 0 0 8.5 -3a12 12 0 0 0 8.5 3a12 12 0 0 1 -.09 7.06" /> <path d="M15 19l2 2l4 -4" /></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10" /> <path d="M3 7l9 6l9 -6" /></symbol>
+<symbol id="i-callback" viewBox="0 0 24 24"><path d="M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2" /> <path d="M15 9l5 -5" /> <path d="M15 5l0 4l4 0" /></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2" /></symbol>
+<symbol id="t-car" viewBox="0 0 24 24"><path d="M5 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /> <path d="M15 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /> <path d="M5 17h-2v-6l2 -5h9l4 5h1a2 2 0 0 1 2 2v4h-2m-4 0h-6m-6 -6h15m-6 0v-5" /></symbol>
+</defs></svg>
+<!-- Icons: Tabler Icons (MIT licence), tabler.io/icons -->
+<h2>Already a customer</h2>
+<div class="contact-grid">
+<div class="cc"><span class="ci"><svg aria-hidden="true"><use href="#t-road"/></svg></span><div class="ct"><h3>Broken down?</h3><a href="tel:1800422772">1800 422 772</a><p>24-hour roadside line (Extended Dealer Services), for roadside members. The number is also on your membership confirmation.</p></div></div>
+<div class="cc"><span class="ci"><svg aria-hidden="true"><use href="#i-claims"/></svg></span><div class="ct"><h3>Making a warranty claim?</h3><a href="tel:0391206666">03 9120 6666</a><p>Integrity Car Care, Monday to Friday 9am to 5pm AEST, or <a href="mailto:claims@integritywarranty.com.au" style="display:inline;font-size:inherit!important;font-weight:600">claims@integritywarranty.com.au</a>. Call before any repair work starts.</p></div></div>
+</div>
+<h2>New quotes and questions about buying</h2>
+<div class="contact-grid">
+<div class="cc"><span class="ci"><svg aria-hidden="true"><use href="#t-car"/></svg></span><div class="ct"><h3>Get a price</h3><a href="/?start=warranty#quote">See my price online</a><p>About two minutes. No contact details needed to see it.</p></div></div>
+<div class="cc"><span class="ci"><svg aria-hidden="true"><use href="#i-callback"/></svg></span><div class="ct"><h3>Request a callback</h3><a href="/?callback=contact#quote">We call you within 1 business day</a></div></div>
+<div class="cc"><span class="ci"><svg aria-hidden="true"><use href="#i-mail"/></svg></span><div class="ct"><h3>Email us</h3><a href="mailto:quotes@mydriveshield.com.au">quotes@mydriveshield.com.au</a></div></div>
+<div class="cc"><span class="ci"><svg aria-hidden="true"><use href="#i-phone"/></svg></span><div class="ct"><h3>Phone</h3><a href="tel:0485007300">0485 007 300</a><p>Sales and enquiries, office hours Monday to Friday. Not an emergency or claims line.</p></div></div>
+</div>
+<p style="color:var(--muted);font-size:14.5px;margin-top:14px">Post: PO Box 1666, Potts Point NSW 1335</p>
 <h2>Dealers, brokers and workshops</h2>
 <p>Refer customers and earn commission through the <a href="/partners">partner program</a>.</p>
 <h2>Complaints</h2>
