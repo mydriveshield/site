@@ -505,6 +505,11 @@
   .hx-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
   .btn-light{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.55);backdrop-filter:blur(4px)}
   .btn-light:hover{background:#fff;color:var(--navy);transform:translateY(-2px)}
+  .hq{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;margin-top:20px;background:#fff;color:var(--navy);border-radius:14px;padding:14px;max-width:540px}
+  .hq label{display:block;font-size:12px;font-weight:700;margin-bottom:4px}
+  .hq select,.hq input{width:100%;font:inherit;font-size:16px;padding:10px;border:1.5px solid #CBD5E1;border-radius:9px;background:#fff;color:inherit;min-height:44px}
+  .hq .btn{align-self:end;justify-content:center;width:100%}
+  .hx-alt{margin-top:14px;font-size:14.5px}.hx-alt a{color:#fff;text-decoration:underline}
   .hx-note{margin-top:16px;font-size:13.5px;color:#CBD5E1}
   .hx-ctrl{position:absolute;right:20px;bottom:18px;display:flex;gap:8px;align-items:center;z-index:2}
   .hx-ctrl button{background:rgba(7,22,44,.6);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;height:36px;min-width:36px;padding:0 12px;font:600 13px Inter,sans-serif;cursor:pointer}
@@ -602,7 +607,7 @@
   .ferr{color:#B91C1C;font-size:13.5px;font-weight:600;margin-top:6px}
   .ferr a{color:#B91C1C;text-decoration:underline}
   [aria-invalid="true"]{border-color:#DC2626!important;box-shadow:0 0 0 3px rgba(220,38,38,.15)!important}
-.guides{list-style:none;padding:0;margin:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}.guides li{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:14px 16px;line-height:1.45}.guides a{font-weight:600}
+.guides{list-style:none;padding:0;margin:0;display:grid;gap:4px 24px;grid-template-columns:1fr 1fr}.guides li{padding:8px 0;line-height:1.4;border-bottom:1px solid #e5e7eb}@media(max-width:560px){.guides{grid-template-columns:1fr 1fr;font-size:14px}.contact-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:12px!important}.contact-grid .cc{padding:16px 10px;min-width:0}.contact-grid .cc a,.contact-grid .cc p{overflow-wrap:anywhere;font-size:14px}.contact-grid .cc a[href^='tel']{white-space:nowrap;font-size:16px}.hq{padding:12px}}.guides a{font-weight:600}
 </style>
 <!-- Google tag (gtag.js): GA4 + Google Ads. Single loader, placed in <head> on every page. -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-HZMK5CPS6Z"></script>
@@ -723,49 +728,23 @@ document.addEventListener('click', function(ev){
       <source type="image/webp" srcset="/img/hero/hatchback-640.webp 640w, /img/hero/hatchback-960.webp 960w, /img/hero/hatchback-1440.webp 1440w, /img/hero/hatchback-1920.webp 1920w" sizes="100vw">
       <img src="/img/hero/hatchback-1920.jpg" alt="A blue hatchback parked beside a vineyard road at sunset" width="1920" height="1086" fetchpriority="high" decoding="async">
     </picture>
-    <picture class="hx-slide">
-      <source type="image/webp" srcset="/img/hero/porsche-640.webp 640w, /img/hero/porsche-960.webp 960w, /img/hero/porsche-1440.webp 1440w, /img/hero/porsche-1920.webp 1920w" sizes="100vw">
-      <img src="/img/hero/porsche-1920.jpg" alt="A dark blue Porsche 911 at a coastal lookout near the Twelve Apostles at sunset" width="1920" height="1086" loading="lazy" decoding="async">
-    </picture>
-    <picture class="hx-slide">
-      <source type="image/webp" srcset="/img/hero/landcruiser-640.webp 640w, /img/hero/landcruiser-960.webp 960w, /img/hero/landcruiser-1440.webp 1440w, /img/hero/landcruiser-1920.webp 1920w" sizes="100vw">
-      <img src="/img/hero/landcruiser-1920.jpg" alt="A silver Toyota LandCruiser on a beach track at sunset" width="1920" height="1086" loading="lazy" decoding="async">
-    </picture>
-    <picture class="hx-slide">
-      <source type="image/webp" srcset="/img/hero/tesla-640.webp 640w, /img/hero/tesla-960.webp 960w, /img/hero/tesla-1440.webp 1440w, /img/hero/tesla-1920.webp 1920w" sizes="100vw">
-      <img src="/img/hero/tesla-1920.jpg" alt="A white Tesla Model Y charging in a country town at sunset" width="1920" height="1086" loading="lazy" decoding="async">
-    </picture>
-    <picture class="hx-slide">
-      <source type="image/webp" srcset="/img/hero/maserati-640.webp 640w, /img/hero/maserati-960.webp 960w, /img/hero/maserati-1440.webp 1440w, /img/hero/maserati-1920.webp 1920w" sizes="100vw">
-      <img src="/img/hero/maserati-1920.jpg" alt="A burgundy Maserati Quattroporte on a vineyard road at sunset" width="1920" height="1086" loading="lazy" decoding="async">
-    </picture>
-    <picture class="hx-slide">
-      <source type="image/webp" srcset="/img/hero/mercedes-640.webp 640w, /img/hero/mercedes-960.webp 960w, /img/hero/mercedes-1440.webp 1440w, /img/hero/mercedes-1920.webp 1920w" sizes="100vw">
-      <img src="/img/hero/mercedes-1920.jpg" alt="A black Mercedes-Benz GLE on a country estate driveway at sunset" width="1920" height="1086" loading="lazy" decoding="async">
-    </picture>
-    <picture class="hx-slide">
-      <source type="image/webp" srcset="/img/hero/sedan-640.webp 640w, /img/hero/sedan-960.webp 960w, /img/hero/sedan-1440.webp 1440w, /img/hero/sedan-1920.webp 1920w" sizes="100vw">
-      <img src="/img/hero/sedan-1920.jpg" alt="A silver sedan parked beside a country vineyard at sunset" width="1920" height="1086" loading="lazy" decoding="async">
-    </picture>
-    <picture class="hx-slide">
-      <source type="image/webp" srcset="/img/hero/coupe-640.webp 640w, /img/hero/coupe-960.webp 960w, /img/hero/coupe-1440.webp 1440w, /img/hero/coupe-1920.webp 1920w" sizes="100vw">
-      <img src="/img/hero/coupe-1920.jpg" alt="A grey sports coupe parked at a coastal lookout at sunset" width="1920" height="1086" loading="lazy" decoding="async">
-    </picture>
   </div>
   <div class="hx-shade" aria-hidden="true"></div>
   <div class="wrap hx-inner">
     <div class="hx-copy">
       <h1 class="hx-eyebrow">Extended car warranty &amp; roadside assistance for used cars</h1>
       <p id="hx-title" class="hx-title">More confidence.<br><span>Every kilometre.</span></p>
+      <form class="hq" id="hq" aria-label="Start your price">
+        <div><label for="hq-make">Make</label><select id="hq-make"><option value="">Select make</option></select></div>
+        <div><label for="hq-year">Year</label><select id="hq-year"><option value="">Select year</option></select></div>
+        <div><label for="hq-odo">Kilometres</label><input id="hq-odo" type="number" inputmode="numeric" min="0" max="500000" placeholder="e.g. 85000"></div>
+        <button type="submit" class="btn btn-primary btn-lg">See my price</button>
+      </form>
       <p class="hx-intro">For Australian used-car owners. An extended vehicle warranty helps pay for eligible repairs to major mechanical and electrical parts after the manufacturer's warranty ends. Roadside assistance gets you help when you break down. See your price online before you give us any contact details.</p>
-      <div class="hx-actions">
-        <a href="#quote" class="btn btn-primary btn-lg" onclick="startWarranty();return false;">Check my warranty options</a>
-        <a href="/roadside-assistance/" class="btn btn-light btn-lg">Compare roadside plans</a>
-      </div>
+      <p class="hx-alt"><a href="/roadside-assistance/">Only want roadside assistance? Compare plans from $88 a year</a></p>
       <p class="hx-note">Prices include GST. Cover is subject to eligibility and the product terms.</p>
     </div>
   </div>
-  <div class="hx-ctrl" id="hx-ctrl" hidden></div>
 </section>
 
 <!-- Intent -->
@@ -799,19 +778,6 @@ document.addEventListener('click', function(ev){
   </div>
 </section>
 
-<!-- What we help with -->
-<section class="pad" aria-labelledby="svc-title" style="padding-bottom:30px">
-  <div class="wrap">
-    <div class="sec-head"><span class="eyebrow">What we help with</span><h2 id="svc-title" style="margin-top:12px">Protection for the costs and moments that hurt</h2></div>
-    <div class="svc">
-      <div><svg aria-hidden="true"><use href="#ic-repair"/></svg><h3>Eligible repair costs</h3><p>Approved claims for covered parts are paid to the repairer, up to your claim limit.</p></div>
-      <div><svg aria-hidden="true"><use href="#ic-breakdown"/></svg><h3>Breakdown help</h3><p>Call-out help for breakdowns, flat batteries, flat tyres and fuel, with lockout help on 5 Star.</p></div>
-      <div><svg aria-hidden="true"><use href="#ic-warranty"/></svg><h3>Extended warranty</h3><p>Cover for major mechanical and electrical parts after the manufacturer's warranty ends, for 1 to 5 years.</p></div>
-      <div><svg aria-hidden="true"><use href="#ic-roadside"/></svg><h3>Roadside assistance</h3><p>Add it to a warranty or buy it on its own, in 3 Star or 5 Star, for 1 to 5 years.</p></div>
-    </div>
-  </div>
-</section>
-
 <!-- Products -->
 <section class="pad" id="products" aria-labelledby="prod-title" style="padding-top:30px">
   <div class="wrap">
@@ -819,13 +785,7 @@ document.addEventListener('click', function(ev){
     <div class="pc-grid">
       <article class="pc" id="warranty">
         <div class="pc-head"><svg aria-hidden="true"><use href="#ic-warranty"/></svg><div><h3>Extended car warranty</h3><p class="pc-from">From <b>$746</b> incl. GST for 1 year</p></div></div>
-        <p style="color:var(--muted);font-size:15px">Four warranties, all issued by Integrity Car Care. Your car's make, age, kilometres and fuel type decide which ones and which levels you can choose. The online quote shows every option your car qualifies for.</p>
-        <div class="pc-sub">
-          <div><h4>Absolute Warranty</h4>Covers parts originally covered by the manufacturer's warranty, except the excluded parts and events in the terms. Four levels, per-claim limits from $2,000 (Level 1) to the market value of the vehicle (Level 4). 1 to 5 years.</div>
-          <div><h4>Endurance Warranty</h4>Covers 20 named components, such as the engine, gearbox and turbo. Option 1 has no age or kilometre limit. Per-claim limits from $750 to $7,000 depending on the part and option. 1, 3 or 5 years.</div>
-          <div><h4>Total Cover</h4>Comprehensive cover that also includes the hybrid system and electric motor. Plus, for hybrids and EVs, adds the electric motor battery. Three levels, $5,000, $8,000 or market value per claim. From $1,032, 1 to 5 years.</div>
-          <div><h4>EV Warranty</h4>For hybrid and fully electric vehicles. Lists the battery, electric motor and other components. Plan A has no age or kilometre limit. From $594, 1, 3 or 5 years.</div>
-        </div>
+        <p style="color:var(--muted);font-size:15px">Four warranties, all issued by Integrity Car Care: Absolute, Endurance, Total Cover and EV Warranty. Your car's make, age, kilometres and fuel type decide which ones and which levels you can choose. The online quote shows only the options your car can have.</p>
         <ul>
           <li>4WD and AWD vehicles: $110 surcharge</li>
           <li>Servicing by any licensed mechanic, on the schedule in your terms</li>
@@ -871,59 +831,34 @@ document.addEventListener('click', function(ev){
   </div>
 </section>
 
-<!-- Who does what -->
-<section class="pad" aria-labelledby="who-title">
-  <div class="wrap">
-    <div class="sec-head"><span class="eyebrow">Who does what</span><h2 id="who-title" style="margin-top:12px">Know who to call</h2></div>
-    <div class="who">
-      <div>
-        <p class="role">Buying and help with your order</p>
-        <h3>MyDriveShield</h3>
-        <p>We help you compare options, get a price, pay and lodge your cover. We give factual information only, not personal advice.</p>
-        <ul><li>Phone <a href="tel:0485007300">0485 007 300</a></li><li>Email <a href="mailto:quotes@mydriveshield.com.au">quotes@mydriveshield.com.au</a></li></ul>
-      </div>
-      <div>
-        <p class="role">Warranty provider and claims</p>
-        <h3>Integrity Car Care</h3>
-        <p>Issues your warranty, assesses and pays claims, and handles transfers and cancellations. Call Integrity before any repair work starts.</p>
-        <ul><li>Claims <a href="tel:0391206666">03 9120 6666</a>, Mon to Fri 9am to 5pm AEST</li><li><a href="mailto:claims@integritywarranty.com.au">claims@integritywarranty.com.au</a></li></ul>
-      </div>
-      <div>
-        <p class="role">Broken down?</p>
-        <h3>24/7 roadside help</h3>
-        <p>Use the roadside emergency number in your roadside documents.</p>
-        <ul><li>24-hour roadside line <a href="tel:1800422772">1800 422 772</a> (Extended Dealer Services)</li></ul>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- Essential FAQs -->
 <section class="pad why" id="faq" aria-labelledby="faq-title">
   <div class="wrap">
     <div class="sec-head"><span class="eyebrow">FAQ</span><h2 id="faq-title" style="margin-top:12px">Common questions</h2></div>
     <div class="faq">
       <div class="qa"><button aria-expanded="false">What does an extended warranty cover?<span class="plus">+</span></button><div class="ans"><p>It helps pay for repairs when a covered mechanical or electrical part breaks down, up to the claim limit for your level or option. Parts like tyres, brake pads, batteries and trim are excluded, as are wear and tear and faults that existed before you bought the car. The full lists are in the product terms.</p></div></div>
-      <div class="qa"><button aria-expanded="false">When does my cover start?<span class="plus">+</span></button><div class="ans"><p>On the start date shown on your warranty schedule, which Integrity issues after we lodge your details. If your car is still under the manufacturer's warranty, your cover starts when that warranty ends.</p></div></div>
       <div class="qa"><button aria-expanded="false">I bought my car privately. Can I still get cover?<span class="plus">+</span></button><div class="ans"><p>Yes. Integrity needs a vehicle condition report from a licensed mechanic before a warranty for a privately bought car can be lodged. A fee may apply for the inspection. <a href="/private-sale-car-warranty/">See how it works</a>.</p></div></div>
-      <div class="qa"><button aria-expanded="false">How do I pay?<span class="plus">+</span></button><div class="ans"><p>By card at checkout, processed securely by Stripe. Google Pay, Apple Pay and Klarna instalments may also be shown, depending on your device and eligibility.</p></div></div>
-      <div class="qa"><button aria-expanded="false">Can I cancel?<span class="plus">+</span></button><div class="ans"><p>Yes, by writing to Integrity. Within 30 days of purchase, with no claims paid, you get a full refund. After that, refunds are pro rata less claims and a $62.50 fee, as set out in the terms.</p></div></div>
       <div class="qa"><button aria-expanded="false">How do I make a claim?<span class="plus">+</span></button><div class="ans"><p>Call Integrity Claims on <a href="tel:0391206666">03 9120 6666</a> before any work starts. Repairs done without Integrity's authorisation are not covered.</p></div></div>
     </div>
     <p class="faq-more"><a href="/faq/" class="btn btn-ghost">All questions, transfers and forms</a></p>
     <div class="sec-head" style="margin-top:40px"><span class="eyebrow">Guides</span><h2 style="margin-top:12px">Read before you buy</h2></div>
     <ul class="guides">
-      <li><a href="/extended-car-warranty/">Extended car warranty</a>: all four Integrity products, every price, how to choose a level.</li>
-      <li><a href="/integrity-car-care-warranty/">Integrity Car Care warranty</a>: who Integrity is, every retail price, dealer price vs pricelist, how claims work.</li>
-      <li><a href="/best-extended-car-warranty-australia/">The main warranty options compared</a>: issuer, contract type, who can buy, claim caps and disputes, side by side.</li>
-      <li><a href="/private-sale-car-warranty/">Bought privately?</a> How cover works after a private purchase and what the condition report involves.</li>
-      <li><a href="/high-kilometre-car-warranty/">Older or high-kilometre car?</a> Which options accept cars over 10 years or 160,000 km.</li>
-      <li><a href="/hybrid-electric-car-warranty/">Hybrid or electric?</a> Battery and electric motor cover, and what the standard products exclude.</li>
-      <li>Own a <a href="/toyota-extended-warranty/">Toyota</a>, <a href="/bmw-extended-warranty/">BMW</a> or <a href="/mercedes-extended-warranty/">Mercedes-Benz</a>? Model categories, every level priced, and repair bills against the claim caps.</li>
-      <li><a href="/what-extended-car-warranty-covers/">What a warranty covers</a>, and the five reasons claims get refused.</li>
-      <li><a href="/extended-warranty-vs-consumer-rights/">Warranty vs your consumer rights</a>: what the law already gives you and what a warranty adds.</li>
-      <li><a href="/statutory-warranty-used-car/">Statutory warranty by state</a>: the dealer rule in <a href="/used-car-warranty-nsw/">NSW</a>, <a href="/used-car-warranty-vic/">Victoria</a>, <a href="/used-car-warranty-wa/">WA</a> and the rest, and why private sales get none.</li>
-      <li><a href="/roadside-assistance/">Roadside assistance</a> from $88 a year, with or without a warranty.</li>
+      <li><a href="/extended-car-warranty/">Extended car warranty: every price</a></li>
+      <li><a href="/integrity-car-care-warranty/">Integrity Car Care warranty</a></li>
+      <li><a href="/best-extended-car-warranty-australia/">The main warranty options compared</a></li>
+      <li><a href="/what-extended-car-warranty-covers/">What a warranty covers</a></li>
+      <li><a href="/private-sale-car-warranty/">Bought privately?</a></li>
+      <li><a href="/high-kilometre-car-warranty/">Older or high-kilometre car</a></li>
+      <li><a href="/hybrid-electric-car-warranty/">Hybrid or electric car</a></li>
+      <li><a href="/toyota-extended-warranty/">Toyota extended warranty</a></li>
+      <li><a href="/bmw-extended-warranty/">BMW extended warranty</a></li>
+      <li><a href="/mercedes-extended-warranty/">Mercedes-Benz extended warranty</a></li>
+      <li><a href="/extended-warranty-vs-consumer-rights/">Warranty vs your consumer rights</a></li>
+      <li><a href="/statutory-warranty-used-car/">Statutory warranty by state</a></li>
+      <li><a href="/used-car-warranty-nsw/">Used car warranty NSW</a></li>
+      <li><a href="/used-car-warranty-vic/">Used car warranty Victoria</a></li>
+      <li><a href="/used-car-warranty-wa/">Used car warranty WA</a></li>
+      <li><a href="/roadside-assistance/">Roadside assistance from $88 a year</a></li>
     </ul>
   </div>
 </section>
@@ -1644,6 +1579,8 @@ document.addEventListener('click', function(ev){
       <div class="cc"><div class="ci"><svg viewBox="0 0 24 24" width="24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="2"/><path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div><h3>Email us</h3><a href="mailto:info@mydriveshield.com.au">info@mydriveshield.com.au</a></div>
       <div class="cc"><div class="ci"><svg viewBox="0 0 24 24" width="24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></div><h3>Support hours</h3><p>Roadside 24/7 · Office Mon–Fri</p></div>
       <div class="cc"><div class="ci"><svg viewBox="0 0 24 24" width="24" fill="none"><path d="M4 4h16v12H7l-3 3V4Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></div><h3>Request a callback</h3><a href="#quote" onclick="showCallback('contact');return false">We call you within 1 business day</a></div>
+      <div class="cc"><div class="ci"><svg aria-hidden="true" width="24" height="24"><use href="#ic-repair"/></svg></div><h3>Warranty claims</h3><a href="tel:0391206666">03 9120 6666</a><p>Integrity Car Care, Mon to Fri 9am to 5pm AEST. Call before any repair work starts.</p></div>
+      <div class="cc"><div class="ci"><svg aria-hidden="true" width="24" height="24"><use href="#ic-breakdown"/></svg></div><h3>Broken down?</h3><a href="tel:1800422772">1800 422 772</a><p>24-hour roadside line (Extended Dealer Services), for roadside members.</p></div>
     </div>
   </div>
 </section>
@@ -3236,48 +3173,22 @@ updatePrices();
   })();
 </script>
 <script>
-// ===== Hero media. Production: eight generated stills rotating (7 s), with pause and dots; static if reduced motion.
-// ?preview=1 adds a bar to compare the stills with the original photo and the three videos.
+// Hero quick start: make, year and kilometres typed in the hero are carried into step 1 of the quote.
 (function(){
-  const media = document.getElementById('hx-media'), ctrl = document.getElementById('hx-ctrl');
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const LABELS = ['Hatchback','Porsche 911','LandCruiser','Tesla Model Y','Maserati','Mercedes-Benz GLE','Sedan','Sports coupe'];
-  let timer = null, idx = 0, paused = reduce;
-  function stop(){ clearInterval(timer); timer = null; }
-  function wireStills(){
-    const slides = media.querySelectorAll('.hx-slide');
-    if(slides.length < 2){ ctrl.hidden = true; return; }
-    idx = 0; ctrl.hidden = false;
-    ctrl.innerHTML = '<button type="button" data-a="prev" aria-label="Previous image">&lsaquo;</button><span class="hx-dots">'+[...slides].map((s,i)=>'<button type="button" data-i="'+i+'" aria-label="Show '+(LABELS[i]||'image '+(i+1))+'"'+(i===0?' aria-current="true"':'')+'></button>').join('')+'</span><button type="button" data-a="next" aria-label="Next image">&rsaquo;</button><button type="button" data-a="pause">'+(paused?'Play':'Pause')+'</button>';
-    function go(n){ idx=(n+slides.length)%slides.length; slides.forEach((s,i)=>{ s.classList.toggle('on',i===idx); const im=s.querySelector('img'); if(i===idx && im) im.loading='eager'; }); ctrl.querySelectorAll('.hx-dots button').forEach((d,i)=>d.toggleAttribute('aria-current',i===idx)); }
-    function play(){ stop(); if(!paused) timer = setInterval(()=>go(idx+1), 7000); }
-    ctrl.onclick = e=>{ const b=e.target.closest('button'); if(!b) return;
-      if(b.dataset.a==='prev'){ paused=true; go(idx-1); } else if(b.dataset.a==='next'){ paused=true; go(idx+1); }
-      else if(b.dataset.i){ paused=true; go(+b.dataset.i); } else if(b.dataset.a==='pause'){ paused=!paused; }
-      ctrl.querySelector('[data-a=pause]').textContent = paused?'Play':'Pause'; play(); };
-    media.onpointerenter = ()=>stop(); media.onpointerleave = ()=>play();
-    play();
-  }
-  const stillsHTML = media.innerHTML;
-  wireStills();
-  if(!/[?&]preview=1/.test(location.search)) return;
-  const ORIGINAL = '<picture class="hx-slide on"><source type="image/webp" srcset="/img/hero-640.webp 640w, /img/hero-960.webp 960w, /img/hero-1440.webp 1440w, /img/hero-1920.webp 1920w" sizes="100vw"><img src="/hero.jpg" alt="A ute parked on a country road beside autumn vineyards"></picture>';
-  const VIDEOS = { hatchback:'/media/hero-hatchback.mp4', sedan:'/media/hero-sedan.mp4', coupe:'/media/hero-coupe.mp4' };
-  function showVideo(k){
-    stop(); media.innerHTML = '<video muted playsinline loop preload="metadata" poster="/img/hero/'+k+'-1920.jpg"><source src="'+VIDEOS[k]+'" type="video/mp4"></video>';
-    const vid = media.querySelector('video'); if(!reduce) vid.play().catch(()=>{});
-    ctrl.hidden = false; ctrl.innerHTML = '<button type="button" data-a="vp">Pause video</button>';
-    ctrl.onclick = ()=>{ if(vid.paused){ vid.play(); ctrl.firstChild.textContent='Pause video'; } else { vid.pause(); ctrl.firstChild.textContent='Play video'; } };
-  }
-  const bar = document.createElement('div'); bar.className='pv-bar'; bar.setAttribute('role','region'); bar.setAttribute('aria-label','Preview options');
-  bar.innerHTML = '<button class="x" aria-label="Hide preview options">&times;</button><b>Preview only: hero media</b>'
-    + [['stills','Stills, rotating'],['orig','Original photo'],['hatchback','Hatchback video'],['sedan','Sedan video'],['coupe','Sports coupe video']].map(([v,l],i)=>'<label><input type="radio" name="pvm" value="'+v+'"'+(i===0?' checked':'')+'> '+l+'</label>').join('');
-  document.body.appendChild(bar);
-  bar.querySelector('.x').onclick = ()=>bar.remove();
-  bar.addEventListener('change', e=>{ const v=e.target.value; stop();
-    if(v==='stills'){ media.innerHTML = stillsHTML; paused = reduce; wireStills(); }
-    else if(v==='orig'){ media.innerHTML = ORIGINAL; ctrl.hidden = true; }
-    else showVideo(v); });
+  const f = document.getElementById('hq'); if(!f) return;
+  const hm = document.getElementById('hq-make'), hy = document.getElementById('hq-year'), ho = document.getElementById('hq-odo');
+  const vm = document.getElementById('v-make'), vy = document.getElementById('v-year');
+  if(vm && hm) hm.innerHTML = vm.innerHTML; if(vy && hy) hy.innerHTML = vy.innerHTML;
+  f.addEventListener('submit', function(e){
+    e.preventDefault();
+    if(hm.value){ vm.value = hm.value; onMakeChange(); }
+    if(hy.value) vy.value = hy.value;
+    if(ho.value) document.getElementById('v-odo').value = ho.value;
+    recalcCategory();
+    window.mdsTrack && window.mdsTrack('hero_quick_start', { make: hm.value || '', year: hy.value || '' });
+    startWarranty();
+    setTimeout(function(){ const m = document.getElementById('v-model'); m && m.focus({preventScroll:true}); }, 700);
+  });
 })();
 </script>
 <!-- Start of HubSpot Embed Code -->
