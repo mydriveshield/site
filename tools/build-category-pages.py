@@ -1,3 +1,4 @@
+import os
 #!/usr/bin/env python3
 """Generate the seven new-category warranty pages from an existing page shell.
 Usage: build.py <site_dir>
@@ -353,6 +354,10 @@ def page(p):
     price_note = '<p>%s</p>' % p["price_note"] if p.get("price_note") else ""
     excl_extra = " " + p["excl_extra"] if p["excl_extra"] else ""
     pds = "/docs/" + p["pds"]
+    calc = ""
+    if p["key"] == "truck":
+        calc = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "truck-calculator.inc"), encoding="utf-8").read().replace("__PDS__", pds)
+        quote, cta = "#truck-price", "See my truck price"
     main = f'''<main id="main">
 <section class="page-hero">
   <div class="wrap">
@@ -363,6 +368,7 @@ def page(p):
   </div>
 </section>
 <div class="doc">
+{calc}
 <p>{p["intro"]} The warranty is issued by Integrity Car Care. If the {p["noun"]} is still under the manufacturer's warranty, cover begins when that ends.{EXTRA[p["key"]]["alias"]}</p>
 <div class="note"><p><b>This is not insurance.</b> It is a discretionary risk product. Integrity decides whether to pay each claim and considers every claim on its merits. The claim limit is the most that can be paid for a listed part per claim, and an approved amount may be lower.</p></div>
 

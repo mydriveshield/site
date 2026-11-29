@@ -636,3 +636,27 @@ details.more>ul,details.more>ol{padding-left:22px}
 @media(max-width:720px){.contact-grid{grid-template-columns:minmax(0,1fr)!important;gap:10px!important}.contact-grid .cc{padding:14px 14px!important}.contact-grid .cc a,.contact-grid .cc .cv{font-size:16px!important}}
 .contact-lead{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--orange);margin:26px 0 10px}
 .doc .contact-grid{margin:0 0 6px}
+
+/* Truck price calculator (30/11/2026) */
+.tq{background:#F4F7FB;border:1px solid #E3E8F0;border-radius:18px;padding:24px 22px;margin:0 0 30px}
+.tq h2{margin:0 0 4px;font-size:26px}
+.tq-sub{color:var(--muted);margin:0 0 16px}
+.tq-q{margin:0 0 16px}
+.tq-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tq-lab{display:block;font-weight:700;color:var(--navy);margin:0 0 8px;font-size:16px}
+.tq-lab span{display:block;font-weight:400;color:var(--muted);font-size:13.5px;margin-top:2px}
+.tq-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tq-opts button{font:inherit;text-align:left;background:#fff;border:2px solid #D8DFEA;border-radius:12px;padding:13px 14px;cursor:pointer;color:var(--navy);min-height:48px}
+.tq-opts button b{display:block;font-size:16px}
+.tq-opts button span{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.tq-opts button[aria-checked="true"]{border-color:var(--orange);background:#FFF7F0}
+.tq-opts button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.tq select,.tq input{width:100%;font:inherit;font-size:17px;padding:13px 12px;border:2px solid #D8DFEA;border-radius:12px;background:#fff;color:var(--navy);min-height:52px}
+.tq-fit{font-weight:700;color:var(--navy);margin:6px 0 16px;padding:12px 14px;background:#fff;border-radius:12px;border:1px solid #E3E8F0}
+.tq-terms{margin-bottom:18px}
+.tq-price{display:flex;align-items:center;justify-content:space-between;gap:16px;background:#fff;border:1px solid #E3E8F0;border-radius:14px;padding:16px 18px;flex-wrap:wrap}
+.tq-price span{display:block;font-size:14px;color:var(--muted)}
+.tq-price b{display:block;font-size:34px;line-height:1.1;color:var(--navy)}
+.tq-price small{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.tq-note{font-size:13.5px;color:var(--muted);margin:12px 0 0}
+@media(max-width:640px){.tq{padding:18px 14px}.tq-row{grid-template-columns:1fr}.tq-opts{grid-template-columns:1fr}.tq-terms{grid-template-columns:repeat(3,1fr)}.tq-terms button{text-align:center;padding:12px 4px}.tq-terms button b{font-size:14.5px}.tq-price .btn{width:100%;justify-content:center}}
