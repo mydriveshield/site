@@ -4,6 +4,12 @@
 [build]
   publish = "."
 
+# Old Endurance document address (renamed 29/11/2026 so every product document is named the same way)
+[[redirects]]
+  from = "/docs/integrity-endurance-warranty-terms.pdf"
+  to   = "/docs/integrity-endurance-warranty-pds-v2.2.pdf"
+  status = 301
+
 # Spare domains: send every page on these addresses to the same page on the main domain (301, keeps SEO on .com.au)
 [[redirects]]
   from = "https://mydriveshield.au/*"
