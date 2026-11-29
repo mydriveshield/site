@@ -3040,7 +3040,7 @@ async function submitCallback(e){
   const notes = [
     'WEBSITE CALLBACK REQUEST',
     'Preferred contact: '+v('cb-contact')+' ('+v('cb-time')+')',
-    est ? 'Indicative price shown on site: $'+est.toLocaleString('en-AU')+' incl. GST' : 'Price: on enquiry',
+    (window.mdsCbSel && CAT_LABELS[callbackSource]) ? 'Selected on site: '+window.mdsCbSel.text+(window.mdsCbSel.value ? ' | Price shown on site: $'+window.mdsCbSel.value.toLocaleString('en-AU')+' incl. GST' : '') : (est ? 'Indicative price shown on site: $'+est.toLocaleString('en-AU')+' incl. GST' : 'Price: on enquiry'),
     v('cb-notes') ? 'Customer note: '+v('cb-notes') : '',
     'Consent given: '+new Date().toISOString()
   ].filter(Boolean).join(' | ');
@@ -3052,7 +3052,7 @@ async function submitCallback(e){
     client: { firstName:first, lastName:last, email:email, phone:phone, state:stateV, preferredContact:v('cb-contact'), bestTime:v('cb-time') },
     vehicle: { make:state.make||'', model:v('cb-model')||state.model||'', year:state.year||'', odo:state.odo||'', awd:!!state.awd, category:state.cat },
     productInterest: product,
-    estimatedValue: est,
+    estimatedValue: est || ((window.mdsCbSel && CAT_LABELS[callbackSource]) ? window.mdsCbSel.value : null) || est,
     notes: notes,
     consent: { marketingContact:true, privacy:true, timestamp:new Date().toISOString(), text:document.querySelector('label[for="cb-consent"]').textContent.trim() },
     attribution: attributionData(),
@@ -3064,7 +3064,8 @@ async function submitCallback(e){
     if(!res.ok) throw new Error('Server error '+res.status);
     document.getElementById('callback-form').style.display='none';
     document.getElementById('cb-success').style.display='block';
-    window.mdsTrack && window.mdsTrack('quote_request', { value: est || 0, currency:'AUD', product: state.product, lead_source: 'website-quote' });
+    const selVal = (window.mdsCbSel && CAT_LABELS[callbackSource]) ? window.mdsCbSel.value : 0;
+    window.mdsTrack && window.mdsTrack('quote_request', { value: est || selVal || 0, currency:'AUD', product: CAT_LABELS[callbackSource] ? callbackSource : state.product, lead_source: 'website-quote' });
   }catch(err){
     msg.style.display='block';
     msg.textContent='Sorry, we could not send your request. Please call 0485 007 300 or email info@mydriveshield.com.au.';
@@ -3299,7 +3300,14 @@ updatePrices();
   (function(){
     const m = (location.search||'').match(/callback=([a-z]+)/);
     if(!m || !(CAT_LABELS[m[1]] || m[1]==='contact')) return;
+    // A price chosen on a category page (for example the truck calculator) travels with the request.
+    try{
+      const q = new URLSearchParams(location.search), sel = (q.get('sel')||'').replace(/[^\w\s,.:$()\-]/g,'').slice(0,160), val = parseInt(q.get('val')||'',10);
+      if(sel && CAT_LABELS[m[1]]) window.mdsCbSel = { text: sel, value: (val > 0 && val < 100000) ? val : 0 };
+    }catch(e){}
     showCallback(m[1]);
+    if(window.mdsCbSel){ const i = document.getElementById('cb-intro'); if(i){ const n = document.createElement('p'); n.style.cssText = 'margin:10px 0 0;padding:12px 14px;background:#F4F7FB;border-radius:10px;font-weight:600';
+      n.textContent = 'Your selection: ' + window.mdsCbSel.text + (window.mdsCbSel.value ? '. Price ' + '$' + window.mdsCbSel.value.toLocaleString('en-AU') + ' including GST.' : '.'); i.appendChild(n); } }
     setTimeout(()=>document.getElementById('quote').scrollIntoView(), 50);
   })();
   // Deep links from product pages: /#quote?start=warranty|endurance|roadside
