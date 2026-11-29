@@ -235,16 +235,19 @@ R.asset = function(){
   h('<div class="cq-2col"><div class="cq-field"><label for="cq-make">Make</label><input id="cq-make" placeholder="' + esc(D.makePh) + '" value="' + esc(S.asset.make || '') + '"></div>' +
     '<div class="cq-field"><label for="cq-model">Model</label><input id="cq-model" placeholder="' + esc(D.modelPh) + '" value="' + esc(S.asset.model || '') + '"></div></div>' +
     '<div class="cq-field"><label for="cq-ident">' + esc(D.idLabel) + '</label><input id="cq-ident" value="' + esc(S.asset.ident || '') + '"><p class="cq-note" style="margin-top:6px">' + esc(D.idHelp || '') + '</p></div>' +
+    '<div class="cq-field"><label for="cq-street">Your street address</label><input id="cq-street" autocomplete="address-line1" value="' + esc(S.asset.street || '') + '"></div>' +
     '<div class="cq-2col"><div class="cq-field"><label for="cq-suburb">Suburb</label><input id="cq-suburb" autocomplete="address-level2" value="' + esc(S.asset.suburb || '') + '"></div>' +
     '<div class="cq-field"><label for="cq-state">State</label><select id="cq-state"><option value="">, State ,</option><option>VIC</option><option>NSW</option><option>QLD</option><option>WA</option><option>SA</option><option>TAS</option><option>ACT</option><option>NT</option></select></div></div>' +
+    '<div class="cq-field"><label for="cq-pc">Postcode</label><input id="cq-pc" inputmode="numeric" autocomplete="postal-code" maxlength="4" value="' + esc(S.asset.postcode || '') + '"></div>' +
     (D.seaworthy ? '<label class="cq-tick"><input type="checkbox" id="cq-sea"> The ' + esc(D.noun) + ' is seaworthy and in working order (a PDS condition of cover).</label>' : '') +
     '<div class="cq-err"></div><button class="cq-next" id="cq-asset-go">Continue →</button>');
   if(S.asset.state) document.getElementById('cq-state').value = S.asset.state;
   document.getElementById('cq-asset-go').addEventListener('click', function(){
     var v = function(id){ return (document.getElementById(id).value || '').trim(); };
-    var a = { make: v('cq-make'), model: v('cq-model'), ident: v('cq-ident'), suburb: v('cq-suburb'), state: v('cq-state') };
+    var a = { make: v('cq-make'), model: v('cq-model'), ident: v('cq-ident'), street: v('cq-street'), suburb: v('cq-suburb'), state: v('cq-state'), postcode: v('cq-pc') };
     if(!a.make || !a.model){ err('Please enter the make and model.'); return; }
-    if(!a.suburb || !a.state){ err('Please enter your suburb and state.'); return; }
+    if(!a.street || !a.suburb || !a.state){ err('Please enter your street address, suburb and state.'); return; }
+    if(!/^\d{4}$/.test(a.postcode)){ err('Please enter a 4-digit postcode.'); return; }
     if(D.seaworthy && !document.getElementById('cq-sea').checked){ err('Cover is only available if the ' + D.noun + ' is seaworthy. Please tick the box to confirm, or request a callback instead.'); return; }
     S.asset = a; go('finish');
   });
@@ -264,7 +267,7 @@ function leadPayload(extraNote){
   return {
     source: 'website-quote', leadType: 'private-callback',
     partner: { firstName: 'Website', lastName: 'Category checkout', email: 'info@mydriveshield.com.au', phone: '', company: 'mydriveshield.com.au' + location.pathname, type: 'website' },
-    client: { firstName: S.who.first, lastName: S.who.last, email: S.who.email, phone: S.who.phone, state: S.asset.state, preferredContact: 'phone', bestTime: '' },
+    client: { firstName: S.who.first, lastName: S.who.last, email: S.who.email, phone: S.who.phone, state: S.asset.state, suburb: S.asset.suburb, postcode: S.asset.postcode, street: S.asset.street, preferredContact: 'phone', bestTime: '' },
     vehicle: { make: S.asset.make, model: S.asset.model, year: S.year, odo: S.km, category: D.key },
     productInterest: (S.level !== null ? productLabel() : D.name + ' (over limits, review)') ,
     estimatedValue: p || null, notes: notes,
@@ -330,13 +333,19 @@ function loadStripeJs(){
   });
 }
 function intentPayload(){
+  /* The server (n8n "Validate + sanitise input") reprices from category + band + level + termMonths. */
   return {
     amount: Math.round(price() * 100),
-    customerName: S.who.first + ' ' + S.who.last, email: S.who.email, phone: S.who.phone,
+    customerName: S.who.first + ' ' + S.who.last, firstName: S.who.first, lastName: S.who.last,
+    email: S.who.email, phone: S.who.phone,
     product: productLabel(), category: D.key, source: 'category-checkout',
+    band: S.band, level: D.levels[S.level].n, termMonths: D.months[S.term], duration: D.months[S.term] + ' months',
     vehicleMake: S.asset.make, vehicleModel: S.asset.model, vehicleYear: S.year,
-    duration: D.months[S.term] + 'm', roadside: 'none', awd: false,
-    asset: { kind: D.key, band: S.band, km: S.km, kmUnit: D.kmUnit, ident: S.asset.ident, suburb: S.asset.suburb, state: S.asset.state }
+    odometer: S.km === null ? '' : S.km, kmUnit: D.kmUnit,
+    ident: S.asset.ident, identLabel: D.idLabel, seaworthy: !!D.seaworthy,
+    street: S.asset.street, suburb: S.asset.suburb, state: S.asset.state, postcode: S.asset.postcode,
+    roadside: 'none', awd: false,
+    termsAccepted: true, termsAcceptedAt: new Date().toISOString(), pdsVersion: D.pdsName
   };
 }
 function startStripe(){
