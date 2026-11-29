@@ -70,6 +70,9 @@
   .menu a{font-size:15px;font-weight:600;color:#cdd9ef;transition:.15s;padding:6px 0;border-bottom:2px solid transparent}
   .menu a:hover,.menu a.active{color:#fff;border-bottom-color:var(--orange)}
   .nav-cta{display:flex;align-items:center;gap:14px;padding-left:22px}
+  .nav-search{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;color:#cdd9ef;flex:none}
+  .nav-search:hover{color:#fff;background:rgba(255,255,255,.1)}
+
   .burger{display:none;background:none;border:none;cursor:pointer;padding:8px}
   .burger span{display:block;width:24px;height:2.5px;background:#fff;border-radius:2px;margin:5px 0;transition:.25s}
 
@@ -220,7 +223,7 @@
 
   /* footer */
   footer{background:var(--navy);color:#a9bbd8;padding:58px 0 28px}
-  .f-top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px;padding-bottom:38px;border-bottom:1px solid rgba(255,255,255,.1)}
+  .f-top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr 1fr;gap:32px;padding-bottom:38px;border-bottom:1px solid rgba(255,255,255,.1)}
   .f-about{font-size:14.5px;max-width:300px;margin-top:16px}
   .f-col h4{color:#fff;font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:16px}
   .f-col a{display:block;font-size:14.5px;padding:5px 0;color:#a9bbd8}
@@ -342,6 +345,9 @@
   .lv-btn .lv-qual{font-size:11px;color:#64748B;margin-top:4px;line-height:1.4}
 
   @media(max-width:1280px){.menu{gap:20px}.menu a{font-size:14px}}
+  @media(max-width:1120px){.menu{gap:13px}.menu a{font-size:13px;white-space:nowrap}.nav-cta{padding-left:10px;gap:8px}}
+  @media(max-width:960px){.menu{display:none}.burger{display:block;padding:6px}.menu.open{display:flex;position:absolute;top:76px;left:0;right:0;flex-direction:column;align-items:stretch;background:var(--navy);padding:18px 20px;gap:4px;border-top:1px solid rgba(255,255,255,.1);box-shadow:0 18px 30px rgba(11,37,69,.35)}.menu.open a{padding:12px 0;width:100%;font-size:15px;border-bottom:1px solid rgba(255,255,255,.08)}}
+  @media(max-width:720px){.menu.open{top:64px}}
   @media(max-width:960px){
     .prodgrid{grid-template-columns:1fr}
     .coverage-tiers{grid-template-columns:repeat(2,1fr)}
@@ -811,10 +817,12 @@ document.addEventListener('click', function(ev){
         <a href="/roadside-assistance/">Roadside</a>
         <a href="/private-sale-car-warranty/">Private sale</a>
         <a href="/faq/">FAQ</a>
+        <a href="/documents/">Documents</a>
         <a href="/partners">Partners</a>
         <a href="#contact">Contact</a>
       </div>
       <div class="nav-cta">
+        <a href="/search/" class="nav-search" aria-label="Search this site" title="Search"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></a>
         <a href="#quote" class="btn btn-primary btn-pill" onclick="startWarranty();return false;">Get my price</a>
         <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
       </div>
@@ -846,19 +854,52 @@ document.addEventListener('click', function(ev){
   <div class="wrap hx-inner">
     <div class="hx-copy">
       <h1 class="hx-eyebrow">Extended car warranty &amp; roadside assistance for used cars</h1>
-      <p id="hx-title" class="hm-q">What do you want to cover?</p>
-      <div class="hm-grid">
-        <a class="hm-tile hm-car" href="#quote" onclick="startWarranty();return false;"><svg aria-hidden="true"><use href="#t-car"/></svg><span class="hm-t"><b>Car, ute or 4WD</b><small>Warranty from $746. Price in 2 minutes.</small></span><span class="go">Get my price</span></a>
-        <a class="hm-tile" href="/caravan-warranty/"><svg aria-hidden="true"><use href="#t-caravan"/></svg><b>Caravan</b><small>from $375</small></a>
-        <a class="hm-tile" href="/motorhome-warranty/"><svg aria-hidden="true"><use href="#t-motorhome"/></svg><b>Motorhome</b><small>from $750</small></a>
-        <a class="hm-tile" href="/motorbike-warranty/"><svg aria-hidden="true"><use href="#t-bike"/></svg><b>Motorbike</b><small>from $232</small></a>
-        <a class="hm-tile" href="/boat-warranty/"><svg aria-hidden="true"><use href="#t-boat"/></svg><b>Boat</b><small>from $500</small></a>
-        <a class="hm-tile" href="/jet-ski-warranty/"><svg aria-hidden="true"><use href="#t-jetski"/></svg><b>Jet ski</b><small>from $589</small></a>
-        <a class="hm-tile" href="/truck-warranty/"><svg aria-hidden="true"><use href="#t-truck"/></svg><b>Truck</b><small>from $2,500</small></a>
-        <a class="hm-tile" href="/machinery-warranty/"><svg aria-hidden="true"><use href="#t-machine"/></svg><b>Machinery</b><small>from $942</small></a>
-        <a class="hm-tile" href="#quote" onclick="startRoadsideOnly();return false;"><svg aria-hidden="true"><use href="#t-road"/></svg><b>Roadside</b><small>from $88</small></a>
-      </div>
-      <p class="hm-trust">Warranties issued by Integrity Car Care. Prices include GST. Pay securely by card. Questions? <a href="tel:0485007300">Call 0485 007 300</a></p>
+      <p id="hx-title" class="hx-title">More confidence.<br><span>Every kilometre.</span></p>
+      <form class="hq" id="hq" aria-label="Start your price">
+        <div><label for="hq-make">Make</label><select id="hq-make"><option value="">Select make</option></select></div>
+        <div><label for="hq-year">Year</label><select id="hq-year"><option value="">Select year</option></select></div>
+        <div><label for="hq-odo">Kilometres</label><input id="hq-odo" type="number" inputmode="numeric" min="0" max="500000" placeholder="e.g. 85000"></div>
+        <button type="submit" class="btn btn-primary btn-lg">See my price</button>
+      </form>
+      <p class="hx-intro">For Australian used-car owners. An extended vehicle warranty helps pay for eligible repairs to major mechanical and electrical parts after the manufacturer's warranty ends. Roadside assistance gets you help when you break down. See your price online before you give us any contact details.</p>
+      <p class="hx-alt"><a href="/roadside-assistance/">Only want roadside assistance? Compare plans from $88 a year</a></p>
+      <p class="hx-note">Prices include GST. Cover is subject to eligibility and the product terms.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Intent -->
+<section class="intent" aria-labelledby="intent-title">
+  <div class="wrap">
+    <h2 id="intent-title">What brings you here?</h2>
+    <div class="intent-grid">
+      <a class="ic-card" href="#quote" onclick="startWarranty();return false;">
+        <svg aria-hidden="true"><use href="#ic-warranty"/></svg>
+        <span><h3>I've bought a used car, or I'm about to</h3><p>Check which warranty options your car qualifies for, compare cover and claim limits, and see the full price.</p><span class="ic-go">Check my warranty options &rarr;</span></span>
+      </a>
+      <a class="ic-card" href="/roadside-assistance/">
+        <svg aria-hidden="true"><use href="#ic-roadside"/></svg>
+        <span><h3>I want help if I break down</h3><p>Compare 3 Star and 5 Star roadside plans from $88 a year. You don't need a warranty to buy roadside.</p><span class="ic-go">Compare roadside plans &rarr;</span></span>
+      </a>
+    </div>
+    <div class="intent-more">
+      <a href="/private-sale-car-warranty/">Bought privately? See what's needed first</a>
+      <a href="/partners">Dealer, broker or workshop? Partner with us</a>
+    </div>
+    <div class="cat-row" aria-labelledby="cat-title">
+      <h3 id="cat-title">Not a car? We also arrange Integrity warranties for</h3>
+      <div class="cat-grid"><a class="cat-tile" href="/caravan-warranty/"><b>Caravans</b><span>from $375</span></a><a class="cat-tile" href="/jet-ski-warranty/"><b>Jet skis</b><span>from $589</span></a><a class="cat-tile" href="/boat-warranty/"><b>Boats</b><span>from $500</span></a><a class="cat-tile" href="/motorbike-warranty/"><b>Motorbikes</b><span>from $232</span></a><a class="cat-tile" href="/motorhome-warranty/"><b>Motorhomes</b><span>from $750</span></a><a class="cat-tile" href="/machinery-warranty/"><b>Machinery</b><span>from $942</span></a><a class="cat-tile" href="/truck-warranty/"><b>Trucks</b><span>from $2,500</span></a></div>
+      <p class="cat-note">Prices include GST. Each page shows who qualifies, every claim limit and every price.</p>
+    </div>
+  </div>
+  <div class="trust">
+    <div class="wrap">
+      <ul>
+        <li>Warranties issued by Integrity Car Care</li>
+        <li>All prices include GST</li>
+        <li>Secure card payment through Stripe</li>
+        <li>Talk to a real person on 0485 007 300</li>
+      </ul>
     </div>
   </div>
 </section>
@@ -1684,7 +1725,8 @@ document.addEventListener('click', function(ev){
         <p class="f-about">Extended vehicle warranty and emergency roadside assistance for used-car owners across Australia. Backed by Integrity Car Care Pty Ltd.</p>
       </div>
       <div class="f-col"><h4>Protection</h4><a href="/extended-car-warranty/">Extended car warranty</a><a href="/roadside-assistance/">Roadside assistance</a><a href="/private-sale-car-warranty/">Private sale warranty</a><a href="/high-kilometre-car-warranty/">High-km &amp; older cars</a><a href="/hybrid-electric-car-warranty/">Hybrid &amp; EV warranty</a><a href="/what-extended-car-warranty-covers/">What a warranty covers</a><a href="/extended-warranty-vs-consumer-rights/">Warranty vs your rights</a><a href="#quote" onclick="startWarranty();return false;">Get my price</a></div>
-        <div class="f-col"><h4>Help</h4><a href="/faq/">FAQ</a><a href="/faq/#forms">Transfers &amp; forms</a><a href="/docs/integrity-absolute-warranty-pds-v3.5.pdf">Absolute PDS</a><a href="/docs/integrity-endurance-warranty-terms.pdf">Endurance terms</a><a href="/partners">Partner portal</a></div>
+        <div class="f-col"><h4>More warranties</h4><a href="/caravan-warranty/">Caravan warranty</a><a href="/motorhome-warranty/">Motorhome warranty</a><a href="/motorbike-warranty/">Motorbike warranty</a><a href="/boat-warranty/">Boat warranty</a><a href="/jet-ski-warranty/">Jet ski warranty</a><a href="/machinery-warranty/">Machinery warranty</a><a href="/truck-warranty/">Truck warranty</a></div>
+        <div class="f-col"><h4>Help</h4><a href="/faq/">FAQ</a><a href="/faq/#forms">Transfers &amp; forms</a><a href="/documents/">Product documents (PDS)</a><a href="/search/">Search</a><a href="/partners">Partner portal</a></div>
         <div class="f-col"><h4>Get in touch</h4><a href="tel:0485007300">0485 007 300</a><a href="mailto:quotes@mydriveshield.com.au">quotes@mydriveshield.com.au</a><a href="/contact/">Contact us</a><a href="#quote" onclick="showCallback('contact');return false">Request a callback</a><a href="tel:0391206666">Claims: Integrity 03 9120 6666</a></div>
       </div>
       <p class="f-legal">MyDriveShield provides information about vehicle warranty and roadside assistance products and facilitates quote requests. We give factual information only. We do not give general or personal financial product advice, or insurance or legal advice. Coverage, exclusions, eligibility, waiting periods, claim limits and terms depend on the relevant product documentation and provider approval. Warranty products are issued by Integrity Car Care Pty Ltd (PO Box 2122 Traralgon VIC 3844 · 03 9120 6666 · admin@integritywarranty.com.au). MyDriveShield (ABN 36 667 087 685), PO Box 1666, Potts Point NSW 1335, Authorised Representative No. 001323971 of Integrity Car Care Pty Ltd (ABN 58 056 621 893, AFSL 247069). All prices include GST. Cover is subject to the full terms and conditions of the relevant warranty product, available upon request. Pre-existing conditions are excluded. Vehicle category and eligibility are subject to approval. Please read the product terms before purchasing. All quotes are subject to assessment and approval.</p>
@@ -2302,7 +2344,7 @@ function applyRoadsideOnlyUI(){
     : state.product==='ev'
     ? 'I have read the <a href="/docs/integrity-ev-warranty-pds-v1.1.pdf" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700">Integrity EV Motor Vehicle Warranty Financial Services Guide and PDS</a> (including the listed components, claim limits, servicing requirements and the need to obtain Integrity\'s authorisation before any repair) and I agree to them. I confirm the vehicle details I entered are accurate. *'
     : state.product==='endurance'
-    ? 'I have read the ' + (window.END_TERMS_OK ? '<a href="/docs/integrity-endurance-warranty-terms.pdf" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700">Integrity Endurance Motor Vehicle Warranty Financial Services Guide and PDS</a>' : '<strong>Integrity Endurance Motor Vehicle Warranty Financial Services Guide and PDS</strong> (emailed with your certificate, or call 0485 007 300 for a copy now)') + ' (including the 20 covered components, claim limits, servicing requirements and the need to obtain Integrity\'s authorisation before any repair) and I agree to them. I confirm the vehicle details I entered are accurate. *'
+    ? 'I have read the ' + (window.END_TERMS_OK ? '<a href="/docs/integrity-endurance-warranty-pds-v2.2.pdf" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700">Integrity Endurance Motor Vehicle Warranty Financial Services Guide and PDS</a>' : '<strong>Integrity Endurance Motor Vehicle Warranty Financial Services Guide and PDS</strong> (emailed with your certificate, or call 0485 007 300 for a copy now)') + ' (including the 20 covered components, claim limits, servicing requirements and the need to obtain Integrity\'s authorisation before any repair) and I agree to them. I confirm the vehicle details I entered are accurate. *'
     : ro
     ? 'I have read the roadside assistance key terms shown above for the plan I am buying, including that membership fees are non-refundable, and I agree to them. I confirm the details I entered are accurate. *'
     : 'I have read the <a href="/docs/integrity-absolute-warranty-pds-v3.5.pdf" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700">Integrity Absolute Motor Vehicle Warranty Financial Services Guide and PDS</a> (including the servicing requirements and the need to obtain Integrity\'s authorisation before any repair) and I agree to them. I confirm the vehicle details I entered are accurate. *';
@@ -2886,7 +2928,7 @@ function showError(msg){
 
 // Endurance T&Cs: if the hosted PDF is not up yet, do not show a dead link at checkout.
 window.END_TERMS_OK = true;
-fetch('/docs/integrity-endurance-warranty-terms.pdf',{method:'HEAD'}).then(r=>{ window.END_TERMS_OK = r.ok && /pdf/i.test(r.headers.get('content-type')||''); }).catch(()=>{ window.END_TERMS_OK = false; });
+fetch('/docs/integrity-endurance-warranty-pds-v2.2.pdf',{method:'HEAD'}).then(r=>{ window.END_TERMS_OK = r.ok && /pdf/i.test(r.headers.get('content-type')||''); }).catch(()=>{ window.END_TERMS_OK = false; });
 function startEndurance(){
   selectProduct('endurance');
   goStep(1);

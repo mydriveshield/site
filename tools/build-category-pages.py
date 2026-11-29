@@ -340,7 +340,6 @@ def page(p):
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{p["title"]}</title>
 <meta name="description" content="{desc}">
-<meta name="robots" content="index,follow">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{p["title"]}">
@@ -422,7 +421,7 @@ def page(p):
 </div>
 </main>'''
     import re as _re
-    FOLD = ["Compare the levels part by part", "Prices", "How to choose a level: what each one pays", "Extra benefits when a claim is approved", "Servicing you must keep up", "What isn't covered", "Making a claim",
+    FOLD = ["Extra benefits when a claim is approved", "Servicing you must keep up", "What isn't covered", "Making a claim",
             "Cancelling, transfers and complaints", "How buying works", "Why get your quote here", "Related pages"]
     first = True
     for t in FOLD:

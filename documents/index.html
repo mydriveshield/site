@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product Documents: Warranty PDS Downloads | MyDriveShield</title>
+<meta name="description" content="Download the Product Disclosure Statement (PDS) and Financial Services Guide for every Integrity warranty MyDriveShield arranges, plus transfer and claim forms.">
+<link rel="canonical" href="https://mydriveshield.com.au/documents/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Product Documents: Warranty PDS Downloads | MyDriveShield">
+<meta property="og:description" content="Download the Product Disclosure Statement (PDS) and Financial Services Guide for every Integrity warranty MyDriveShield arranges, plus transfer and claim forms.">
+<meta property="og:url" content="https://mydriveshield.com.au/documents/">
+<meta property="og:image" content="https://mydriveshield.com.au/img/hero/hatchback-1920.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://mydriveshield.com.au/"}, {"@type": "ListItem", "position": 2, "name": "Product documents", "item": "https://mydriveshield.com.au/documents/"}]}]</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HZMK5CPS6Z"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-HZMK5CPS6Z');
+gtag('config', 'AW-18308478534');
+
+// === MyDriveShield conversion tracking ===
+// LABELS: Google Ads conversion labels (Goals > Conversions > action > Tag setup > "Use Google tag" > event snippet).
+// An empty label means "GA4 event only, no Google Ads conversion" so nothing breaks before the actions exist.
+window.MDS_TRACK = {
+  ADS_ID: 'AW-18308478534',
+  LEAD_VALUE: 150, // fixed AUD value sent to Google Ads per lead (quote_request, partner_lead); not revenue
+  LABELS: {
+    purchase:         'tcI1CKDY99IcEMbslJpE',   // existing: Purchase (fires on /confirmation)
+    quote_request:    '_mIwCMPciOscEMbslJpE',                       // Request a callback / quote form submitted (PRIMARY)
+    partner_lead:     'e_flCMbciOscEMbslJpE',                       // Partner portal lead submitted (PRIMARY)
+    checkout_details: 'dGKwCMnciOscEMbslJpE',                       // Customer details entered at payment step (secondary)
+    phone_click:      'NZGqCMzciOscEMbslJpE'                        // Tap on a tel: link (secondary)
+  }
+};
+// mdsTrack(name, params): sends a GA4 event and, when a label is configured, a Google Ads conversion.
+window.mdsTrack = function(name, params){
+  try{
+    var p = Object.assign({}, params || {});
+    gtag('event', name, p);
+    if(name === 'quote_request' || name === 'partner_lead') gtag('event', 'generate_lead', p);
+    var lbl = window.MDS_TRACK.LABELS[name];
+    if(lbl){
+      var ads = Object.assign({ send_to: window.MDS_TRACK.ADS_ID + '/' + lbl }, p);
+      // Leads carry the customer's estimated quote as GA4 'value' for reporting, but that is not
+      // revenue. Google Ads gets a fixed lead value so conv. value / ROAS reflect money received.
+      if(name === 'quote_request' || name === 'partner_lead'){ ads.estimated_quote = p.value || 0; ads.value = window.MDS_TRACK.LEAD_VALUE; }
+      gtag('event', 'conversion', ads);
+    }
+  }catch(e){}
+};
+// Phone click tracking on any tel: link
+document.addEventListener('click', function(ev){
+  var a = ev.target && ev.target.closest ? ev.target.closest('a[href^="tel:"]') : null;
+  if(a) window.mdsTrack('phone_click', { phone_number: a.getAttribute('href').replace('tel:',''), page_path: location.pathname });
+}, true);
+</script>
+<style>
+.dl{border:1px solid var(--line,#E5E7EB);border-radius:16px;padding:22px;background:#fff;margin:8px 0 22px}
+.dl-q{font-weight:700;color:var(--navy,#0B2545);margin:0 0 12px;display:flex;align-items:center;gap:10px}
+.dl-n{display:inline-flex;width:26px;height:26px;border-radius:50%;background:var(--navy,#0B2545);color:#fff;align-items:center;justify-content:center;font-size:13px;flex:none}
+.dl-opts{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+.dl-opt{font:inherit;font-weight:600;padding:12px 18px;border-radius:999px;border:2px solid #CBD5E1;background:#fff;color:var(--navy,#0B2545);cursor:pointer}
+.dl-opt:hover{border-color:var(--orange,#F97316)}
+.dl-opt[aria-pressed="true"]{background:var(--navy,#0B2545);border-color:var(--navy,#0B2545);color:#fff}
+.dl-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.dl-card{display:flex;flex-direction:column;gap:6px;padding:16px;border:1px solid #CBD5E1;border-radius:12px;text-decoration:none;color:inherit;background:#F8FAFC}
+.dl-card:hover{border-color:var(--orange,#F97316);background:#fff}
+.dl-card b{color:var(--navy,#0B2545);font-size:17px}
+.dl-kind{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#B45309}
+.dl-meta{font-size:13px;color:#64748B;line-height:1.45}
+.dl-go{margin-top:auto;padding-top:8px;font-weight:700;color:#C2410C}
+.dl.js .dl-card{display:none}.dl.js .dl-card.on{display:flex}
+.tbl-scroll{overflow-x:auto}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="ic-repair" viewBox="0 0 64 64">
+      <rect x="4" y="4" width="56" height="56" rx="16" fill="#EAF0FA"/>
+      <path d="M12 40v-6.5c0-1.3.8-2.4 2-2.8l5.2-1.7 5.3-7.2c.8-1.1 2-1.8 3.4-1.8h11.6c1.4 0 2.7.7 3.5 1.8l4.3 6.2 3.4 1.1c1.4.5 2.3 1.7 2.3 3.2V40" fill="#fff" stroke="#0B2545" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M10 40h44" stroke="#0B2545" stroke-width="2.6" stroke-linecap="round"/>
+      <circle cx="21" cy="41" r="4.6" fill="#fff" stroke="#0B2545" stroke-width="2.6"/>
+      <circle cx="43" cy="41" r="4.6" fill="#fff" stroke="#0B2545" stroke-width="2.6"/>
+      <path d="M26 29.5h14" stroke="#0B2545" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M44.5 11.5a6 6 0 0 0-6.8 7.9l-6.2 6.2 2.9 2.9 6.2-6.2a6 6 0 0 0 7.9-6.8l-3.4 3.4-2.6-.6-.6-2.6z" fill="#F97316" stroke="#C2410C" stroke-width="1.2" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="ic-breakdown" viewBox="0 0 64 64">
+      <rect x="4" y="4" width="56" height="56" rx="16" fill="#EAF0FA"/>
+      <path d="M8 44v-6.5c0-1.3.8-2.4 2-2.8l5.2-1.7 5.3-7.2c.8-1.1 2-1.8 3.4-1.8h9.6c1.4 0 2.7.7 3.5 1.8l4.3 6.2 3.4 1.1c1.4.5 2.3 1.7 2.3 3.2V44" fill="#fff" stroke="#0B2545" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M6 44h42" stroke="#0B2545" stroke-width="2.6" stroke-linecap="round"/>
+      <circle cx="17" cy="45" r="4.6" fill="#fff" stroke="#0B2545" stroke-width="2.6"/>
+      <circle cx="37" cy="45" r="4.6" fill="#fff" stroke="#0B2545" stroke-width="2.6"/>
+      <path d="M48.5 12.5l9 15.6c.5.9-.1 2-1.2 2H40.7c-1 0-1.7-1.1-1.2-2l9-15.6c.5-.9 1.7-.9 2 0z" fill="#F97316" stroke="#C2410C" stroke-width="1.2" stroke-linejoin="round"/>
+      <path d="M49 18v5.2" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+      <circle cx="49" cy="26.4" r="1.4" fill="#fff"/>
+    </symbol>
+    <symbol id="ic-warranty" viewBox="0 0 64 64">
+      <rect x="4" y="4" width="56" height="56" rx="16" fill="#EAF0FA"/>
+      <path d="M32 10l17 6v13.5c0 11.2-7.2 20.3-17 24.5-9.8-4.2-17-13.3-17-24.5V16z" fill="#fff" stroke="#0B2545" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M32 15.5l12 4.2v9.8c0 8-4.9 14.8-12 18.2" fill="#DCE6F5"/>
+      <circle cx="32" cy="31" r="7.2" fill="#F97316" stroke="#C2410C" stroke-width="1.2"/>
+      <circle cx="32" cy="31" r="2.8" fill="#fff"/>
+      <path d="M32 21.4v3M32 37.6v3M22.4 31h3M38.6 31h3M25.2 24.2l2.1 2.1M36.7 35.7l2.1 2.1M38.8 24.2l-2.1 2.1M27.3 35.7l-2.1 2.1" stroke="#C2410C" stroke-width="2.4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="ic-roadside" viewBox="0 0 64 64">
+      <rect x="4" y="4" width="56" height="56" rx="16" fill="#EAF0FA"/>
+      <path d="M14 54c0-8 8-9 13-13s3-9 9-12 12-3 12-11" fill="none" stroke="#0B2545" stroke-width="7" stroke-linecap="round"/>
+      <path d="M14 54c0-8 8-9 13-13s3-9 9-12 12-3 12-11" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="3 4"/>
+      <path d="M46 8.5a7 7 0 0 0-7 7c0 5.3 7 11.5 7 11.5s7-6.2 7-11.5a7 7 0 0 0-7-7z" fill="#F97316" stroke="#C2410C" stroke-width="1.2"/>
+      <path d="M46 12.3v6.4M42.8 15.5h6.4" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header id="hdr">
+  <div class="wrap">
+    <nav>
+      <a href="/" class="logo" aria-label="MyDriveShield home">
+        <svg class="mark" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="MyDriveShield"><circle cx="24" cy="24" r="21" fill="#F97316"/><circle cx="24" cy="24" r="17.5" stroke="#0B2545" stroke-width="1.3" opacity=".5"/><path d="M10 33c9-2.5 19-2.5 28 0" stroke="#0B2545" stroke-width="2" stroke-linecap="round" opacity=".8"/><path d="M19 33c1.2-7.5 3-13.5 5-19 2 5.5 3.8 11.5 5 19" stroke="#0B2545" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 20v2.6M24 27v2.6" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <b>MyDrive<span class="o">Shield</span><span class="tm" aria-hidden="true" style="font-family:Arial,Helvetica,sans-serif;font-size:.45em;font-weight:500;line-height:1;vertical-align:top;margin-left:2px;letter-spacing:0">™</span></b>
+      </a>
+      <div class="menu" id="menu">
+        <a href="/extended-car-warranty/">Warranty</a>
+        <a href="/roadside-assistance/">Roadside</a>
+        <a href="/private-sale-car-warranty/">Private sale</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/documents/">Documents</a>
+        <a href="/partners">Partners</a>
+        <a href="/#contact">Contact</a>
+      </div>
+      <div class="nav-cta">
+        <a href="/search/" class="nav-search" aria-label="Search this site" title="Search"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></a>
+        <a href="/?start=warranty#quote" class="btn btn-primary btn-pill">Get my price</a>
+        <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+      </div>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span aria-current="page">Product documents</span></nav>
+    <h1>Product documents (PDS)</h1>
+    <p>Download the Product Disclosure Statement for any warranty we arrange. Every document here is the current version from Integrity Car Care.</p>
+  </div>
+</section>
+<div class="doc">
+<h2>Find your document</h2>
+<div class="dl" id="dl">
+  <p class="dl-q"><span class="dl-n">1</span> What is it for?</p>
+  <div class="dl-opts" id="dl-g"><button type="button" class="dl-opt" data-g="Car warranty">Car warranty</button><button type="button" class="dl-opt" data-g="Caravan">Caravan</button><button type="button" class="dl-opt" data-g="Motorhome">Motorhome</button><button type="button" class="dl-opt" data-g="Motorbike">Motorbike</button><button type="button" class="dl-opt" data-g="Boat">Boat</button><button type="button" class="dl-opt" data-g="Jet ski">Jet ski</button><button type="button" class="dl-opt" data-g="Machinery">Machinery</button><button type="button" class="dl-opt" data-g="Truck">Truck</button><button type="button" class="dl-opt" data-g="Roadside assistance">Roadside assistance</button><button type="button" class="dl-opt" data-g="Forms">Forms</button></div>
+  <p class="dl-q" id="dl-q2" hidden><span class="dl-n">2</span> <span id="dl-q2t">Choose the cover</span></p>
+  <div class="dl-cards" id="dl-cards"><a class="dl-card" data-g="Car warranty" href="/docs/integrity-absolute-warranty-pds-v3.5.pdf" target="_blank" rel="noopener"><span class="dl-kind">All factory-covered parts</span><b>Integrity Absolute Warranty</b><span class="dl-meta">Product Disclosure Statement and Financial Services Guide · IABSI V3.5 · PDF, 0.4 MB</span><span class="dl-go">Download the PDS</span></a><a class="dl-card" data-g="Car warranty" href="/docs/integrity-total-cover-warranty-pds-v1.2.pdf" target="_blank" rel="noopener"><span class="dl-kind">Factory-covered parts + hybrid system</span><b>Integrity Total Cover Warranty</b><span class="dl-meta">Product Disclosure Statement and Financial Services Guide · IITOC V1.2 · PDF, 0.4 MB</span><span class="dl-go">Download the PDS</span></a><a class="dl-card" data-g="Car warranty" href="/docs/integrity-ev-warranty-pds-v1.1.pdf" target="_blank" rel="noopener"><span class="dl-kind">EV and hybrid parts + battery</span><b>Integrity EV Warranty</b><span class="dl-meta">Product Disclosure Statement and Financial Services Guide · IEVWI V1.1 · PDF, 0.4 MB</span><span class="dl-go">Download the PDS</span></a><a class="dl-card" data-g="Car warranty" href="/docs/integrity-endurance-warranty-pds-v2.2.pdf" target="_blank" rel="noopener"><span class="dl-kind">20 key parts</span><b>Integrity Endurance Warranty</b><span class="dl-meta">Product Disclosure Statement and Financial Services Guide · IENDI V2.2 · PDF, 0.3 MB</span><span class="dl-go">Download the PDS</span></a><a class="dl-card" data-g="Caravan" href="/docs/integrity-caravan-warranty-pds-v2.2.pdf" target="_blank" rel="noopener"><span class="dl-kind">Caravans</span><b>Integrity Caravan Warranty</b><span class="dl-meta">Product Disclosure Statement and Financial Services Guide · IVANI V2.2 · PDF, 0.3 MB</span><span class="dl-go">Download the PDS</span></a><a class="dl-card" data-g="Motorhome" href="/docs/integrity-motorhome-warranty-pds-v2.2.pdf" target="_blank" rel="noopener"><span class="dl-kind">Motorhomes</span><b>Integrity Motorhome Warranty</b><span class="dl-meta">Product Disclosure Statement and Financial Services Guide · IHOMI V2.2 · PDF, 0.3 MB</span><span class="dl-go">Download the PDS</span></a><a class="dl-card" data-g="Motorbike" href="/docs/integrity-motorbike-warranty-pds-v2.2.pdf" target="_blank" rel="noopener"><span class="dl-kind">Motorbikes</span><b>Integrity Motorbike Warranty</b><span class="dl-meta">Product Disclosure Statement and Financial Services Guide · IBIKI V2.2 · PDF, 0.3 MB</span><span class="dl-go">Download the PDS</span></a><a class="dl-card" data-g="Boat" href="/docs/integrity-marine-warranty-pds-v2.2.pdf" target="_blank" rel="noopener"><span class="dl-kind">Boats</span><b>Integrity Marine Warranty</b><span class="dl-meta">Product Disclosure Statement and Financial Services Guide · IMARI V2.2 · PDF, 0.3 MB</span><span class="dl-go">Download the PDS</span></a><a class="dl-card" data-g="Jet ski" href="/docs/integrity-jetski-warranty-pds-v2.2.pdf" target="_blank" rel="noopener"><span class="dl-kind">Jet skis</span><b>Integrity Jetski Warranty</b><span class="dl-meta">Product Disclosure Statement and Financial Services Guide · IJETI V2.2 · PDF, 0.3 MB</span><span class="dl-go">Download the PDS</span></a><a class="dl-card" data-g="Machinery" href="/docs/integrity-machinery-warranty-pds-v1.0.pdf" target="_blank" rel="noopener"><span class="dl-kind">Machinery</span><b>Integrity Machinery Warranty</b><span class="dl-meta">Product Disclosure Statement and Financial Services Guide · IMACI V1.0 · PDF, 2.5 MB</span><span class="dl-go">Download the PDS</span></a><a class="dl-card" data-g="Truck" href="/docs/integrity-truck-warranty-pds-v3.2.pdf" target="_blank" rel="noopener"><span class="dl-kind">Trucks</span><b>Integrity Truck Warranty</b><span class="dl-meta">Product Disclosure Statement and Financial Services Guide · ITRKI V3.2 · PDF, 0.3 MB</span><span class="dl-go">Download the PDS</span></a><a class="dl-card" data-g="Roadside assistance" href="/roadside-assistance/"><span class="dl-kind">3 Star and 5 Star</span><b>Roadside assistance terms</b><span class="dl-meta">Roadside assistance is a membership, not a warranty, so it has no PDS. The key terms for each plan are on the roadside page.</span><span class="dl-go">Read the roadside terms</span></a><a class="dl-card" data-g="Forms" href="https://integritywarranty.com.au/public/assets/images/broucher/Inspection%20Form.pdf" target="_blank" rel="noopener"><span class="dl-kind">Integrity form</span><b>Vehicle Condition Report form</b><span class="dl-meta">For privately bought cars, and for warranty transfers. A licensed mechanical workshop completes it.</span><span class="dl-go">Download the form</span></a><a class="dl-card" data-g="Forms" href="https://integritywarranty.com.au/public/assets/images/broucher/Transfer%20Form.pdf" target="_blank" rel="noopener"><span class="dl-kind">Integrity form</span><b>Warranty Transfer form</b><span class="dl-meta">To move a warranty to the new owner when you sell. Send it to Integrity within 7 days of the sale.</span><span class="dl-go">Download the form</span></a><a class="dl-card" data-g="Forms" href="https://integritywarranty.com.au/public/assets/images/broucher/Service%20Records.pdf" target="_blank" rel="noopener"><span class="dl-kind">Integrity form</span><b>Service Records form</b><span class="dl-meta">A record of each service, with dates and odometer readings.</span><span class="dl-go">Download the form</span></a><a class="dl-card" data-g="Forms" href="https://integritywarranty.com.au/pdf/Claim%20checklist%20-%20Integrity.pdf" target="_blank" rel="noopener"><span class="dl-kind">Integrity form</span><b>Claim checklist</b><span class="dl-meta">What Integrity needs from you and your repairer when you claim.</span><span class="dl-go">Download the form</span></a></div>
+</div>
+<div class="note"><p><b>What is a PDS?</b> A Product Disclosure Statement sets out what a warranty covers, what it does not cover, the claim limits, the servicing you must keep up, how to claim and how to cancel. Each one here also contains the Financial Services Guide. Please read it before you buy.</p></div>
+<h2>All warranty documents</h2>
+<div class="tbl-scroll"><table class="cmp">
+<thead><tr><th scope="col">Warranty</th><th scope="col">In short</th><th scope="col">Version</th><th scope="col">Document</th></tr></thead>
+<tbody><tr><th scope="row">Integrity Absolute Warranty</th><td>All factory-covered parts</td><td>IABSI V3.5</td><td><a href="/docs/integrity-absolute-warranty-pds-v3.5.pdf">Download PDS</a> (0.4 MB)</td></tr><tr><th scope="row">Integrity Total Cover Warranty</th><td>Factory-covered parts + hybrid system</td><td>IITOC V1.2</td><td><a href="/docs/integrity-total-cover-warranty-pds-v1.2.pdf">Download PDS</a> (0.4 MB)</td></tr><tr><th scope="row">Integrity EV Warranty</th><td>EV and hybrid parts + battery</td><td>IEVWI V1.1</td><td><a href="/docs/integrity-ev-warranty-pds-v1.1.pdf">Download PDS</a> (0.4 MB)</td></tr><tr><th scope="row">Integrity Endurance Warranty</th><td>20 key parts</td><td>IENDI V2.2</td><td><a href="/docs/integrity-endurance-warranty-pds-v2.2.pdf">Download PDS</a> (0.3 MB)</td></tr><tr><th scope="row">Integrity Caravan Warranty</th><td>Caravans</td><td>IVANI V2.2</td><td><a href="/docs/integrity-caravan-warranty-pds-v2.2.pdf">Download PDS</a> (0.3 MB)</td></tr><tr><th scope="row">Integrity Motorhome Warranty</th><td>Motorhomes</td><td>IHOMI V2.2</td><td><a href="/docs/integrity-motorhome-warranty-pds-v2.2.pdf">Download PDS</a> (0.3 MB)</td></tr><tr><th scope="row">Integrity Motorbike Warranty</th><td>Motorbikes</td><td>IBIKI V2.2</td><td><a href="/docs/integrity-motorbike-warranty-pds-v2.2.pdf">Download PDS</a> (0.3 MB)</td></tr><tr><th scope="row">Integrity Marine Warranty</th><td>Boats</td><td>IMARI V2.2</td><td><a href="/docs/integrity-marine-warranty-pds-v2.2.pdf">Download PDS</a> (0.3 MB)</td></tr><tr><th scope="row">Integrity Jetski Warranty</th><td>Jet skis</td><td>IJETI V2.2</td><td><a href="/docs/integrity-jetski-warranty-pds-v2.2.pdf">Download PDS</a> (0.3 MB)</td></tr><tr><th scope="row">Integrity Machinery Warranty</th><td>Machinery</td><td>IMACI V1.0</td><td><a href="/docs/integrity-machinery-warranty-pds-v1.0.pdf">Download PDS</a> (2.5 MB)</td></tr><tr><th scope="row">Integrity Truck Warranty</th><td>Trucks</td><td>ITRKI V3.2</td><td><a href="/docs/integrity-truck-warranty-pds-v3.2.pdf">Download PDS</a> (0.3 MB)</td></tr></tbody></table></div>
+<p>Not sure which warranty your car can have? <a href="/?start=warranty#quote">Enter your car</a> and we show only the ones it qualifies for. Already a customer? The PDS that applies to you is the version named on your warranty schedule. Call <a href="tel:0485007300">0485 007 300</a> if you need an earlier version.</p>
+<h2>Forms</h2>
+<div class="tbl-scroll"><table class="cmp">
+<tbody><tr><th scope="row">Vehicle Condition Report form</th><td>For privately bought cars, and for warranty transfers. A licensed mechanical workshop completes it.</td><td><a href="https://integritywarranty.com.au/public/assets/images/broucher/Inspection%20Form.pdf" target="_blank" rel="noopener">Download</a></td></tr><tr><th scope="row">Warranty Transfer form</th><td>To move a warranty to the new owner when you sell. Send it to Integrity within 7 days of the sale.</td><td><a href="https://integritywarranty.com.au/public/assets/images/broucher/Transfer%20Form.pdf" target="_blank" rel="noopener">Download</a></td></tr><tr><th scope="row">Service Records form</th><td>A record of each service, with dates and odometer readings.</td><td><a href="https://integritywarranty.com.au/public/assets/images/broucher/Service%20Records.pdf" target="_blank" rel="noopener">Download</a></td></tr><tr><th scope="row">Claim checklist</th><td>What Integrity needs from you and your repairer when you claim.</td><td><a href="https://integritywarranty.com.au/pdf/Claim%20checklist%20-%20Integrity.pdf" target="_blank" rel="noopener">Download</a></td></tr></tbody></table></div>
+<h2>Roadside assistance</h2>
+<p>Roadside assistance is a membership, not a warranty, so it has no PDS. The key terms for the 3 Star and 5 Star plans are on the <a href="/roadside-assistance/">roadside assistance page</a> and are shown again before you pay.</p>
+<h2>Our own policies</h2>
+<p><a href="/privacy.html">Privacy Policy</a> · <a href="/terms/">Terms of Use</a> · <a href="/complaints/">Complaints</a></p>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="f-top">
+      <div>
+        <a href="/" class="logo" aria-label="MyDriveShield home"><svg class="mark" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="MyDriveShield"><circle cx="24" cy="24" r="21" fill="#F97316"/><circle cx="24" cy="24" r="17.5" stroke="#0B2545" stroke-width="1.3" opacity=".5"/><path d="M10 33c9-2.5 19-2.5 28 0" stroke="#0B2545" stroke-width="2" stroke-linecap="round" opacity=".8"/><path d="M19 33c1.2-7.5 3-13.5 5-19 2 5.5 3.8 11.5 5 19" stroke="#0B2545" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 20v2.6M24 27v2.6" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg><b>MyDrive<span class="o">Shield</span><span class="tm" aria-hidden="true" style="font-family:Arial,Helvetica,sans-serif;font-size:.45em;font-weight:500;line-height:1;vertical-align:top;margin-left:2px;letter-spacing:0">™</span></b></a>
+        <p class="f-about">Extended vehicle warranty and emergency roadside assistance for used-car owners across Australia. Backed by Integrity Car Care Pty Ltd.</p>
+      </div>
+      <div class="f-col"><h4>Protection</h4><a href="/extended-car-warranty/">Extended car warranty</a><a href="/roadside-assistance/">Roadside assistance</a><a href="/private-sale-car-warranty/">Private sale warranty</a><a href="/high-kilometre-car-warranty/">High-km &amp; older cars</a><a href="/hybrid-electric-car-warranty/">Hybrid &amp; EV warranty</a><a href="/what-extended-car-warranty-covers/">What a warranty covers</a><a href="/extended-warranty-vs-consumer-rights/">Warranty vs your rights</a><a href="/?start=warranty#quote">Get my price</a></div>
+        <div class="f-col"><h4>More warranties</h4><a href="/caravan-warranty/">Caravan warranty</a><a href="/motorhome-warranty/">Motorhome warranty</a><a href="/motorbike-warranty/">Motorbike warranty</a><a href="/boat-warranty/">Boat warranty</a><a href="/jet-ski-warranty/">Jet ski warranty</a><a href="/machinery-warranty/">Machinery warranty</a><a href="/truck-warranty/">Truck warranty</a></div>
+        <div class="f-col"><h4>Help</h4><a href="/faq/">FAQ</a><a href="/faq/#forms">Transfers &amp; forms</a><a href="/documents/">Product documents (PDS)</a><a href="/search/">Search</a><a href="/partners">Partner portal</a></div>
+        <div class="f-col"><h4>Get in touch</h4><a href="tel:0485007300">0485 007 300</a><a href="mailto:quotes@mydriveshield.com.au">quotes@mydriveshield.com.au</a><a href="/contact/">Contact us</a><a href="/#contact">Request a callback</a><a href="tel:0391206666">Claims: Integrity 03 9120 6666</a></div>
+      </div>
+      <p class="f-legal">MyDriveShield provides information about vehicle warranty and roadside assistance products and facilitates quote requests. We give factual information only. We do not give general or personal financial product advice, or insurance or legal advice. Coverage, exclusions, eligibility, waiting periods, claim limits and terms depend on the relevant product documentation and provider approval. Warranty products are issued by Integrity Car Care Pty Ltd (PO Box 2122 Traralgon VIC 3844 · 03 9120 6666 · admin@integritywarranty.com.au). MyDriveShield (ABN 36 667 087 685), PO Box 1666, Potts Point NSW 1335, Authorised Representative No. 001323971 of Integrity Car Care Pty Ltd (ABN 58 056 621 893, AFSL 247069). All prices include GST. Cover is subject to the full terms and conditions of the relevant warranty product, available upon request. Pre-existing conditions are excluded. Vehicle category and eligibility are subject to approval. Please read the product terms before purchasing. All quotes are subject to assessment and approval.</p>
+    <div class="f-bottom"><span>© 2026 MyDriveShield. All rights reserved.</span><span><a href="/privacy.html">Privacy Policy</a> · <a href="/terms/">Terms of Use</a> · <a href="/complaints/">Complaints</a></span></div>
+  </div>
+</footer>
+<script>
+  const hdr=document.getElementById('hdr');
+  addEventListener('scroll',()=>hdr.classList.toggle('scrolled',scrollY>10));
+  const burger=document.getElementById('burger'),menu=document.getElementById('menu');
+  burger.addEventListener('click',()=>menu.classList.toggle('open'));
+  document.querySelectorAll('.qa button').forEach(b=>b.addEventListener('click',()=>{
+    const qa=b.parentElement, open=qa.classList.contains('open');
+    document.querySelectorAll('.qa').forEach(x=>{x.classList.remove('open'); const bb=x.querySelector('button'); if(bb) bb.setAttribute('aria-expanded','false');});
+    if(!open){qa.classList.add('open'); b.setAttribute('aria-expanded','true');}
+  }));
+</script>
+<script src="/assets/chat.js?v=20261028" defer></script>
+<script>
+(function(){var dl=document.getElementById('dl');if(!dl)return;dl.classList.add('js');
+var opts=[].slice.call(dl.querySelectorAll('.dl-opt')),cards=[].slice.call(dl.querySelectorAll('.dl-card')),q2=document.getElementById('dl-q2'),q2t=document.getElementById('dl-q2t');
+function pick(g){opts.forEach(function(o){o.setAttribute('aria-pressed',o.dataset.g===g?'true':'false')});
+cards.forEach(function(c){c.classList.toggle('on',c.dataset.g===g)});q2.hidden=false;
+q2t.textContent=g==='Forms'?'Choose the form':g==='Roadside assistance'?'Roadside terms':'Choose the cover';}
+opts.forEach(function(o){o.setAttribute('aria-pressed','false');o.addEventListener('click',function(){pick(o.dataset.g)})});
+pick(opts[0].dataset.g);})();
+</script>
+</body>
+</html>
