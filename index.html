@@ -624,6 +624,97 @@
   .ferr a{color:#B91C1C;text-decoration:underline}
   [aria-invalid="true"]{border-color:#DC2626!important;box-shadow:0 0 0 3px rgba(220,38,38,.15)!important}
 .guides{list-style:none;padding:0;margin:0;display:grid;gap:4px 24px;grid-template-columns:1fr 1fr}.guides li{padding:8px 0;line-height:1.4;border-bottom:1px solid #e5e7eb}@media(max-width:560px){.guides{grid-template-columns:1fr 1fr;font-size:14px}.contact-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:12px!important}.contact-grid .cc{padding:16px 10px;min-width:0}.contact-grid .cc a,.contact-grid .cc p{overflow-wrap:anywhere;font-size:14px}.contact-grid .cc a[href^='tel']{white-space:nowrap;font-size:16px}.hq{padding:12px}}.guides a{font-weight:600}
+/* ===== Screens mode (29/11/2026): tile home, one question per screen ===== */
+.hm-q{font-size:clamp(27px,4.6vw,46px);font-weight:800;line-height:1.08;margin:8px 0 16px;color:#fff;letter-spacing:-.01em}
+.hm-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:620px}
+.hm-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:98px;padding:10px 4px;border-radius:14px;background:#fff;color:var(--navy);text-align:center;border:2px solid transparent;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.hm-tile svg{width:36px;height:36px;stroke:var(--orange);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hm-tile svg .w{fill:#fff}
+.hm-tile b{font-size:14.5px;line-height:1.15}
+.hm-tile small{font-size:11.5px;color:var(--muted);font-weight:500}
+.hm-tile:hover,.hm-tile:focus-visible{border-color:var(--orange)}
+.hm-car{grid-column:1/-1;flex-direction:row;gap:14px;min-height:86px;justify-content:flex-start;padding:12px 16px;text-align:left}
+.hm-car svg{width:48px;height:48px;flex:none}
+.hm-car .hm-t{display:flex;flex-direction:column;gap:2px}
+.hm-car b{font-size:19px}
+.hm-car small{font-size:13px}
+.hm-car .go{margin-left:auto;background:var(--orange);color:#fff;border-radius:999px;padding:10px 16px;font-weight:700;font-size:14px;white-space:nowrap}
+.hm-trust{margin-top:14px;font-size:13px;color:#CBD5E1;max-width:620px;line-height:1.5}
+.hm-trust a{color:#fff;font-weight:700;text-decoration:underline}
+@media(max-width:760px){
+  .hx .hx-media,.hx .hx-shade{display:none}
+  .hx .hx-inner{padding-top:20px;padding-bottom:22px;min-height:0}
+  .hx-eyebrow{font-size:11.5px}
+  .hm-grid{gap:8px}
+  .hm-tile{min-height:88px}
+  .hm-tile b{font-size:13px}
+  .hm-car b{font-size:17px}
+  .hm-car .go{padding:9px 12px;font-size:13px}
+}
+.folds{max-width:1020px;margin:0 auto;padding:6px 16px 8px}
+details.fold{border-bottom:1px solid #e5e7eb}
+details.fold>summary{list-style:none;cursor:pointer;padding:19px 4px;font-weight:700;font-size:17px;color:var(--navy);display:flex;justify-content:space-between;align-items:center;gap:12px}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary::after{content:"+";font-size:24px;line-height:1;color:var(--orange);font-weight:400}
+details.fold[open]>summary::after{content:"\2212"}
+details.fold>section.pad{padding:6px 0 30px!important;background:none!important}
+details.fold .sec-head{display:none}
+details.fold>summary:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+
+html.screens #quote{display:none}
+html.screens body.app-on{overflow:hidden}
+html.screens body.app-on #quote{display:flex;flex-direction:column;position:fixed;inset:0;z-index:2147482000;background:#F4F6FA;padding:0;margin:0;overflow:hidden}
+html.screens body.app-on #quote>.container{flex:1;min-height:0;display:flex;flex-direction:column;max-width:none;width:100%;padding:0}
+html.screens #quote .section-head,html.screens #quote .wizard-progress,html.screens #quote .wizard-nav{display:none!important}
+html.screens #quote .wizard-wrap{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;width:100%;max-width:600px;margin:0 auto;padding:6px 18px 22px}
+html.screens #quote .wizard-card{background:none;border:0;box-shadow:none;padding:0;margin:0;max-width:none}
+html.screens .wizard-card:not(.sub-all)>*:not(.sub-path):not(.sub-on),html.screens .wizard-card:not(.sub-all) .sub-path>*:not(.sub-path):not(.sub-on){display:none!important}
+html.screens .wizard-card .form-row{display:block}
+html.screens .wizard-card .form-group{margin-bottom:14px}
+html.screens #step-1 .form-group>label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+html.screens #step-1 select,html.screens #step-1 input[type=text],html.screens #step-1 input[type=number]{font-size:19px;padding:15px 14px;min-height:58px}
+html.screens #ps-roadside,html.screens .level-grid.has-slider,html.screens #step-2 .price-summary,html.screens #step-3 .price-summary,html.screens #step-3 .ro-icon,html.screens #abs-tc-note{display:none!important}
+html.screens .product-sel-grid{display:flex;flex-direction:column;gap:12px}
+html.screens .roadside-grid{display:flex;flex-direction:column;gap:10px}
+html.screens .roadside-opt{text-align:left;padding:14px 16px}
+html.screens .fuel-opts{grid-template-columns:1fr}
+html.screens .fuel-opt{padding:16px}
+html.screens .fuel-opt strong{font-size:17px}
+html.screens .drive-opts{display:grid;grid-template-columns:1fr;gap:10px}
+html.screens .drive-btn{padding:18px;font-size:17px}
+#app-top{display:none}
+html.screens body.app-on #app-top{display:flex;align-items:center;gap:12px;padding:10px 12px;background:#fff;border-bottom:1px solid #E5E7EB;flex:none}
+#app-top button{width:44px;height:44px;border-radius:50%;border:0;background:#F1F5F9;color:var(--navy);font-size:26px;line-height:1;cursor:pointer;flex:none}
+.app-prog{flex:1;height:8px;border-radius:99px;background:#E5E7EB;overflow:hidden}
+.app-prog i{display:block;height:100%;width:0;background:var(--orange);border-radius:99px;transition:width .25s}
+#app-head{display:none}
+html.screens body.app-on #app-head{display:block;padding:18px 0 14px}
+#app-q{font-size:clamp(23px,5.4vw,30px);line-height:1.15;color:var(--navy);margin:0;font-weight:800}
+#app-hint{margin:8px 0 0;color:var(--muted);font-size:15px;line-height:1.45}
+#app-hint a{color:var(--navy);font-weight:700;text-decoration:underline}
+#app-hint:empty{display:none}
+#app-bar{display:none}
+html.screens body.app-on #app-bar{display:flex;align-items:center;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #E5E7EB;flex:none;width:100%}
+html.screens body.app-on #app-bar>div{max-width:600px;margin:0 auto;display:flex;align-items:center;gap:12px;width:100%}
+#app-price{flex:1;font-size:14px;color:var(--muted);line-height:1.25}
+#app-price b{display:block;font-size:22px;color:var(--navy)}
+#app-next{min-width:132px;justify-content:center}
+#app-msg{color:#B91C1C;font-weight:700;font-size:14.5px;margin:10px 0 0}
+#app-msg:empty{display:none}
+.lvs{background:#fff;border:1px solid #E5E7EB;border-radius:16px;padding:18px 16px 14px;margin:2px 0 20px}
+.lvs-name{font-size:13px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--orange)}
+.lvs-limit{font-size:30px;font-weight:800;color:var(--navy);line-height:1.1;margin-top:4px}
+.lvs-sub{font-size:14px;color:var(--muted);margin-top:4px}
+.lvs input[type=range]{width:100%;margin:18px 0 6px;height:34px;accent-color:var(--orange)}
+.lvs-ends{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);font-weight:600}
+.lvs-count{font-size:12.5px;color:var(--muted);margin-top:8px}
+html:not(.screens) .lvs{display:none}
+html.screens body.app-on .mdsc-btn{display:none!important}
+#app-help{font-size:20px!important;font-weight:800}
+html.screens #step-4 h3,html.screens #step-2 [id$="-duration"] label:first-child{display:none}
+html.screens #quote .duration-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(54px,1fr));gap:8px}
+html.screens #quote .dur-btn{padding:10px 4px}
+html.screens #step-callback>h2{display:none}
 </style>
 <!-- Google tag (gtag.js): GA4 + Google Ads. Single loader, placed in <head> on every page. -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-HZMK5CPS6Z"></script>
@@ -740,6 +831,17 @@ document.addEventListener('click', function(ev){
 
 <!-- Hero (front door v2, 27/10/2026) -->
 <main id="main">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="t-car" viewBox="0 0 48 48"><path d="M8 31H5v-7l5-10h20l8 10h5v7h-3M16 31h16M11 24h27"/><circle class="w" cx="12" cy="32" r="4"/><circle class="w" cx="36" cy="32" r="4"/></symbol>
+<symbol id="t-caravan" viewBox="0 0 48 48"><rect x="4" y="12" width="32" height="19" rx="4"/><path d="M36 28h9M26 31V19h5v12"/><rect x="9" y="17" width="10" height="6" rx="1"/><circle class="w" cx="17" cy="33" r="4"/></symbol>
+<symbol id="t-motorhome" viewBox="0 0 48 48"><path d="M8 31H4V15a3 3 0 0 1 3-3h24l9 9h4v10h-3M16 31h17M31 12v9h9"/><rect x="9" y="17" width="10" height="6" rx="1"/><circle class="w" cx="12" cy="32" r="4"/><circle class="w" cx="37" cy="32" r="4"/></symbol>
+<symbol id="t-bike" viewBox="0 0 48 48"><circle cx="10" cy="31" r="6"/><circle cx="38" cy="31" r="6"/><path d="M10 31l8-11h11l9 11M18 20l-3-4h-4M29 20l3-5h5M22 31l7-11"/></symbol>
+<symbol id="t-boat" viewBox="0 0 48 48"><path d="M4 27h40l-6 9H10zM14 27v-8h13l7 8M20 19v-8"/><path d="M4 42c4-3 8 3 12 0s8 3 12 0 8 3 12 0"/></symbol>
+<symbol id="t-jetski" viewBox="0 0 48 48"><path d="M3 31c9 0 12-8 22-8h8l11 8-4 5H9zM25 23l-3-7h-6"/><path d="M4 42c4-3 8 3 12 0s8 3 12 0 8 3 12 0"/></symbol>
+<symbol id="t-truck" viewBox="0 0 48 48"><path d="M7 31H3V12h24v19M15 31h16M27 18h9l8 8v5h-3"/><circle class="w" cx="11" cy="32" r="4"/><circle class="w" cx="36" cy="32" r="4"/></symbol>
+<symbol id="t-machine" viewBox="0 0 48 48"><rect x="4" y="32" width="26" height="8" rx="4"/><path d="M8 32V20h12v12M20 26l11-14 10 9-3 10h-8l4-7"/></symbol>
+<symbol id="t-road" viewBox="0 0 48 48"><path d="M24 6l20 34H4zM24 19v10M24 34v1"/></symbol>
+</defs></svg>
 <section class="hx" id="home" aria-labelledby="hx-title">
   <div class="hx-media" id="hx-media">
     <picture class="hx-slide on">
@@ -751,56 +853,25 @@ document.addEventListener('click', function(ev){
   <div class="wrap hx-inner">
     <div class="hx-copy">
       <h1 class="hx-eyebrow">Extended car warranty &amp; roadside assistance for used cars</h1>
-      <p id="hx-title" class="hx-title">More confidence.<br><span>Every kilometre.</span></p>
-      <form class="hq" id="hq" aria-label="Start your price">
-        <div><label for="hq-make">Make</label><select id="hq-make"><option value="">Select make</option></select></div>
-        <div><label for="hq-year">Year</label><select id="hq-year"><option value="">Select year</option></select></div>
-        <div><label for="hq-odo">Kilometres</label><input id="hq-odo" type="number" inputmode="numeric" min="0" max="500000" placeholder="e.g. 85000"></div>
-        <button type="submit" class="btn btn-primary btn-lg">See my price</button>
-      </form>
-      <p class="hx-intro">For Australian used-car owners. An extended vehicle warranty helps pay for eligible repairs to major mechanical and electrical parts after the manufacturer's warranty ends. Roadside assistance gets you help when you break down. See your price online before you give us any contact details.</p>
-      <p class="hx-alt"><a href="/roadside-assistance/">Only want roadside assistance? Compare plans from $88 a year</a></p>
-      <p class="hx-note">Prices include GST. Cover is subject to eligibility and the product terms.</p>
+      <p id="hx-title" class="hm-q">What do you want to cover?</p>
+      <div class="hm-grid">
+        <a class="hm-tile hm-car" href="#quote" onclick="startWarranty();return false;"><svg aria-hidden="true"><use href="#t-car"/></svg><span class="hm-t"><b>Car, ute or 4WD</b><small>Warranty from $746. Price in 2 minutes.</small></span><span class="go">Get my price</span></a>
+        <a class="hm-tile" href="/caravan-warranty/"><svg aria-hidden="true"><use href="#t-caravan"/></svg><b>Caravan</b><small>from $375</small></a>
+        <a class="hm-tile" href="/motorhome-warranty/"><svg aria-hidden="true"><use href="#t-motorhome"/></svg><b>Motorhome</b><small>from $750</small></a>
+        <a class="hm-tile" href="/motorbike-warranty/"><svg aria-hidden="true"><use href="#t-bike"/></svg><b>Motorbike</b><small>from $232</small></a>
+        <a class="hm-tile" href="/boat-warranty/"><svg aria-hidden="true"><use href="#t-boat"/></svg><b>Boat</b><small>from $500</small></a>
+        <a class="hm-tile" href="/jet-ski-warranty/"><svg aria-hidden="true"><use href="#t-jetski"/></svg><b>Jet ski</b><small>from $589</small></a>
+        <a class="hm-tile" href="/truck-warranty/"><svg aria-hidden="true"><use href="#t-truck"/></svg><b>Truck</b><small>from $2,500</small></a>
+        <a class="hm-tile" href="/machinery-warranty/"><svg aria-hidden="true"><use href="#t-machine"/></svg><b>Machinery</b><small>from $942</small></a>
+        <a class="hm-tile" href="#quote" onclick="startRoadsideOnly();return false;"><svg aria-hidden="true"><use href="#t-road"/></svg><b>Roadside</b><small>from $88</small></a>
+      </div>
+      <p class="hm-trust">Warranties issued by Integrity Car Care. Prices include GST. Pay securely by card. Questions? <a href="tel:0485007300">Call 0485 007 300</a></p>
     </div>
   </div>
 </section>
 
-<!-- Intent -->
-<section class="intent" aria-labelledby="intent-title">
-  <div class="wrap">
-    <h2 id="intent-title">What brings you here?</h2>
-    <div class="intent-grid">
-      <a class="ic-card" href="#quote" onclick="startWarranty();return false;">
-        <svg aria-hidden="true"><use href="#ic-warranty"/></svg>
-        <span><h3>I've bought a used car, or I'm about to</h3><p>Check which warranty options your car qualifies for, compare cover and claim limits, and see the full price.</p><span class="ic-go">Check my warranty options &rarr;</span></span>
-      </a>
-      <a class="ic-card" href="/roadside-assistance/">
-        <svg aria-hidden="true"><use href="#ic-roadside"/></svg>
-        <span><h3>I want help if I break down</h3><p>Compare 3 Star and 5 Star roadside plans from $88 a year. You don't need a warranty to buy roadside.</p><span class="ic-go">Compare roadside plans &rarr;</span></span>
-      </a>
-    </div>
-    <div class="intent-more">
-      <a href="/private-sale-car-warranty/">Bought privately? See what's needed first</a>
-      <a href="/partners">Dealer, broker or workshop? Partner with us</a>
-    </div>
-    <div class="cat-row" aria-labelledby="cat-title">
-      <h3 id="cat-title">Not a car? We also arrange Integrity warranties for</h3>
-      <div class="cat-grid"><a class="cat-tile" href="/caravan-warranty/"><b>Caravans</b><span>from $375</span></a><a class="cat-tile" href="/jet-ski-warranty/"><b>Jet skis</b><span>from $589</span></a><a class="cat-tile" href="/boat-warranty/"><b>Boats</b><span>from $500</span></a><a class="cat-tile" href="/motorbike-warranty/"><b>Motorbikes</b><span>from $232</span></a><a class="cat-tile" href="/motorhome-warranty/"><b>Motorhomes</b><span>from $750</span></a><a class="cat-tile" href="/machinery-warranty/"><b>Machinery</b><span>from $942</span></a><a class="cat-tile" href="/truck-warranty/"><b>Trucks</b><span>from $2,500</span></a></div>
-      <p class="cat-note">Prices include GST. Each page shows who qualifies, every claim limit and every price.</p>
-    </div>
-  </div>
-  <div class="trust">
-    <div class="wrap">
-      <ul>
-        <li>Warranties issued by Integrity Car Care</li>
-        <li>All prices include GST</li>
-        <li>Secure card payment through Stripe</li>
-        <li>Talk to a real person on 0485 007 300</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
+<div class="folds">
+<details class="fold"><summary>Warranty and roadside: what we sell and prices from</summary>
 <!-- Products -->
 <section class="pad" id="products" aria-labelledby="prod-title" style="padding-top:30px">
   <div class="wrap">
@@ -839,7 +910,9 @@ document.addEventListener('click', function(ev){
     </div>
   </div>
 </section>
+</details>
 
+<details class="fold"><summary>How buying works</summary>
 <!-- Buying and activation -->
 <section class="pad why" aria-labelledby="act-title">
   <div class="wrap">
@@ -853,7 +926,9 @@ document.addEventListener('click', function(ev){
     <p class="act-note"><b>Paying does not start your cover on its own.</b> Your warranty is in place once Integrity issues your schedule, from the start date shown on it. If your vehicle can't be accepted, we'll tell you and arrange a refund.</p>
   </div>
 </section>
+</details>
 
+<details class="fold"><summary>Common questions and guides</summary>
 <!-- Essential FAQs -->
 <section class="pad why" id="faq" aria-labelledby="faq-title">
   <div class="wrap">
@@ -885,16 +960,9 @@ document.addEventListener('click', function(ev){
     </ul>
   </div>
 </section>
+</details>
+</div>
 
-<!-- Final action -->
-<section class="final" aria-labelledby="final-title">
-  <h2 id="final-title">Ready when you are</h2>
-  <p>Check your price in about two minutes. No contact details needed to see it.</p>
-  <div class="hx-actions">
-    <a href="#quote" class="btn btn-primary btn-lg" onclick="startWarranty();return false;">Check my warranty options</a>
-    <a href="/roadside-assistance/" class="btn btn-light btn-lg">Compare roadside plans</a>
-  </div>
-</section>
 <!-- Quote wizard -->
 <section id="quote" class="wizard-bg">
   <div class="container">
@@ -1593,6 +1661,8 @@ document.addEventListener('click', function(ev){
   </div>
 </section>
 
+<div class="folds">
+<details class="fold" id="contact-fold" open><summary>Contact and claims</summary>
 <!-- Contact -->
 <section class="pad" id="contact">
   <div class="wrap">
@@ -1607,6 +1677,8 @@ document.addEventListener('click', function(ev){
     </div>
   </div>
 </section>
+</details>
+</div>
 
 </main>
 
@@ -3224,6 +3296,235 @@ updatePrices();
     startWarranty();
     setTimeout(function(){ const m = document.getElementById('v-model'); m && m.focus({preventScroll:true}); }, 700);
   });
+})();
+</script>
+<script>
+// ===== Screens mode (29/11/2026). One question per screen for the price flow, on phones and desktop.
+// Not used for staff quotes, customer pay links, or ?classic=1: those keep the single-page layout.
+(function(){
+  const quote = document.getElementById('quote'); if(!quote) return;
+  const classic = /[?&]classic=1\b/.test(location.search) || /[?&]q=[A-Za-z0-9_-]{16,64}/.test(location.search) || /[?&]staff=1\b/.test(location.search) || (typeof staffMode!=='undefined' && !!staffMode);
+  if(classic) return;
+  document.documentElement.classList.add('screens');
+  const $ = id => document.getElementById(id);
+  const grp = id => { const e = $(id); return e ? (e.closest('.form-group') || e) : null; };
+  const val = id => (($(id)||{}).value || '').trim();
+  const wrap = quote.querySelector('.wizard-wrap');
+
+  // Chrome: top bar, question heading, bottom bar
+  const top = document.createElement('div'); top.id = 'app-top';
+  top.innerHTML = '<button type="button" id="app-back" aria-label="Back">&lsaquo;</button><div class="app-prog" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100"><i id="app-prog-i"></i></div><button type="button" id="app-help" aria-label="Ask a question">?</button><button type="button" id="app-x" aria-label="Close and return to the home page">&times;</button>';
+  quote.insertBefore(top, quote.firstChild);
+  const head = document.createElement('div'); head.id = 'app-head';
+  head.innerHTML = '<h2 id="app-q" tabindex="-1"></h2><p id="app-hint"></p>';
+  wrap.insertBefore(head, wrap.firstChild);
+  const bar = document.createElement('div'); bar.id = 'app-bar';
+  bar.innerHTML = '<div><div id="app-price"></div><button type="button" class="btn btn-primary btn-lg" id="app-next">Next</button></div>';
+  quote.appendChild(bar);
+  const msg = document.createElement('p'); msg.id = 'app-msg'; msg.setAttribute('role','alert'); wrap.appendChild(msg);
+
+  const isRs = () => state.product === 'roadside';
+  const need = (id, text) => { if(val(id)) return true; say(text); const e = $(id); e && e.focus(); return false; };
+  function say(t){ msg.textContent = t || ''; if(t) msg.scrollIntoView({block:'nearest'}); }
+  function streetOk(){
+    const street = val('c-street');
+    if(/^\s*(p\.?\s*o\.?\s*box|gpo\b|locked bag|private bag)/i.test(street)){ say('Please enter the street address where the vehicle is kept. A PO Box cannot be used.'); return false; }
+    if(!/\d/.test(street) || !/[A-Za-z]{3,}/.test(street) || street.toLowerCase() === val('c-suburb').toLowerCase()){ say('Please enter your full street address, including the number and street name.'); return false; }
+    return true;
+  }
+  // Which details screen a sign-up message belongs to: 1 address, 2 vehicle, 3 purchase, 4 the six questions
+  function signupScreen(m){
+    if(/street address|PO Box/i.test(m)) return 1;
+    if(typeof isWarrantySale==='function' && !isWarrantySale()) return 2;
+    if(/registration|registered in|VIN/i.test(m)) return 2;
+    if(/six questions|can't sell this warranty online/i.test(m)) return 4;
+    return 3;
+  }
+  function signupOk(n){ const m = validateSignup(); if(m && signupScreen(m) <= n){ say(m); return false; } return true; }
+  const wsale = () => typeof isWarrantySale!=='function' || isWarrantySale();
+
+  const SUBS = {
+    1: [
+      { k:'make',  q:'What make is it?', hint:'The brand, for example Toyota, Ford or Mazda.', els:()=>[grp('v-make')], ok:()=>need('v-make','Please choose the make.') },
+      { k:'model', q:'What model is it?', hint:'For example Corolla, Ranger or CX-5.', els:()=>[grp('v-model')], ok:()=> val('v-model').length>=2 || need('__','Please type the model.') },
+      { k:'year',  q:'What year was it made?', hint:'It is on your registration papers.', els:()=>[grp('v-year')], ok:()=>need('v-year','Please choose the year.') },
+      { k:'odo',   q:'How many kilometres has it done?', hint:'The number on the dashboard. Close enough is fine for a price.', els:()=>[grp('v-odo')], ok:()=> (val('v-odo')!=='' && parseInt(val('v-odo'),10)>=0) || need('__','Please type the kilometres.') },
+      { k:'fuel',  q:'What does it run on?', els:()=>[grp('fuel-opts')], skip:isRs, ok:()=> fuelChosen() || need('__','Please choose one.') },
+      { k:'drive', q:'Is it 2WD or 4WD?', hint:'4WD and AWD cost $110 more.', els:()=>[$('drive-group')], skip:isRs, ok:()=> state.driveSet || need('__','Please choose one.') }
+    ],
+    2: [
+      { k:'product', q:'Choose your warranty', hint:'These are the warranties your car can have. Tap one.', els:()=>[$('ps-car'), quote.querySelector('#step-2 .product-sel-grid'), $('roadside-only-note')] },
+      { k:'level', q:'How much cover, and for how long?', hint:'Slide to change the most the warranty pays for one claim. Your price is at the bottom.', els:()=>[$('absolute-duration'), $('totalcover-duration'), $('ev-duration'), $('endurance-duration'), $('endurance-enquiry')] }
+    ],
+    3: [
+      { k:'roadside', q:()=> isRs() ? 'Choose your roadside plan' : 'Add roadside assistance?', hint:'24-hour breakdown help. It starts two working days after you pay.', els:()=>[quote.querySelector('#step-3 .roadside-grid'), $('rs-duration')] }
+    ],
+    4: [
+      { k:'you', q:'Who is the cover for?', els:()=>[grp('c-first'), grp('c-last'), grp('c-email'), grp('c-phone')],
+        ok:()=> need('c-first','Please type your first name.') && need('c-last','Please type your last name.') && (/^\S+@\S+\.\S+$/.test(val('c-email')) || need('__','Please type your email address.')) && need('c-phone','Please type your phone number.') },
+      { k:'addr', q:'Where is the vehicle kept?', els:()=>[grp('c-street'), grp('c-company'), grp('c-suburb'), grp('c-postcode'), grp('c-state')],
+        ok:()=> streetOk() && need('c-suburb','Please type the suburb.') && (/^\d{4}$/.test(val('c-postcode')) || need('__','Please type a 4-digit postcode.')) && need('c-state','Please choose the state.') },
+      { k:'veh', q:'Your vehicle', hint:()=> wsale() ? 'The registration and VIN are on your registration papers.' : '', els:'veh', ok:()=>signupOk(2) },
+      { k:'buy', q:'About the purchase', els:'buy', skip:()=>!wsale(), ok:()=>signupOk(3) },
+      { k:'six', q:'Before you buy, please confirm', els:'six', skip:()=>!wsale(), ok:()=>signupOk(4) },
+      { k:'pay', q:'Check and pay', els:'pay' }
+    ]
+  };
+
+  // Tag each element with the screen it belongs to; containers on the way up become pass-through paths.
+  function tag(card, el, key){
+    if(!el || !card.contains(el) || el===card) return;
+    el.dataset.sub = key; el.classList.remove('sub-path');
+    for(let p = el.parentElement; p && p !== card; p = p.parentElement){ if(!p.dataset.sub) p.classList.add('sub-path'); }
+  }
+  [1,2,3].forEach(n => { const card = $('step-'+n); SUBS[n].forEach(s => s.els().forEach(e => tag(card, e, s.k))); });
+  (function(){
+    const card = $('step-4'), wx = $('w-extra');
+    SUBS[4].slice(0,2).forEach(s => s.els().forEach(e => tag(card, e, s.k)));
+    let big = null, after = false;
+    if(wx){
+      [...wx.children].forEach(c => { if(!big && c.classList.contains('wo') && !c.classList.contains('form-row') && c.querySelector('.q-item')) big = c; });
+      [...wx.children].forEach(c => { if(c === big){ after = true; return; } tag(card, c, after ? 'six' : 'veh'); });
+      if(big){ let six = false; [...big.children].forEach(c => { if(c.id === 'q-prefilled' || c.id === 'q-head') six = true; tag(card, c, six ? 'six' : 'buy'); }); }
+    }
+    let pay = false;
+    [...card.children].forEach(c => { if(c === wx){ pay = true; return; } if(pay && !c.classList.contains('wizard-nav')) tag(card, c, 'pay'); });
+  })();
+
+  // Level slider: one slider per warranty, built from that warranty's own level buttons (only the levels the car qualifies for).
+  const sliders = [];
+  ['absolute-duration','totalcover-duration','ev-duration','endurance-duration'].forEach(id => {
+    const block = $(id); if(!block) return; const grid = block.querySelector('.level-grid'); if(!grid) return;
+    grid.classList.add('has-slider');
+    const box = document.createElement('div'); box.className = 'lvs';
+    box.innerHTML = '<div class="lvs-name"></div><div class="lvs-limit"></div><div class="lvs-sub">The most the warranty pays for one claim</div><input type="range" min="0" max="0" step="1" value="0" aria-label="Cover level"><div class="lvs-ends"><span>Lower price</span><span>Higher claim limit</span></div><div class="lvs-count"></div>';
+    grid.insertAdjacentElement('afterend', box);
+    const range = box.querySelector('input');
+    const avail = () => [...grid.querySelectorAll('.lv-btn')].filter(b => !b.classList.contains('disabled') && b.style.display !== 'none');
+    range.addEventListener('input', () => { const a = avail(); const b = a[+range.value]; if(b) b.click(); sync(); refreshBar(); });
+    function sync(){
+      const a = avail(); let i = a.findIndex(b => b.classList.contains('selected')); if(i < 0) i = a.length - 1;
+      range.max = Math.max(0, a.length - 1); range.value = Math.max(0, i);
+      const multi = a.length > 1; range.style.display = multi ? '' : 'none'; box.querySelector('.lvs-ends').style.display = multi ? '' : 'none';
+      const b = a[i]; box.style.display = b ? '' : 'none'; if(!b) return;
+      const t = c => { const e = b.querySelector(c); return e ? e.textContent.replace(/\s+/g,' ').trim() : ''; };
+      box.querySelector('.lvs-name').textContent = t('.lv-name');
+      box.querySelector('.lvs-limit').textContent = t('.lv-limit').replace('/claim',' per claim');
+      box.querySelector('.lvs-count').textContent = multi ? ('Choice ' + (i+1) + ' of ' + a.length + ' for this car') : 'This is the level this car qualifies for';
+      range.setAttribute('aria-valuetext', t('.lv-name') + ', ' + t('.lv-limit'));
+    }
+    sliders.push(sync);
+  });
+
+  let pos = 0, dir = 1;
+  const list = () => (SUBS[curStep] || []).filter(s => !s.skip || !s.skip());
+  const cbOpen = () => { const c = $('step-callback'); return !!c && c.style.display === 'block'; };
+  const isOpen = () => document.body.classList.contains('app-on');
+  const txt = v => typeof v === 'function' ? v() : (v || '');
+
+  function refreshBar(){
+    const price = $('app-price'); if(!price) return;
+    let show = !cbOpen() && (curStep > 2 || (curStep === 2 && (list()[pos]||{}).k === 'level') || (curStep === 3));
+    let total = 0; try{ total = calcTotal().total; }catch(e){}
+    price.innerHTML = (show && total > 0) ? '<b>$' + Number(total).toLocaleString('en-AU') + '</b>Total, including GST' : '';
+    sliders.forEach(f => f());
+  }
+  function render(){
+    if(!isOpen()) return;
+    say('');
+    const cb = cbOpen(), cbCard = $('step-callback');
+    if(cbCard) cbCard.classList.toggle('sub-all', true);
+    const L = list(); if(pos >= L.length) pos = L.length - 1; if(pos < 0) pos = 0;
+    const s = L[pos] || {};
+    if(!cb){
+      const card = $('step-'+curStep);
+      card && card.querySelectorAll('[data-sub]').forEach(e => e.classList.toggle('sub-on', e.dataset.sub === s.k));
+      $('app-q').textContent = txt(s.q); $('app-hint').textContent = txt(s.hint);
+    } else {
+      const lab = (typeof CAT_LABELS!=='undefined' && CAT_LABELS[callbackSource]) || '';
+      $('app-q').textContent = lab ? lab.replace(' Warranty',' warranty') + ' quote' : 'We will call you';
+      $('app-hint').textContent = '';
+    }
+    // progress across the whole path
+    let done = 0, all = 0;
+    [1,2,3,4].forEach(n => { if(n === 2 && isRs()) return; const c = SUBS[n].filter(x => !x.skip || !x.skip()).length; all += c; if(n < curStep) done += c; else if(n === curStep) done += pos; });
+    const pct = cb ? 100 : Math.round(100 * (done + 1) / Math.max(1, all));
+    $('app-prog-i').style.width = pct + '%'; top.querySelector('.app-prog').setAttribute('aria-valuenow', pct);
+    $('app-next').style.display = (cb || s.k === 'pay') ? 'none' : '';
+    $('app-next').textContent = (curStep === 3 || (curStep === 2 && s.k === 'level')) ? 'Continue' : 'Next';
+    bar.style.display = (cb) ? 'none' : '';
+    refreshBar();
+    wrap.scrollTop = 0;
+    if(!cb && window.mdsTrack) window.mdsTrack('quote_screen', { screen: curStep + '_' + s.k });
+    if(!cb && (s.k === 'model' || s.k === 'odo' || s.k === 'you')){ const f = $('step-'+curStep).querySelector('.sub-on input:not([type=hidden])'); f && setTimeout(()=>f.focus({preventScroll:true}), 60); }
+  }
+  function firstError(){
+    const card = $('step-'+curStep); if(!card) return;
+    const bad = card.querySelector('[aria-invalid="true"], .ferr'); if(!bad) return;
+    const host = bad.closest('[data-sub]'); if(!host) return;
+    const i = list().findIndex(s => s.k === host.dataset.sub); if(i >= 0){ pos = i; render(); }
+  }
+  function next(){
+    if(cbOpen()) return;
+    const L = list(), s = L[pos]; if(!s) return;
+    say(''); if(s.ok && !s.ok()) return;
+    if(pos + 1 < L.length){ pos++; render(); return; }
+    const before = curStep; dir = 1; goStep(curStep + 1);
+    if(curStep === before) firstError();
+  }
+  function back(){
+    if(cbOpen() || (curStep === 1 && pos === 0)) return closeApp();
+    if(pos > 0){ pos--; render(); return; }
+    dir = -1; goStep(curStep - 1);
+  }
+  function openApp(){ document.body.classList.add('app-on'); render(); const q = $('app-q'); q && q.focus({preventScroll:true}); }
+  function closeApp(){
+    document.body.classList.remove('app-on');
+    if(cbOpen()){ const c = $('step-callback'); c.style.display = 'none'; $('step-'+curStep).style.display = 'block'; }
+    window.scrollTo(0,0);
+  }
+
+  // Hook the existing entry points and step changes
+  const _go = goStep;
+  goStep = function(n){
+    const prev = curStep, cbWas = cbOpen();
+    if(cbWas){ $('step-callback').style.display = 'none'; }
+    _go(n);
+    if(cbWas){ const c = $('step-'+curStep); if(c) c.style.display = 'block'; }
+    if(curStep !== prev) pos = dir < 0 ? list().length - 1 : 0;
+    dir = 1; render();
+  };
+  const _sw = startWarranty; startWarranty = function(){ _sw(); if(curStep === 1 && !$('v-make').value) pos = 0; openApp(); };
+  const _sr = startRoadsideOnly; startRoadsideOnly = function(){ _sr(); pos = 0; openApp(); };
+  const _cb = showCallback; showCallback = function(from){ _cb(from); openApp(); };
+
+  $('app-next').addEventListener('click', next);
+  $('app-back').addEventListener('click', back);
+  $('app-x').addEventListener('click', closeApp);
+  $('app-help').addEventListener('click', () => { const c = document.querySelector('.mdsc-btn'); if(c) c.click(); else location.href = 'tel:0485007300'; });
+  quote.addEventListener('keydown', e => { if(e.key === 'Enter' && !cbOpen() && e.target.matches('input:not([type=checkbox]):not([type=radio]):not([type=file])') && (list()[pos]||{}).k !== 'pay'){ e.preventDefault(); next(); } });
+  quote.addEventListener('click', () => setTimeout(refreshBar, 0));
+  quote.addEventListener('change', () => setTimeout(refreshBar, 0));
+  // Tap-to-advance on the screens where one tap is the whole answer
+  const cur = k => isOpen() && !cbOpen() && (list()[pos]||{}).k === k;
+  const later = () => setTimeout(next, 160);
+  $('v-make').addEventListener('change', () => { if(cur('make') && $('v-make').value) later(); });
+  $('v-year').addEventListener('change', () => { if(cur('year') && $('v-year').value) later(); });
+  quote.querySelectorAll('.fuel-opt').forEach(b => b.addEventListener('click', () => { if(cur('fuel')) later(); }));
+  quote.querySelectorAll('.drive-btn').forEach(b => b.addEventListener('click', () => { if(cur('drive')) later(); }));
+  quote.querySelectorAll('#step-2 .product-sel').forEach(b => b.addEventListener('click', () => { if(cur('product')) later(); }));
+  quote.querySelectorAll('#step-3 .roadside-opt').forEach(b => b.addEventListener('click', () => { if(cur('roadside') && !isRs()) later(); }));
+  const mm = $('v-model-menu'); mm && mm.addEventListener('click', () => { if(cur('model')) setTimeout(()=>{ if(val('v-model').length>=2) next(); }, 200); });
+
+  // Links to the quote from this and other pages
+  function fromHash(){ if(/^#quote/.test(location.hash) && !isOpen()){ if(cbOpen()) openApp(); else startWarranty(); } }
+  window.addEventListener('hashchange', fromHash);
+  document.addEventListener('click', e => { const a = e.target.closest('a[href="#quote"]'); if(a && !a.getAttribute('onclick')){ e.preventDefault(); startWarranty(); } });
+  if(cbOpen()) openApp(); else if(/^#quote/.test(location.hash) || /[?&]start=/.test(location.href)) openApp();
+  window.mdsScreens = { open: openApp, close: closeApp, next, back };
+  // A link to a section that sits inside a closed fold opens that fold first.
+  function openFold(){ const id = location.hash.slice(1).split('?')[0]; if(!id || id==='quote') return; const t = document.getElementById(id); const d = t && t.closest('details'); if(d && !d.open){ d.open = true; t.scrollIntoView(); } }
+  window.addEventListener('hashchange', openFold); openFold();
 })();
 </script>
 <!-- Start of HubSpot Embed Code -->
