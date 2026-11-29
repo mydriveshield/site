@@ -430,6 +430,14 @@
 .ps-kind{display:block;font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
 .ps-car{font-size:14.5px;font-weight:600;color:var(--primary);margin:0 0 12px}
 .ps-car:empty{display:none}
+.fuel-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.fuel-opt{font:inherit;text-align:left;background:#fff;border:2px solid var(--gray-200,#e5e7eb);border-radius:10px;padding:12px 14px;cursor:pointer;color:inherit;min-height:44px}
+.fuel-opt strong{display:block;font-size:15px}
+.fuel-opt span{display:block;font-size:12.5px;color:var(--gray-500);margin-top:3px;line-height:1.35}
+.fuel-opt[aria-checked="true"]{border-color:var(--accent);box-shadow:0 0 0 2px rgba(0,0,0,.04);background:rgba(0,0,0,.02)}
+.fuel-opt:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media(max-width:640px){.fuel-opts{grid-template-columns:1fr}}
+.product-sel.ps-hidden{display:none!important}
 .product-sel .ps-fit{margin-top:8px;font-size:12.5px;font-weight:700}
 .product-sel .ps-fit:empty{display:none}
 .product-sel .ps-fit.ok{color:#17803d}
@@ -1004,9 +1012,14 @@ document.addEventListener('click', function(ev){
           </div>
         </div>
         <div class="form-row">
-          <div class="form-group">
-            <label for="v-fuel">Fuel type *</label>
-            <select id="v-fuel" onchange="state.fuelManual=true;recalcCategory()">
+          <div class="form-group" style="grid-column:1/-1">
+            <label id="fuel-q">What does your car run on? *</label>
+            <div class="fuel-opts" id="fuel-opts" tabindex="-1" role="radiogroup" aria-labelledby="fuel-q">
+              <button type="button" class="fuel-opt" role="radio" data-fuel="ice" onclick="pickFuel('ice')"><strong>Petrol or diesel only</strong><span>Includes LPG. No electric motor drives the car.</span></button>
+              <button type="button" class="fuel-opt" role="radio" data-fuel="hybrid" onclick="pickFuel('hybrid')"><strong>Hybrid</strong><span>Petrol engine plus electric motor. Includes plug-in hybrids.</span></button>
+              <button type="button" class="fuel-opt" role="radio" data-fuel="ev" onclick="pickFuel('ev')"><strong>Electric only</strong><span>Plugs in. No petrol engine.</span></button>
+            </div>
+            <select id="v-fuel" hidden aria-hidden="true" tabindex="-1" onchange="state.fuelManual=true;recalcCategory()">
               <option value="ice">Petrol / Diesel / LPG</option>
               <option value="hybrid">Hybrid (incl. plug-in)</option>
               <option value="ev">Fully electric</option>
@@ -1040,25 +1053,25 @@ document.addEventListener('click', function(ev){
         <p class="ps-car" id="ps-car" aria-live="polite"></p>
         <div class="product-sel-grid">
           <div class="product-sel selected" id="ps-absolute" onclick="selectProduct('absolute')">
-            <span class="ps-kind" data-kind="absolute">Comprehensive cover</span>
+            <span class="ps-kind" data-kind="absolute">All factory-covered parts</span>
             <h4>🛡️ Absolute Warranty</h4>
             <p>Covers the parts the manufacturer's warranty covered, apart from listed exclusions. No hybrid or electric parts.</p>
             <p class="ps-fit" id="psfit-absolute"></p>
           </div>
           <div class="product-sel" id="ps-totalcover" onclick="selectProduct('totalcover')">
-            <span class="ps-kind" data-kind="totalcover">Comprehensive plus hybrid and electric parts</span>
+            <span class="ps-kind" data-kind="totalcover">Factory-covered parts + hybrid system</span>
             <h4>🛡️ Total Cover</h4>
-            <p>Absolute's comprehensive cover, plus the hybrid system and electric motor (the battery on Plus)</p>
+            <p>All factory-covered parts, plus the hybrid system and electric motor (the battery on Plus)</p>
             <p class="ps-fit" id="psfit-totalcover"></p>
           </div>
           <div class="product-sel" id="ps-ev" onclick="selectProduct('ev')" style="display:none">
-            <span class="ps-kind" data-kind="ev">Hybrid and EV listed parts, battery included</span>
+            <span class="ps-kind" data-kind="ev">EV and hybrid parts + battery</span>
             <h4>⚡ EV Warranty</h4>
             <p>Hybrid and electric vehicles: listed components, including the battery</p>
             <p class="ps-fit" id="psfit-ev"></p>
           </div>
           <div class="product-sel" id="ps-endurance" onclick="selectProduct('endurance')">
-            <span class="ps-kind" data-kind="endurance">Named parts cover</span>
+            <span class="ps-kind" data-kind="endurance">20 key parts</span>
             <h4>🔧 Endurance Warranty</h4>
             <p>20 named components — any age vehicle</p>
             <p class="ps-fit" id="psfit-endurance"></p>
@@ -1752,34 +1765,60 @@ function productAvail(){
     endurance: [1,2,3,4].some(endOptionAvailable)
   };
 }
+// Which warranties are shown for this car. Fuel, age and kilometres decide; the customer is not asked to rule products out.
+// Petrol/diesel: Absolute, Endurance. Hybrid/electric: Total Cover, EV, Endurance; Absolute only when the car is outside Total Cover's limits.
+// Staff quotes and pay links are not narrowed: staff can quote any warranty the car qualifies for, and a quoted warranty always stays on screen.
+function productShown(){
+  const a = productAvail(), hev = isHev();
+  const open = !!(typeof staffMode!=='undefined' && staffMode) || !!window.mdsPayLink;
+  const s = { absolute:a.absolute, totalcover:a.totalcover, ev:a.ev, endurance:a.endurance };
+  if(!open){
+    if(!hev) s.totalcover = false;
+    if(hev && a.totalcover) s.absolute = false;
+  }
+  if(window.mdsPayLink && s[state.product]===false) s[state.product] = true;
+  return s;
+}
 function refreshProductChoice(){
-  const a = productAvail(), keys = ['absolute','totalcover','ev','endurance'];
-  const shown = keys.filter(k => k!=='ev' || isHev());
+  const keys = ['absolute','totalcover','ev','endurance'], sh = productShown();
+  const known = !!(state.year && state.odo);
+  keys.forEach(k => {
+    const c = document.getElementById('ps-'+k), f = document.getElementById('psfit-'+k); if(!c) return;
+    c.classList.toggle('ps-hidden', !sh[k]);
+    c.classList.remove('unavail'); c.style.order = 0;
+    if(f){ f.className = 'ps-fit'; f.textContent = ''; }
+  });
   const el = document.getElementById('ps-car');
   if(el){
     const name = [state.year, state.make, state.model].filter(Boolean).join(' ');
     const km = state.odo ? ', ' + Number(state.odo).toLocaleString('en-AU') + ' km' : '';
-    const fuel = state.fuel==='ev' ? ', electric' : state.fuel==='hybrid' ? ', hybrid' : '';
-    const n = shown.filter(k => a[k]).length;
-    el.textContent = (name && state.odo) ? name + km + fuel + ': this car qualifies for ' + n + ' of the ' + shown.length + ' warranties below.' : '';
+    const fuel = state.fuel==='ev' ? ', electric' : state.fuel==='hybrid' ? ', hybrid' : ', petrol or diesel';
+    const n = keys.filter(k => sh[k]).length;
+    el.textContent = (name && known) ? name + km + fuel + ': ' + (n===1 ? '1 warranty is' : n + ' warranties are') + ' available for this car.' : '';
   }
-  keys.forEach(k => {
-    const c = document.getElementById('ps-'+k), f = document.getElementById('psfit-'+k); if(!c || !f) return;
-    const known = !!(state.year && state.odo);
-    c.classList.toggle('unavail', known && !a[k]);
-    c.style.order = (known && !a[k]) ? 1 : 0;
-    f.className = 'ps-fit ' + (a[k] ? 'ok' : 'no');
-    f.textContent = !known ? '' : a[k] ? 'Available for this car' : 'Not available for this car: it is over the age or kilometre limit';
-  });
   const rs = document.getElementById('ps-roadside'); if(rs) rs.style.order = 2;
-  // If the selected warranty is not available for this car, move to the first one that is (fixed order, not a recommendation).
-  if(state.year && state.odo && keys.includes(state.product) && !a[state.product]){
-    const first = shown.find(k => a[k]); if(first) selectProduct(first);
+  // If the selected warranty is not shown for this car, move to the first one that is (fixed order, not a recommendation).
+  if(keys.includes(state.product) && !sh[state.product]){
+    const first = (isHev() ? ['totalcover','absolute','ev','endurance'] : ['absolute','endurance']).find(k => sh[k]);
+    if(first) selectProduct(first);
   }
 }
 function syncHevProducts(){
   const ev = document.getElementById('ps-ev'); if(ev) ev.style.display = isHev() ? '' : 'none';
   if(state.product==='ev' && !isHev()) selectProduct('absolute');
+}
+function pickFuel(v){
+  const el = document.getElementById('v-fuel'); if(!el) return;
+  el.value = v; state.fuelManual = true;
+  const fo = document.getElementById('fuel-opts'), fe = document.getElementById('fuel-opts-err');
+  if(fe) fe.remove(); if(fo) fo.removeAttribute('aria-invalid');
+  recalcCategory();
+}
+// No answer is assumed: petrol is only treated as chosen once the customer picks it (or a quote link carries it).
+function fuelChosen(){ const el = document.getElementById('v-fuel'); return !!state.fuelManual || !!(el && el.value!=='ice'); }
+function syncFuelButtons(){
+  const el = document.getElementById('v-fuel'); if(!el) return;
+  document.querySelectorAll('.fuel-opt').forEach(b => b.setAttribute('aria-checked', (fuelChosen() && b.dataset.fuel===el.value) ? 'true' : 'false'));
 }
 const AWD_SURCHARGE = 110;
 
@@ -2001,6 +2040,7 @@ function recalcCategory(){
     if(fuelEl.value==='ice' || (model.length>=2 && fuelEl.value!==want && !state.fuelManual)){ fuelEl.value = want; fuel = want; }
   }
   state.make = make; state.model = model; state.fuel = fuel;
+  syncFuelButtons();
   syncDrive();
   const hev = document.getElementById('hev-note'); if(hev) hev.style.display = fuel==='ice' ? 'none' : 'block';
   const cat = resolveCategory(make, model, year, fuel);
@@ -2518,6 +2558,7 @@ function validateStep1(){
   if(!model || model.length < 2) errs.push(['v-model','Please enter the vehicle model, for example Ranger, Corolla or X5.']);
   if(!year) errs.push(['v-year','Please select the year of manufacture.']);
   if(odo === '' || isNaN(parseInt(odo,10)) || parseInt(odo,10) < 0) errs.push(['v-odo','Please enter the current odometer reading in kilometres.']);
+  if(!fuelChosen() && state.product!=='roadside') errs.push(['fuel-opts','Please choose what your car runs on.']);
   if(!state.driveSet && state.product!=='roadside') errs.push(['drv-opts','Please choose 2WD or 4WD/AWD.']);
   if(errs.length){ errs.forEach(([id,m])=>fieldError(id,m)); document.getElementById(errs[0][0]).focus(); return false; }
   if(year==='old'){ fieldError('v-year','Cars made in 2000 or earlier can only be covered by Endurance Option 1, which we arrange with you by phone. <a href="#quote" onclick="showCallback(\'endurance\');return false">Request a callback</a> or call 0485 007 300.', true); document.getElementById('v-year').focus(); return false; }
