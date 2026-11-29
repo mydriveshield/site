@@ -3297,7 +3297,7 @@ updatePrices();
   // Deep links from the new category pages: /?callback=caravan|jetski|marine|motorbike|motorhome|machinery|truck#quote
   (function(){
     const m = (location.search||'').match(/callback=([a-z]+)/);
-    if(!m || !CAT_LABELS[m[1]]) return;
+    if(!m || !(CAT_LABELS[m[1]] || m[1]==='contact')) return;
     showCallback(m[1]);
     setTimeout(()=>document.getElementById('quote').scrollIntoView(), 50);
   })();
