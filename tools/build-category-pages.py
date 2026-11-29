@@ -212,7 +212,7 @@ P.append(dict(
           ("How do I buy?", "Ask us for a quote. We will confirm the truck's details with you before cover is arranged.")],
     frm=2500))
 
-COMMON_FAQ2 = [("When does cover start?", "If the manufacturer's warranty is still running, cover begins when that ends. Otherwise it begins on the commencement date shown on your warranty schedule."), ("Is this insurance?", "No. It is a discretionary risk product issued by Integrity Car Care. Integrity decides whether to pay each claim and considers every claim on its merits."), ("Who do I call to make a claim?", "Integrity Car Care on 03 9120 6666, before any repair starts. Repairs started without approval are rejected.")]
+COMMON_FAQ2 = [("When does cover start?", "If the manufacturer's warranty is still running, cover begins when that ends. Otherwise it begins on the commencement date shown on your warranty schedule."), ("Is this insurance?", "No. It is a discretionary risk product issued by Integrity Car Care. Integrity decides whether to pay each claim and considers every claim on its merits."), ("Who do I call to make a claim?", "Integrity Car Care on 1800 357 227 (free call) or 03 9120 6666, before any repair starts. Repairs started without approval are rejected.")]
 COMMON_FAQ = ("Can I cancel?", "Yes. You get a full refund if you cancel within 30 days of purchase, or before cover starts, and no claim has been paid. After that the refund is pro rata, less any accepted claim and a $62.50 administration fee.")
 
 
@@ -400,7 +400,7 @@ def page(p):
 
 <h2>Making a claim</h2>
 <ol>
-<li><b>Stop and call first.</b> Contact Integrity on <a href="tel:0391206666">03 9120 6666</a> before any repair starts. Repairs started without Integrity's approval are rejected.</li>
+<li><b>Stop and call first.</b> Contact Integrity on <a href="tel:1800357227">1800 357 227</a> (free call) or <a href="tel:0391206666">03 9120 6666</a> before any repair starts. Repairs started without Integrity's approval are rejected.</li>
 <li><b>Take the {p["noun"]} to a repairer.</b> The repairer diagnoses the fault and sends Integrity the findings and a quote. You pay for diagnosis unless it is accepted as part of an approved claim.</li>
 <li><b>Integrity assesses the claim.</b> The PDS says claims are assessed within 24 hours of Integrity receiving all the information it needs, or within 5 working days if an inspection is required.</li>
 <li><b>The repair goes ahead.</b> If the claim is approved, Integrity authorises the repair up to the claim limit for your level. You pay anything above the limit and anything that is not covered.</li>
