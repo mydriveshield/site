@@ -709,13 +709,12 @@ html.screens body.app-on #app-bar>div{max-width:600px;margin:0 auto;display:flex
 .lvs-ends{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);font-weight:600}
 .lvs-count{font-size:12.5px;color:var(--muted);margin-top:8px}
 html:not(.screens) .lvs{display:none}
-html.screens #step-callback>h2{display:none}
 html.screens body.app-on .mdsc-btn{display:none!important}
-html.screens #step-2 [id$="-duration"]>label:first-of-type{display:none}
 #app-help{font-size:20px!important;font-weight:800}
 html.screens #step-4 h3,html.screens #step-2 [id$="-duration"] label:first-child{display:none}
 html.screens #quote .duration-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(54px,1fr));gap:8px}
 html.screens #quote .dur-btn{padding:10px 4px}
+html.screens #step-callback>h2{display:none}
 </style>
 <!-- Google tag (gtag.js): GA4 + Google Ads. Single loader, placed in <head> on every page. -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-HZMK5CPS6Z"></script>
@@ -854,52 +853,19 @@ document.addEventListener('click', function(ev){
   <div class="wrap hx-inner">
     <div class="hx-copy">
       <h1 class="hx-eyebrow">Extended car warranty &amp; roadside assistance for used cars</h1>
-      <p id="hx-title" class="hx-title">More confidence.<br><span>Every kilometre.</span></p>
-      <form class="hq" id="hq" aria-label="Start your price">
-        <div><label for="hq-make">Make</label><select id="hq-make"><option value="">Select make</option></select></div>
-        <div><label for="hq-year">Year</label><select id="hq-year"><option value="">Select year</option></select></div>
-        <div><label for="hq-odo">Kilometres</label><input id="hq-odo" type="number" inputmode="numeric" min="0" max="500000" placeholder="e.g. 85000"></div>
-        <button type="submit" class="btn btn-primary btn-lg">See my price</button>
-      </form>
-      <p class="hx-intro">For Australian used-car owners. An extended vehicle warranty helps pay for eligible repairs to major mechanical and electrical parts after the manufacturer's warranty ends. Roadside assistance gets you help when you break down. See your price online before you give us any contact details.</p>
-      <p class="hx-alt"><a href="/roadside-assistance/">Only want roadside assistance? Compare plans from $88 a year</a></p>
-      <p class="hx-note">Prices include GST. Cover is subject to eligibility and the product terms.</p>
-    </div>
-  </div>
-</section>
-
-<!-- Intent -->
-<section class="intent" aria-labelledby="intent-title">
-  <div class="wrap">
-    <h2 id="intent-title">What brings you here?</h2>
-    <div class="intent-grid">
-      <a class="ic-card" href="#quote" onclick="startWarranty();return false;">
-        <svg aria-hidden="true"><use href="#ic-warranty"/></svg>
-        <span><h3>I've bought a used car, or I'm about to</h3><p>Check which warranty options your car qualifies for, compare cover and claim limits, and see the full price.</p><span class="ic-go">Check my warranty options &rarr;</span></span>
-      </a>
-      <a class="ic-card" href="/roadside-assistance/">
-        <svg aria-hidden="true"><use href="#ic-roadside"/></svg>
-        <span><h3>I want help if I break down</h3><p>Compare 3 Star and 5 Star roadside plans from $88 a year. You don't need a warranty to buy roadside.</p><span class="ic-go">Compare roadside plans &rarr;</span></span>
-      </a>
-    </div>
-    <div class="intent-more">
-      <a href="/private-sale-car-warranty/">Bought privately? See what's needed first</a>
-      <a href="/partners">Dealer, broker or workshop? Partner with us</a>
-    </div>
-    <div class="cat-row" aria-labelledby="cat-title">
-      <h3 id="cat-title">Not a car? We also arrange Integrity warranties for</h3>
-      <div class="cat-grid"><a class="cat-tile" href="/caravan-warranty/"><b>Caravans</b><span>from $375</span></a><a class="cat-tile" href="/jet-ski-warranty/"><b>Jet skis</b><span>from $589</span></a><a class="cat-tile" href="/boat-warranty/"><b>Boats</b><span>from $500</span></a><a class="cat-tile" href="/motorbike-warranty/"><b>Motorbikes</b><span>from $232</span></a><a class="cat-tile" href="/motorhome-warranty/"><b>Motorhomes</b><span>from $750</span></a><a class="cat-tile" href="/machinery-warranty/"><b>Machinery</b><span>from $942</span></a><a class="cat-tile" href="/truck-warranty/"><b>Trucks</b><span>from $2,500</span></a></div>
-      <p class="cat-note">Prices include GST. Each page shows who qualifies, every claim limit and every price.</p>
-    </div>
-  </div>
-  <div class="trust">
-    <div class="wrap">
-      <ul>
-        <li>Warranties issued by Integrity Car Care</li>
-        <li>All prices include GST</li>
-        <li>Secure card payment through Stripe</li>
-        <li>Talk to a real person on 0485 007 300</li>
-      </ul>
+      <p id="hx-title" class="hm-q">What do you want to cover?</p>
+      <div class="hm-grid">
+        <a class="hm-tile hm-car" href="#quote" onclick="startWarranty();return false;"><svg aria-hidden="true"><use href="#t-car"/></svg><span class="hm-t"><b>Car, ute or 4WD</b><small>Warranty from $746. Price in 2 minutes.</small></span><span class="go">Get my price</span></a>
+        <a class="hm-tile" href="/caravan-warranty/"><svg aria-hidden="true"><use href="#t-caravan"/></svg><b>Caravan</b><small>from $375</small></a>
+        <a class="hm-tile" href="/motorhome-warranty/"><svg aria-hidden="true"><use href="#t-motorhome"/></svg><b>Motorhome</b><small>from $750</small></a>
+        <a class="hm-tile" href="/motorbike-warranty/"><svg aria-hidden="true"><use href="#t-bike"/></svg><b>Motorbike</b><small>from $232</small></a>
+        <a class="hm-tile" href="/boat-warranty/"><svg aria-hidden="true"><use href="#t-boat"/></svg><b>Boat</b><small>from $500</small></a>
+        <a class="hm-tile" href="/jet-ski-warranty/"><svg aria-hidden="true"><use href="#t-jetski"/></svg><b>Jet ski</b><small>from $589</small></a>
+        <a class="hm-tile" href="/truck-warranty/"><svg aria-hidden="true"><use href="#t-truck"/></svg><b>Truck</b><small>from $2,500</small></a>
+        <a class="hm-tile" href="/machinery-warranty/"><svg aria-hidden="true"><use href="#t-machine"/></svg><b>Machinery</b><small>from $942</small></a>
+        <a class="hm-tile" href="#quote" onclick="startRoadsideOnly();return false;"><svg aria-hidden="true"><use href="#t-road"/></svg><b>Roadside</b><small>from $88</small></a>
+      </div>
+      <p class="hm-trust">Warranties issued by Integrity Car Care. Prices include GST. Pay securely by card. Questions? <a href="tel:0485007300">Call 0485 007 300</a></p>
     </div>
   </div>
 </section>

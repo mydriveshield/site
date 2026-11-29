@@ -421,7 +421,7 @@ def page(p):
 </div>
 </main>'''
     import re as _re
-    FOLD = ["Extra benefits when a claim is approved", "Servicing you must keep up", "What isn't covered", "Making a claim",
+    FOLD = ["Compare the levels part by part", "Prices", "How to choose a level: what each one pays", "Extra benefits when a claim is approved", "Servicing you must keep up", "What isn't covered", "Making a claim",
             "Cancelling, transfers and complaints", "How buying works", "Why get your quote here", "Related pages"]
     first = True
     for t in FOLD:
