@@ -10,6 +10,13 @@ DOCS = [
   ('Car warranty', 'Total Cover Warranty', 'Factory-covered parts + hybrid system',  'IITOC V1.2', 'integrity-total-cover-warranty-pds-v1.2.pdf'),
   ('Car warranty', 'EV Warranty',          'EV and hybrid parts + battery',          'IEVWI V1.1', 'integrity-ev-warranty-pds-v1.1.pdf'),
   ('Car warranty', 'Endurance Warranty',   '20 key parts',                           'IENDI V2.2', 'integrity-endurance-warranty-pds-v2.2.pdf'),
+  ('Caravan',   'Caravan Warranty',   'Caravans',                      'IVANI V2.2', 'integrity-caravan-warranty-pds-v2.2.pdf'),
+  ('Motorhome', 'Motorhome Warranty', 'Motorhomes',                    'IHOMI V2.2', 'integrity-motorhome-warranty-pds-v2.2.pdf'),
+  ('Motorbike', 'Motorbike Warranty', 'Motorbikes',                    'IBIKI V2.2', 'integrity-motorbike-warranty-pds-v2.2.pdf'),
+  ('Boat',      'Marine Warranty',    'Boats',                         'IMARI V2.2', 'integrity-marine-warranty-pds-v2.2.pdf'),
+  ('Jet ski',   'Jetski Warranty',    'Jet skis',                      'IJETI V2.2', 'integrity-jetski-warranty-pds-v2.2.pdf'),
+  ('Machinery', 'Machinery Warranty', 'Machinery',                     'IMACI V1.0', 'integrity-machinery-warranty-pds-v1.0.pdf'),
+  ('Truck',     'Truck Warranty',     'Trucks',                        'ITRKI V3.2', 'integrity-truck-warranty-pds-v3.2.pdf'),
 ]
 FORMS = [
   ('Vehicle Condition Report form', 'For privately bought cars, and for warranty transfers. A licensed mechanical workshop completes it.', 'https://integritywarranty.com.au/public/assets/images/broucher/Inspection%20Form.pdf'),
