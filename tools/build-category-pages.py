@@ -183,7 +183,7 @@ P.append(dict(
     excl_extra="",
     faqs=[("Is there an age or hour limit?", "Level 1 has none. Level 2 is for machines up to 10 years old with under 10,000 hours."),
           ("Does it pay for downtime?", "When a claim is approved, up to $100 a day and $500 per claim, if the machine is immobilised for 2 business days in a row."),
-          ("How do I buy?", "Ask us for a quote. We will confirm the machine's details with you before cover is arranged.")],
+          ("How do I buy?", "Tap the button on this page, answer a few quick questions and see the full price. Pay by card online, or lock the price in and we will call you back with a secure pay link.")],
     frm=942))
 
 P.append(dict(
@@ -209,7 +209,7 @@ P.append(dict(
     excl_extra="Damage from off-road use is excluded. So is use in racing, rallies or motor sport events.",
     faqs=[("How is my truck's class decided?", "By its gross vehicle mass. Medium is 4,000 to 16,500 kg, heavy is 16,501 to 22,500 kg and prime mover is 22,501 kg and above."),
           ("What terms are available?", "6, 12 or 24 months."),
-          ("How do I buy?", "Ask us for a quote. We will confirm the truck's details with you before cover is arranged.")],
+          ("How do I buy?", "Tap the button on this page, answer a few quick questions and see the full price. Pay by card online, or lock the price in and we will call you back with a secure pay link.")],
     frm=2500))
 
 COMMON_FAQ2 = [("When does cover start?", "If the manufacturer's warranty is still running, cover begins when that ends. Otherwise it begins on the commencement date shown on your warranty schedule."), ("Is this insurance?", "No. It is a discretionary risk product issued by Integrity Car Care. Integrity decides whether to pay each claim and considers every claim on its merits."), ("Who do I call to make a claim?", "Integrity Car Care on 1800 357 227 (free call) or 03 9120 6666, before any repair starts. Repairs started without approval are rejected.")]
@@ -248,6 +248,66 @@ for _p in P:
     _p["h1"] = "%s: who qualifies, every claim limit and every price" % (e["term"][0].upper() + e["term"][1:])
     _p["faqs"] = _p["faqs"] + e["xfaq"]
 
+
+# ---- Interactive quote flow data (assets/cat-quote.js). Prices repeat the tables above. ----
+FLOW = {
+ "caravan": dict(months=[12,24,36,48,60], bands=[
+    dict(k="std", label="The caravan itself", help="Parts covered by the manufacturer's warranty, plus water ingress", inName=""),
+    dict(k="plus", label="Caravan Plus: also the living quarters", help="Adds fridge, air conditioning, hot water, solar, stove and more", inName="Plus")],
+  bandQ="What do you want covered?", bandRowLabel="Cover type", product="Caravan Warranty",
+  price=dict(std=[[375,419,464,508,553],[410,464,508,544,589],[464,508,553,580,642]],
+             plus=[[732,866,1000,1133,1267],[758,901,1044,1178,1303],[821,955,1089,1223,1357]]),
+  levels=[dict(n=1, who="Up to 12 years old", cap="$2,500", maxAge=12), dict(n=2, who="Up to 7 years old", cap="$5,000", maxAge=7), dict(n=3, who="Up to 5 years old", cap="$10,000", maxAge=5)],
+  idLabel="Chassis number or VIN", idHelp="On the compliance plate. You can add it later if it's not handy.", makePh="e.g. Jayco", modelPh="e.g. Starcraft 19.61"),
+ "jetski": dict(months=[12,36,60], product="Jetski Warranty",
+  price=dict(one=[[589,1026,1214],[910,1330,1500],[1160,1580,1776],[1776,2410,2678]]),
+  levels=[dict(n=1, who="Any age", cap="$1,000"), dict(n=2, who="Up to 10 years old", cap="$2,000", maxAge=10), dict(n=3, who="Up to 8 years old", cap="$3,000", maxAge=8), dict(n=4, who="Up to 5 years old", cap="Market value", maxAge=5)],
+  seaworthy=True, idLabel="Hull identification number (HIN)", idHelp="You can add it later if it's not handy.", makePh="e.g. Sea-Doo", modelPh="e.g. GTI SE 130"),
+ "marine": dict(months=[12,36,60], bands=[
+    dict(k="single", label="One engine", help=""), dict(k="twin", label="Two engines", help="")],
+  bandQ="How many engines does the boat have?", bandRowLabel="Engines", product="Marine Warranty",
+  price=dict(single=[[500,821,982],[714,1000,1160],[1000,1464,1625]], twin=[[732,1071,1250],[857,1214,1357],[1285,1714,1964]]),
+  levels=[dict(n=1, who="Any age", cap="$1,500"), dict(n=2, who="Up to 10 years old", cap="$3,000", maxAge=10), dict(n=3, who="Up to 7 years old", cap="$5,000", maxAge=7)],
+  seaworthy=True, idLabel="Hull identification number (HIN)", idHelp="You can add it later if it's not handy.", makePh="e.g. Quintrex", modelPh="e.g. 481 Fishabout, Yamaha 75"),
+ "motorbike": dict(months=[12,36,60], product="Motorbike Warranty",
+  price=dict(one=[[232,410,589],[696,875,1053],[785,982,1178],[1053,1321,1767]]),
+  levels=[dict(n=1, who="Any age and kilometres", cap="$500"), dict(n=2, who="Up to 10 years and under 100,000 km", cap="$2,000", maxAge=10, maxKm=100000),
+          dict(n=3, who="Up to 6 years and under 50,000 km", cap="$5,000", maxAge=6, maxKm=50000), dict(n=4, who="Up to 5 years and under 40,000 km", cap="Market value", maxAge=5, maxKm=40000)],
+  km=dict(q="How many kilometres has it done?", help="A round figure is fine.", unit="km", word="kilometre", max=500000, ph="For example 45000"),
+  idLabel="Registration number or VIN", makePh="e.g. Honda", modelPh="e.g. CB500X"),
+ "motorhome": dict(months=[12,36,60], bands=[
+    dict(k="std", label="The motorhome itself", help="20 mechanical sections, plus water ingress", inName=""),
+    dict(k="plus", label="Motorhome Plus: also the living quarters", help="Adds fridge, air conditioning, hot water, solar, stove and more", inName="Plus")],
+  bandQ="What do you want covered?", bandRowLabel="Cover type", product="Motorhome Warranty",
+  price=dict(std=[[750,821,928],[1107,1178,1285],[1821,2250,2714]], plus=[[1107,1357,1642],[1464,1714,2000],[2178,2428,3071]]),
+  levels=[dict(n=1, who="Any age and kilometres", cap="$1,000"), dict(n=2, who="Up to 15 years and under 200,000 km", cap="$3,000", maxAge=15, maxKm=200000),
+          dict(n=3, who="Up to 10 years and under 160,000 km", cap="$5,000", maxAge=10, maxKm=160000)],
+  km=dict(q="How many kilometres has it done?", help="A round figure is fine.", unit="km", word="kilometre", max=500000, ph="For example 85000"),
+  idLabel="Registration number or VIN", makePh="e.g. Jayco", modelPh="e.g. Conquest"),
+ "machinery": dict(months=[12,36,60], product="Machinery Warranty",
+  price=dict(one=[[942,1300,1478],[1308,1541,1933]]),
+  levels=[dict(n=1, who="Any age and hours", cap="$2,000"), dict(n=2, who="Up to 10 years and under 10,000 hours", cap="$3,000", maxAge=10, maxKm=10000)],
+  km=dict(q="How many hours are on the meter?", help="A round figure is fine.", unit="hours", word="hour", max=60000, ph="For example 4500"),
+  idLabel="Serial number", makePh="e.g. Kubota", modelPh="e.g. U55-4 excavator"),
+ "truck": dict(months=[6,12,24], bands=[
+    dict(k="medium", label="Medium", help="4,000 to 16,500 kg GVM"), dict(k="heavy", label="Heavy", help="16,501 to 22,500 kg GVM"), dict(k="prime", label="Prime mover", help="22,501 kg GVM and above")],
+  bandQ="How heavy is the truck?", bandRowLabel="Weight class", product="Truck Warranty",
+  price=dict(medium=[[2500,3303,4910],[4107,5892,9464],[5535,7678,12946]], heavy=[[2857,3660,6071],[4464,6250,10178],[5892,8035,13660]], prime=[[3214,4017,6517],[4732,6517,10696],[6071,8303,14151]]),
+  levels=[dict(n=1, who="Up to 15 years and under 800,000 km", cap="$5,000", maxAge=15, maxKm=800000), dict(n=2, who="Up to 12 years and under 650,000 km", cap="$10,000", maxAge=12, maxKm=650000),
+          dict(n=3, who="Up to 10 years and under 500,000 km", cap="$20,000", maxAge=10, maxKm=500000)],
+  km=dict(q="How many kilometres has it done?", help="A round figure is fine.", unit="km", word="kilometre", max=3000000, ph="For example 420000"),
+  idLabel="Registration number or VIN", idRequired=True, idHelp="Enter the registration number or the VIN. One of them is enough.", makePh="e.g. Isuzu", modelPh="e.g. FVZ 1400"),
+}
+
+def flow_json(p):
+    F = dict(FLOW[p["key"]])
+    F.update(key=p["key"], name=p["name"], noun=p["noun"], pds="/docs/" + p["pds"], pdsName=p["pds_name"], defTerm=0)
+    km = F.pop("km", None)
+    if km: F.update(km=True, kmQ=km["q"], kmHelp=km["help"], kmUnit=km["unit"], kmWord=km["word"], kmMax=km["max"], kmPh=km["ph"])
+    else: F.update(km=False, kmUnit="")
+    if "bands" not in F: F["bands"] = None
+    return json.dumps(F)
+
 def all_prices(p):
     return [c for r in p["prices"][1] for c in r[1:] if isinstance(c, int)]
 
@@ -270,11 +330,10 @@ def buying_block(p, quote, cta):
     e = EXTRA[p["key"]]
     return """<h2>How buying works</h2>
 <ol>
-<li><b>Request a quote.</b> Use the button on this page. We call you back within one business day.</li>
-<li><b>We confirm the details.</b> We check your %s against the eligibility limits above and confirm the price from this page.</li>
-<li><b>You read the PDS.</b> We send you the <a href="/docs/%s">%s</a> before you pay.</li>
-<li><b>You pay by card.</b> Payment is taken through a secure payment page. We never ask for card numbers by phone or email.</li>
-<li><b>Integrity issues your warranty schedule.</b> It shows your level, term and commencement date.</li>
+<li><b>See your price on this page.</b> Tap the button, answer a few quick questions, and the full price appears. No contact details needed to see it.</li>
+<li><b>Pay by card, or lock the price in.</b> Pay securely online by card, or ask us to call you back: we confirm your %s against the eligibility limits and send a secure pay link. We never ask for card numbers by phone or email.</li>
+<li><b>You read the PDS.</b> The <a href="/docs/%s">%s</a> is linked before you pay.</li>
+<li><b>Integrity issues your warranty schedule.</b> We lodge your details with Integrity Car Care; your schedule shows your level, term and commencement date, and cover starts from it. If your details can't be accepted, you get a full refund.</li>
 </ol>
 <h3>What to have ready</h3>
 <ul>%s</ul>
@@ -332,7 +391,7 @@ def page(p):
            "offers": {"@type": "AggregateOffer", "priceCurrency": "AUD", "lowPrice": str(min(all_prices(p))), "highPrice": str(max(all_prices(p))),
                       "offerCount": str(len(all_prices(p))), "url": url}}]
     quote = "/?callback=%s#quote" % p["key"]
-    cta = "Request a %s quote" % p["noun"]
+    cta = "See my %s price" % p["noun"]
     desc = html.escape(p["desc"], quote=True)
     head = f'''<!DOCTYPE html>
 <html lang="en-AU">
@@ -348,16 +407,13 @@ def page(p):
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="https://mydriveshield.com.au/img/hero/hilux-1920.jpg">
 <meta name="twitter:card" content="summary_large_image">
-{FONTS}<script type="application/ld+json">{json.dumps(ld)}</script>
+{FONTS}<link rel="stylesheet" href="/assets/cat-quote.css">\n<script type="application/ld+json">{json.dumps(ld)}</script>
 '''
     cover_note = '<p>%s</p>' % p["cover_note"] if p.get("cover_note") else ""
     price_note = '<p>%s</p>' % p["price_note"] if p.get("price_note") else ""
     excl_extra = " " + p["excl_extra"] if p["excl_extra"] else ""
     pds = "/docs/" + p["pds"]
     calc = ""
-    if p["key"] == "truck":
-        calc = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "truck-calculator.inc"), encoding="utf-8").read().replace("__PDS__", pds)
-        quote, cta = "#truck-price", "See my truck price"
     main = f'''<main id="main">
 <section class="page-hero">
   <div class="wrap">
@@ -423,6 +479,8 @@ def page(p):
 </div>
 {related_block(p)}
 <div class="cta-row"><a href="{quote}" class="btn btn-primary btn-lg" data-cat="{p["key"]}">{cta}</a></div>
+<script>window.CATQ={flow_json(p)}</script>
+<script src="/assets/cat-quote.js?v=20261129" defer></script>
 <p style="font-size:13.5px;color:var(--muted)">MyDriveShield gives factual information and arranges cover as Integrity Car Care's Authorised Representative. We don't give general or personal advice. Read the <a href="{pds}">{p["pds_name"]}</a> to decide whether the product suits you. Eligibility is subject to Integrity's approval.</p>
 </div>
 </main>'''
