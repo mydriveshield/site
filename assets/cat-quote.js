@@ -246,7 +246,7 @@ R.asset = function(){
     var v = function(id){ return (document.getElementById(id).value || '').trim(); };
     var a = { make: v('cq-make'), model: v('cq-model'), ident: v('cq-ident'), street: v('cq-street'), suburb: v('cq-suburb'), state: v('cq-state'), postcode: v('cq-pc') };
     if(!a.make || !a.model){ err('Please enter the make and model.'); return; }
-    if(D.idRequired && !a.ident){ err('Please enter the ' + D.idLabel.toLowerCase() + '.'); return; }
+    if(D.idRequired && !a.ident){ err('Please enter the ' + D.idLabel.charAt(0).toLowerCase() + D.idLabel.slice(1) + '.'); return; }
     if(!a.street || !a.suburb || !a.state){ err('Please enter your street address, suburb and state.'); return; }
     if(!/^\d{4}$/.test(a.postcode)){ err('Please enter a 4-digit postcode.'); return; }
     if(D.seaworthy && !document.getElementById('cq-sea').checked){ err('Cover is only available if the ' + D.noun + ' is seaworthy. Please tick the box to confirm, or request a callback instead.'); return; }

@@ -296,7 +296,7 @@ FLOW = {
   levels=[dict(n=1, who="Up to 15 years and under 800,000 km", cap="$5,000", maxAge=15, maxKm=800000), dict(n=2, who="Up to 12 years and under 650,000 km", cap="$10,000", maxAge=12, maxKm=650000),
           dict(n=3, who="Up to 10 years and under 500,000 km", cap="$20,000", maxAge=10, maxKm=500000)],
   km=dict(q="How many kilometres has it done?", help="A round figure is fine.", unit="km", word="kilometre", max=3000000, ph="For example 420000"),
-  idLabel="Registration number", idRequired=True, idHelp="Integrity needs the registration number to issue a truck warranty.", makePh="e.g. Isuzu", modelPh="e.g. FVZ 1400"),
+  idLabel="Registration number or VIN", idRequired=True, idHelp="Enter the registration number or the VIN. One of them is enough.", makePh="e.g. Isuzu", modelPh="e.g. FVZ 1400"),
 }
 
 def flow_json(p):
