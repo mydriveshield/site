@@ -288,7 +288,7 @@ FLOW = {
   price=dict(one=[[942,1300,1478],[1308,1541,1933]]),
   levels=[dict(n=1, who="Any age and hours", cap="$2,000"), dict(n=2, who="Up to 10 years and under 10,000 hours", cap="$3,000", maxAge=10, maxKm=10000)],
   km=dict(q="How many hours are on the meter?", help="A round figure is fine.", unit="hours", word="hour", max=60000, ph="For example 4500"),
-  idLabel="Serial number", makePh="e.g. Kubota", modelPh="e.g. U55-4 excavator"),
+  idLabel="Serial number", business=True, makePh="e.g. Kubota", modelPh="e.g. U55-4 excavator"),
  "truck": dict(months=[6,12,24], bands=[
     dict(k="medium", label="Medium", help="4,000 to 16,500 kg GVM"), dict(k="heavy", label="Heavy", help="16,501 to 22,500 kg GVM"), dict(k="prime", label="Prime mover", help="22,501 kg GVM and above")],
   bandQ="How heavy is the truck?", bandRowLabel="Weight class", product="Truck Warranty",
@@ -296,7 +296,7 @@ FLOW = {
   levels=[dict(n=1, who="Up to 15 years and under 800,000 km", cap="$5,000", maxAge=15, maxKm=800000), dict(n=2, who="Up to 12 years and under 650,000 km", cap="$10,000", maxAge=12, maxKm=650000),
           dict(n=3, who="Up to 10 years and under 500,000 km", cap="$20,000", maxAge=10, maxKm=500000)],
   km=dict(q="How many kilometres has it done?", help="A round figure is fine.", unit="km", word="kilometre", max=3000000, ph="For example 420000"),
-  idLabel="Registration number or VIN", idRequired=True, idHelp="Enter the registration number or the VIN. One of them is enough.", makePh="e.g. Isuzu", modelPh="e.g. FVZ 1400"),
+  idLabel="Registration number or VIN", idRequired=True, business=True, idHelp="Enter the registration number or the VIN. One of them is enough.", makePh="e.g. Isuzu", modelPh="e.g. FVZ 1400"),
 }
 
 def flow_json(p):
@@ -407,7 +407,7 @@ def page(p):
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="https://mydriveshield.com.au/img/hero/hilux-1920.jpg">
 <meta name="twitter:card" content="summary_large_image">
-{FONTS}<link rel="stylesheet" href="/assets/cat-quote.css">\n<script type="application/ld+json">{json.dumps(ld)}</script>
+{FONTS}<link rel="stylesheet" href="/assets/cat-quote.css?v=20261130">\n<script type="application/ld+json">{json.dumps(ld)}</script>
 '''
     cover_note = '<p>%s</p>' % p["cover_note"] if p.get("cover_note") else ""
     price_note = '<p>%s</p>' % p["price_note"] if p.get("price_note") else ""
@@ -480,7 +480,7 @@ def page(p):
 {related_block(p)}
 <div class="cta-row"><a href="{quote}" class="btn btn-primary btn-lg" data-cat="{p["key"]}">{cta}</a></div>
 <script>window.CATQ={flow_json(p)}</script>
-<script src="/assets/cat-quote.js?v=20261129" defer></script>
+<script src="/assets/cat-quote.js?v=20261130" defer></script>
 <p style="font-size:13.5px;color:var(--muted)">MyDriveShield gives factual information and arranges cover as Integrity Car Care's Authorised Representative. We don't give general or personal advice. Read the <a href="{pds}">{p["pds_name"]}</a> to decide whether the product suits you. Eligibility is subject to Integrity's approval.</p>
 </div>
 </main>'''

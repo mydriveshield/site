@@ -48,8 +48,8 @@ body.cq-lock{overflow:hidden}
 .cq-sum .row:last-child{border-bottom:0}
 .cq-sum .row.tot{font-weight:800;color:#0B2545;font-size:16.5px;padding-top:12px}
 .cq-sum .row.tot span:last-child{color:#F97316}
-.cq-tick{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#334155;margin:12px 0;cursor:pointer}
-.cq-tick input{width:19px;height:19px;flex:none;margin-top:1px;accent-color:#0B2545}
+.cq-tick{display:block;position:relative;padding-left:30px;font-size:14px;line-height:1.5;color:#334155;margin:12px 0;cursor:pointer}
+.cq-tick input{position:absolute;left:0;top:1px;width:19px;height:19px;margin:0;accent-color:#0B2545}
 .cq-ok{text-align:center;padding:30px 0}
 .cq-ok .big{font-size:46px;line-height:1;margin-bottom:14px}
 .cq-ok h3{font-size:22px;font-weight:800;color:#0B2545;margin:0 0 10px}
