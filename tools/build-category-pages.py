@@ -219,7 +219,7 @@ COMMON_FAQ = ("Can I cancel?", "Yes. You get a full refund if you cancel within 
 # ---- SEO template rules (claude/mds-seo-round3-mr-warranty-20-11-2026.md) ----
 EXTRA = {
  "caravan": dict(cat="Caravan", term="caravan extended warranty", alias="", ex=("a part covered by the manufacturer's warranty", 6000),
-    ready=["Make, model and year of the caravan", "Chassis number or VIN", "Whether the manufacturer's warranty is still running and when it ends", "Date of the last service"],
+    ready=["Make, model and year of the caravan", "Registration number or VIN", "Whether the manufacturer's warranty is still running and when it ends", "Date of the last service"],
     xfaq=[("Can I buy a warranty for a used caravan?", "Yes, if it is within the age limit for the level: up to 12 years old for Level 1, 7 years for Level 2 and 5 years for Level 3.")]),
  "jetski": dict(cat="Jet Ski", term="jet ski extended warranty", alias=" A jet ski is also called a personal watercraft, or PWC.", ex=("the engine", 2400),
     ready=["Make, model and year of the jet ski", "Engine hours", "Whether it is a 2 stroke or 4 stroke", "Hull identification number (HIN)", "Date and hours of the last service"],
@@ -258,7 +258,7 @@ FLOW = {
   price=dict(std=[[375,419,464,508,553],[410,464,508,544,589],[464,508,553,580,642]],
              plus=[[732,866,1000,1133,1267],[758,901,1044,1178,1303],[821,955,1089,1223,1357]]),
   levels=[dict(n=1, who="Up to 12 years old", cap="$2,500", maxAge=12), dict(n=2, who="Up to 7 years old", cap="$5,000", maxAge=7), dict(n=3, who="Up to 5 years old", cap="$10,000", maxAge=5)],
-  idLabel="Chassis number or VIN", idHelp="On the compliance plate. You can add it later if it's not handy.", makePh="e.g. Jayco", modelPh="e.g. Starcraft 19.61"),
+  idLabel="Registration number or VIN", idRequired=True, idHelp="Enter the registration number or the VIN from the compliance plate. One of them is enough.", makePh="e.g. Jayco", modelPh="e.g. Starcraft 19.61"),
  "jetski": dict(months=[12,36,60], product="Jetski Warranty",
   price=dict(one=[[589,1026,1214],[910,1330,1500],[1160,1580,1776],[1776,2410,2678]]),
   levels=[dict(n=1, who="Any age", cap="$1,000"), dict(n=2, who="Up to 10 years old", cap="$2,000", maxAge=10), dict(n=3, who="Up to 8 years old", cap="$3,000", maxAge=8), dict(n=4, who="Up to 5 years old", cap="Market value", maxAge=5)],
@@ -284,7 +284,7 @@ FLOW = {
   levels=[dict(n=1, who="Any age and kilometres", cap="$1,000"), dict(n=2, who="Up to 15 years and under 200,000 km", cap="$3,000", maxAge=15, maxKm=200000),
           dict(n=3, who="Up to 10 years and under 160,000 km", cap="$5,000", maxAge=10, maxKm=160000)],
   km=dict(q="How many kilometres has it done?", help="A round figure is fine.", unit="km", word="kilometre", max=500000, ph="For example 85000"),
-  idLabel="Registration number or VIN", makePh="e.g. Jayco", modelPh="e.g. Conquest"),
+  idLabel="Registration number or VIN", idRequired=True, idHelp="Enter the registration number or the VIN. One of them is enough.", makePh="e.g. Jayco", modelPh="e.g. Conquest"),
  "machinery": dict(months=[12,36,60], product="Machinery Warranty",
   price=dict(one=[[942,1300,1478],[1308,1541,1933]]),
   levels=[dict(n=1, who="Any age and hours", cap="$2,000"), dict(n=2, who="Up to 10 years and under 10,000 hours", cap="$3,000", maxAge=10, maxKm=10000)],
