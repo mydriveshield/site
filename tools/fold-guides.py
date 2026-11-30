@@ -5,7 +5,7 @@ Idempotent: a page that already has folded sections is skipped. Run from the rep
 import re, sys
 PAGES = ['extended-car-warranty', 'integrity-car-care-warranty', 'best-extended-car-warranty-australia', 'statutory-warranty-used-car',
          'toyota-extended-warranty', 'bmw-extended-warranty', 'mercedes-extended-warranty', 'audi-extended-warranty',
-         'volkswagen-extended-warranty', 'land-rover-extended-warranty', 'used-car-warranty-nsw', 'used-car-warranty-vic', 'used-car-warranty-wa', 'roadside-assistance-cost']
+         'volkswagen-extended-warranty', 'land-rover-extended-warranty', 'used-car-warranty-nsw', 'used-car-warranty-vic', 'used-car-warranty-wa', 'roadside-assistance-cost', 'presidian-vs-integrity-warranty']
 OPEN_ON_HASH = ('<script>(function(){function o(){var id=location.hash.slice(1);if(!id)return;var e=document.getElementById(id);if(!e)return;'
                 'var d=e.closest("details");if(d&&!d.open)d.open=true;e.scrollIntoView();}window.addEventListener("hashchange",o);o();})();</script>\n')
 TAG = re.compile(r'<(/?)(div|section|details|table|ul|ol|article)\b[^>]*>', re.I)
