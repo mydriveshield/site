@@ -275,7 +275,7 @@ FLOW = {
   levels=[dict(n=1, who="Any age and kilometres", cap="$500"), dict(n=2, who="Up to 10 years and under 100,000 km", cap="$2,000", maxAge=10, maxKm=100000),
           dict(n=3, who="Up to 6 years and under 50,000 km", cap="$5,000", maxAge=6, maxKm=50000), dict(n=4, who="Up to 5 years and under 40,000 km", cap="Market value", maxAge=5, maxKm=40000)],
   km=dict(q="How many kilometres has it done?", help="A round figure is fine.", unit="km", word="kilometre", max=500000, ph="For example 45000"),
-  idLabel="Registration number or VIN", makePh="e.g. Honda", modelPh="e.g. CB500X"),
+  idLabel="Registration number or VIN", idRequired=True, idHelp="Enter the registration number or the VIN. One of them is enough.", makePh="e.g. Honda", modelPh="e.g. CB500X"),
  "motorhome": dict(months=[12,36,60], bands=[
     dict(k="std", label="The motorhome itself", help="20 mechanical sections, plus water ingress", inName=""),
     dict(k="plus", label="Motorhome Plus: also the living quarters", help="Adds fridge, air conditioning, hot water, solar, stove and more", inName="Plus")],
@@ -289,7 +289,7 @@ FLOW = {
   price=dict(one=[[942,1300,1478],[1308,1541,1933]]),
   levels=[dict(n=1, who="Any age and hours", cap="$2,000"), dict(n=2, who="Up to 10 years and under 10,000 hours", cap="$3,000", maxAge=10, maxKm=10000)],
   km=dict(q="How many hours are on the meter?", help="A round figure is fine.", unit="hours", word="hour", max=60000, ph="For example 4500"),
-  idLabel="Serial number", business=True, makePh="e.g. Kubota", modelPh="e.g. U55-4 excavator"),
+  idLabel="Registration, VIN or serial number", idRequired=True, idHelp="If the machine isn't registered, give the serial number from its plate. One of them is enough.", business=True, makePh="e.g. Kubota", modelPh="e.g. U55-4 excavator"),
  "truck": dict(months=[6,12,24], bands=[
     dict(k="medium", label="Medium", help="4,000 to 16,500 kg GVM"), dict(k="heavy", label="Heavy", help="16,501 to 22,500 kg GVM"), dict(k="prime", label="Prime mover", help="22,501 kg GVM and above")],
   bandQ="How heavy is the truck?", bandRowLabel="Weight class", product="Truck Warranty",
