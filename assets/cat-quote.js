@@ -232,22 +232,30 @@ R.who = function(){
 
 R.asset = function(){
   q('About the ' + D.noun, 'We use this to prepare your warranty with Integrity.');
-  h('<div class="cq-2col"><div class="cq-field"><label for="cq-make">Make</label><input id="cq-make" placeholder="' + esc(D.makePh) + '" value="' + esc(S.asset.make || '') + '"></div>' +
+  var mk = S.asset.make || '', known = (D.makes || []).indexOf(mk) >= 0, other = !!mk && !known;
+  var makeHtml = (D.makes && D.makes.length)
+    ? '<select id="cq-make-sel"><option value="">Select make</option>' + D.makes.map(function(m){ return '<option' + (m === mk ? ' selected' : '') + '>' + esc(m) + '</option>'; }).join('') +
+      '<option value="__other"' + (other ? ' selected' : '') + '>Other (type it in)</option></select>' +
+      '<input id="cq-make" placeholder="Type the make" value="' + esc(other ? mk : '') + '" style="margin-top:8px;' + (other ? '' : 'display:none') + '">'
+    : '<input id="cq-make" placeholder="' + esc(D.makePh) + '" value="' + esc(mk) + '">';
+  h('<div class="cq-2col"><div class="cq-field"><label for="' + (D.makes && D.makes.length ? 'cq-make-sel' : 'cq-make') + '">Make</label>' + makeHtml + '</div>' +
     '<div class="cq-field"><label for="cq-model">Model</label><input id="cq-model" placeholder="' + esc(D.modelPh) + '" value="' + esc(S.asset.model || '') + '"></div></div>' +
     '<div class="cq-field"><label for="cq-ident">' + esc(D.idLabel) + '</label><input id="cq-ident" value="' + esc(S.asset.ident || '') + '"><p class="cq-note" style="margin-top:6px">' + esc(D.idHelp || '') + '</p></div>' +
     (D.business ? '<div class="cq-2col"><div class="cq-field"><label for="cq-company">Company name <small>(if a business owns it)</small></label><input id="cq-company" autocomplete="organization" value="' + esc(S.asset.company || '') + '"></div>' +
       '<div class="cq-field"><label for="cq-abn">ABN <small>(optional)</small></label><input id="cq-abn" inputmode="numeric" maxlength="14" value="' + esc(S.asset.abn || '') + '"></div></div>' : '') +
     '<div class="cq-field"><label for="cq-street">Your street address</label><input id="cq-street" autocomplete="address-line1" value="' + esc(S.asset.street || '') + '"></div>' +
     '<div class="cq-2col"><div class="cq-field"><label for="cq-suburb">Suburb</label><input id="cq-suburb" autocomplete="address-level2" value="' + esc(S.asset.suburb || '') + '"></div>' +
-    '<div class="cq-field"><label for="cq-state">State</label><select id="cq-state"><option value="">, State ,</option><option>VIC</option><option>NSW</option><option>QLD</option><option>WA</option><option>SA</option><option>TAS</option><option>ACT</option><option>NT</option></select></div></div>' +
+    '<div class="cq-field"><label for="cq-state">State</label><select id="cq-state"><option value="">Select state</option><option>VIC</option><option>NSW</option><option>QLD</option><option>WA</option><option>SA</option><option>TAS</option><option>ACT</option><option>NT</option></select></div></div>' +
     '<div class="cq-field"><label for="cq-pc">Postcode</label><input id="cq-pc" inputmode="numeric" autocomplete="postal-code" maxlength="4" value="' + esc(S.asset.postcode || '') + '"></div>' +
     (D.seaworthy ? '<label class="cq-tick"><input type="checkbox" id="cq-sea"> The ' + esc(D.noun) + ' is seaworthy and in working order (a PDS condition of cover).</label>' : '') +
     '<div class="cq-err"></div><button class="cq-next" id="cq-asset-go">Continue →</button>');
   if(S.asset.state) document.getElementById('cq-state').value = S.asset.state;
+  var msel = document.getElementById('cq-make-sel');
+  if(msel) msel.addEventListener('change', function(){ var o = msel.value === '__other', inp = document.getElementById('cq-make'); inp.style.display = o ? '' : 'none'; if(o) inp.focus(); });
   document.getElementById('cq-asset-go').addEventListener('click', function(){
     var v = function(id){ return (document.getElementById(id).value || '').trim(); };
-    var a = { make: v('cq-make'), model: v('cq-model'), ident: v('cq-ident'), street: v('cq-street'), suburb: v('cq-suburb'), state: v('cq-state'), postcode: v('cq-pc'), company: D.business ? v('cq-company') : '', abn: D.business ? v('cq-abn').replace(/\s/g,'') : '' };
-    if(!a.make || !a.model){ err('Please enter the make and model.'); return; }
+    var ms = document.getElementById('cq-make-sel'); var a = { make: ms && ms.value !== '__other' ? ms.value : v('cq-make'), model: v('cq-model'), ident: v('cq-ident'), street: v('cq-street'), suburb: v('cq-suburb'), state: v('cq-state'), postcode: v('cq-pc'), company: D.business ? v('cq-company') : '', abn: D.business ? v('cq-abn').replace(/\s/g,'') : '' };
+    if(!a.make || !a.model){ err('Please choose the make and enter the model.'); return; }
     if(D.idRequired && !a.ident){ err('Please enter the ' + D.idLabel.charAt(0).toLowerCase() + D.idLabel.slice(1) + '.'); return; }
     if(!a.street || !a.suburb || !a.state){ err('Please enter your street address, suburb and state.'); return; }
     if(!/^\d{4}$/.test(a.postcode)){ err('Please enter a 4-digit postcode.'); return; }

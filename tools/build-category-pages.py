@@ -301,6 +301,18 @@ FLOW = {
   idLabel="Registration number or VIN", idRequired=True, business=True, idHelp="Enter the registration number or the VIN. One of them is enough.", makePh="e.g. Isuzu", modelPh="e.g. FVZ 1400"),
 }
 
+
+# Make dropdown lists per category (Australian market). "Other" lets the customer type any make.
+MAKES = {
+ "caravan": ["Avan","Coromal","Concept","Crusader","Donway","Evernew","Franklin","Freebirds","Golden Eagle","Goldstream","Jayco","Kokoda","Lotus","Majestic","Masterpiece","MDC","Network RV","New Age","Opal","Paramount","Regent","Retreat","Roadstar","Royal Flair","Snowy River","Sunland","Supreme","Track Trailer","Trakmaster","Viscount","Windsor","Zone RV"],
+ "jetski": ["Kawasaki","Krash","Sea-Doo","Taiga","Yamaha"],
+ "marine": ["Bar Crusher","Bayliner","Brooker","Caribbean","Chaparral","Cruise Craft","Haines Hunter","Horizon","Maritimo","Mustang","Quintrex","Riviera","Savage","Sea Jay","Sea Ray","Signature","Stacer","Stessco","Surtees","Whittley","Yellowfin","Honda (engine)","Mercury (engine)","MerCruiser (engine)","Suzuki (engine)","Tohatsu (engine)","Volvo Penta (engine)","Yamaha (engine)"],
+ "motorbike": ["Aprilia","Benelli","Beta","BMW","Can-Am","CFMoto","Ducati","GasGas","Harley-Davidson","Honda","Husqvarna","Indian","Kawasaki","KTM","Kymco","Moto Guzzi","MV Agusta","Piaggio","Polaris","Royal Enfield","Sherco","Suzuki","Triumph","Vespa","Yamaha","Zero"],
+ "motorhome": ["Adria","Avida","Bailey","Burstner","Dethleffs","Fiat","Ford","Frontline","Horizon","Hymer","Iveco","Jayco","Knaus","Mercedes-Benz","Paradise","Sunliner","Swift","Talvor","Toyota","Trakka","Volkswagen","Winnebago","Wonderland"],
+ "machinery": ["Bobcat","Case","Caterpillar","Crown","Develon","Doosan","Gehl","Genie","Hangcha","Heli","Hitachi","Hyster","Hyundai","JCB","JLG","John Deere","Kioti","Kobelco","Komatsu","Kubota","Liebherr","Linde","Mahindra","Manitou","Massey Ferguson","Mitsubishi","New Holland","Sany","Takeuchi","Toyota","Volvo","Wacker Neuson","XCMG","Yale","Yanmar"],
+ "truck": ["DAF","Dennis Eagle","Foton","Freightliner","Fuso","Hino","Hyundai","International","Isuzu","Iveco","Kenworth","Mack","MAN","Mercedes-Benz","Scania","UD","Volvo","Western Star"],
+}
+
 def flow_json(p):
     F = dict(FLOW[p["key"]])
     F.update(key=p["key"], name=p["name"], noun=p["noun"], pds="/docs/" + p["pds"], pdsName=p["pds_name"], defTerm=0)
@@ -308,6 +320,7 @@ def flow_json(p):
     if km: F.update(km=True, kmQ=km["q"], kmHelp=km["help"], kmUnit=km["unit"], kmWord=km["word"], kmMax=km["max"], kmPh=km["ph"])
     else: F.update(km=False, kmUnit="")
     if "bands" not in F: F["bands"] = None
+    F["makes"] = MAKES.get(p["key"], [])
     return json.dumps(F)
 
 def all_prices(p):

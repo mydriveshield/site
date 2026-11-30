@@ -25,11 +25,11 @@ body.cq-lock{overflow:hidden}
 .cq-chip{padding:13px 4px;text-align:center;background:#fff;border:2px solid #E2E8F0;border-radius:12px;font:700 15.5px/1 'Inter',sans-serif;color:#0B2545;cursor:pointer}
 .cq-chip:hover{border-color:#0B2545}
 .cq-chip.sel{background:#0B2545;border-color:#0B2545;color:#fff}
-.cq-in{width:100%;padding:16px;border:2px solid #E2E8F0;border-radius:12px;font:600 18px 'Inter',sans-serif;color:#1E293B;background:#fff;outline:none}
+.cq-in{width:100%;padding:16px;border:2px solid #A9B6C8;border-radius:12px;font:600 18px 'Inter',sans-serif;color:#1E293B;background:#fff;outline:none}
 .cq-in:focus{border-color:#0B2545}
 .cq-field{margin-bottom:14px}
 .cq-field label{display:block;font-size:13px;font-weight:700;color:#334155;margin-bottom:6px}
-.cq-field input,.cq-field select{width:100%;padding:13px 14px;border:2px solid #E2E8F0;border-radius:10px;font:500 16px 'Inter',sans-serif;color:#1E293B;background:#fff;outline:none}
+.cq-field input,.cq-field select{width:100%;padding:13px 14px;border:2px solid #A9B6C8;border-radius:10px;font:500 16px 'Inter',sans-serif;color:#1E293B;background:#fff;outline:none}
 .cq-field input:focus,.cq-field select:focus{border-color:#0B2545}
 .cq-2col{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .cq-next{margin-top:20px;width:100%;justify-content:center;display:inline-flex;align-items:center;gap:8px;background:#F97316;color:#fff;border:0;border-radius:10px;padding:16px 26px;font:700 16.5px 'Inter',sans-serif;cursor:pointer;box-shadow:0 8px 22px rgba(249,115,22,.34)}
