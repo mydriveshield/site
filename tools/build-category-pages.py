@@ -262,7 +262,8 @@ FLOW = {
  "jetski": dict(months=[12,36,60], product="Jetski Warranty",
   price=dict(one=[[589,1026,1214],[910,1330,1500],[1160,1580,1776],[1776,2410,2678]]),
   levels=[dict(n=1, who="Any age", cap="$1,000"), dict(n=2, who="Up to 10 years old", cap="$2,000", maxAge=10), dict(n=3, who="Up to 8 years old", cap="$3,000", maxAge=8), dict(n=4, who="Up to 5 years old", cap="Market value", maxAge=5)],
-  seaworthy=True, idLabel="Hull identification number (HIN)", idHelp="You can add it later if it's not handy.", makePh="e.g. Sea-Doo", modelPh="e.g. GTI SE 130"),
+  km=dict(q="How many hours are on the engine?", help="A round figure is fine. It's on the display or hour meter.", unit="hours", word="hour", max=5000, ph="For example 120"),
+  seaworthy=True, idLabel="Hull identification number (HIN)", idRequired=True, idHelp="Integrity needs the HIN to issue the warranty. It's on the hull plate, usually at the back of the jet ski.", makePh="e.g. Sea-Doo", modelPh="e.g. GTI SE 130"),
  "marine": dict(months=[12,36,60], bands=[
     dict(k="single", label="One engine", help=""), dict(k="twin", label="Two engines", help="")],
   bandQ="How many engines does the boat have?", bandRowLabel="Engines", product="Marine Warranty",
