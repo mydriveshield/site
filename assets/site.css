@@ -683,3 +683,9 @@ details.more>:last-child{margin-bottom:16px}
   .f-col.fc.op .f-btns{display:flex}.f-col.fc.op .f-btns a{display:inline-flex}
   .f-col.fc.op{padding-bottom:10px}
 }
+
+/* Footer polish (01/12/2026): handset icon, tighter fine print */
+.f-col a.f-btn .ph-ico{width:17px;height:17px;margin-right:7px;flex:none}
+.f-legal{font-size:11.5px;line-height:1.55;padding-top:16px}
+.f-bottom{font-size:12.5px;padding-top:12px}
+@media(max-width:640px){.f-top{padding-bottom:14px}footer{padding-top:34px}}

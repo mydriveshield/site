@@ -830,3 +830,21 @@ html.screens #step-callback>h2{display:none}
 @media(max-width:900px){.contact-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:720px){.contact-grid{grid-template-columns:minmax(0,1fr)!important;gap:10px!important}.contact-grid .cc{padding:14px 14px!important}.contact-grid .cc a,.contact-grid .cc .cv{font-size:16px!important}}
 .pc-head>svg{stroke:var(--navy);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+
+/* Polish (01/12/2026): solid handset, tinted questions screen, footer fine print */
+.hx-help .hx-call{flex:none;width:38px!important;height:38px!important;padding:0!important;border-radius:50%;background:var(--orange);display:grid;place-items:center;color:#fff;box-shadow:0 2px 6px rgba(249,115,22,.35)}
+.hx-help .hx-call .ph-ico{width:20px;height:20px;stroke:none!important}
+.hx-help{margin-top:22px!important}
+.hs-panel{background:#E9EFF7}
+.hs-panel .hs-alt{background:none}
+details.cq{background:none!important;border:0!important}
+details.cq>summary{padding:6px 2px 12px!important}
+details.cq>summary h2{font-size:22px}
+details.cq .faq{padding:0!important}
+details.cq .qa{background:#fff;border:1px solid #D5DEEA;box-shadow:0 1px 2px rgba(11,37,69,.06)}
+details.cq .hs-more a{color:var(--navy);text-decoration:underline}
+.f-col a.f-btn .ph-ico{width:17px;height:17px;margin-right:7px;flex:none}
+@media(max-width:640px){.f-col.fc.op .f-btns a{display:inline-flex!important}.f-contact{padding-top:0!important}}
+.f-legal{font-size:11.5px!important;line-height:1.55!important;padding-top:16px!important}
+.f-bottom{font-size:12.5px!important;padding-top:12px!important}
+@media(max-width:640px){.f-top{padding-bottom:14px!important}footer{padding-top:34px!important}}
