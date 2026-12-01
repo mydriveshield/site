@@ -17,6 +17,7 @@ var S = { band: D.bands ? null : 'one', year: null, km: null, level: null, term:
           who: {}, asset: {}, hist: [] };
 var stripe = null, elements = null, payEl = null, payReady = false;
 
+function startText(iso, add){ var d = new Date(iso + 'T00:00:00'); d.setDate(d.getDate() + add); return ('0' + d.getDate()).slice(-2) + '/' + ('0' + (d.getMonth() + 1)).slice(-2) + '/' + d.getFullYear(); }
 function money(n){ return '$' + n.toLocaleString('en-AU'); }
 function track(ev, p){ if(window.gtag) try{ gtag('event', ev, p || {}); }catch(e){} }
 function esc(t){ var d = document.createElement('div'); d.textContent = t == null ? '' : String(t); return d.innerHTML; }
@@ -201,7 +202,7 @@ R.price = function(){
     '<div class="row tot"><span>Total, incl. GST</span><span>' + money(p) + '</span></div></div>' +
     '<button class="cq-next" id="cq-paygo">Buy now, pay by card →</button>' +
     '<button class="cq-alt" id="cq-leadgo">Or lock this price in and we’ll call you back</button>' +
-    '<p class="cq-note">This is not insurance. It is a discretionary risk product issued by Integrity Car Care (AFSL 247069); Integrity decides each claim on its merits. Cover starts when Integrity issues your warranty schedule. If your ' + esc(D.noun) + ' can’t be accepted, you get a full refund. 30-day cooling off. Read the <a href="' + D.pds + '" target="_blank" rel="noopener">' + esc(D.pdsName) + '</a> before you buy.</p>');
+    '<p class="cq-note">This is not insurance. It is a discretionary risk product issued by Integrity Car Care (AFSL 247069); Integrity decides each claim on its merits. Cover starts when Integrity issues your warranty schedule, or the day after any manufacturer\'s or dealer warranty ends. If your ' + esc(D.noun) + ' can’t be accepted, you get a full refund. 30-day cooling off. Read the <a href="' + D.pds + '" target="_blank" rel="noopener">' + esc(D.pdsName) + '</a> before you buy.</p>');
   document.getElementById('cq-paygo').addEventListener('click', function(){ S.mode = 'pay'; go('who'); });
   document.getElementById('cq-leadgo').addEventListener('click', function(){ S.mode = 'lead'; go('who'); });
 };
@@ -247,9 +248,15 @@ R.asset = function(){
     '<div class="cq-2col"><div class="cq-field"><label for="cq-suburb">Suburb</label><input id="cq-suburb" autocomplete="address-level2" value="' + esc(S.asset.suburb || '') + '"></div>' +
     '<div class="cq-field"><label for="cq-state">State</label><select id="cq-state"><option value="">Select state</option><option>VIC</option><option>NSW</option><option>QLD</option><option>WA</option><option>SA</option><option>TAS</option><option>ACT</option><option>NT</option></select></div></div>' +
     '<div class="cq-field"><label for="cq-pc">Postcode</label><input id="cq-pc" inputmode="numeric" autocomplete="postal-code" maxlength="4" value="' + esc(S.asset.postcode || '') + '"></div>' +
+    '<div class="cq-field"><label>Is the ' + esc(D.noun) + ' still covered by a manufacturer\'s or dealer warranty?</label><div class="cq-radios">' +
+      [['yes','Yes'],['no','No, it has ended'],['unsure','Not sure']].map(function(o){ return '<label><input type="radio" name="cq-ew" value="' + o[0] + '"' + (S.asset.ew === o[0] ? ' checked' : '') + '> ' + o[1] + '</label>'; }).join('') + '</div>' +
+      '<div id="cq-ew-wrap" style="margin-top:10px;' + (S.asset.ew === 'yes' ? '' : 'display:none') + '"><label for="cq-ew-end">When does that warranty end?</label><input type="date" id="cq-ew-end" value="' + esc(S.asset.ewEnd || '') + '"></div>' +
+      '<p class="cq-note" id="cq-ew-note" style="margin-top:6px;' + (S.asset.ew === 'yes' ? '' : 'display:none') + '">Two warranties can\'t run at the same time, so your Integrity cover starts the day after it ends. The term counts from that day.</p></div>' +
     (D.seaworthy ? '<label class="cq-tick"><input type="checkbox" id="cq-sea"> The ' + esc(D.noun) + ' is seaworthy and in working order (a PDS condition of cover).</label>' : '') +
     '<div class="cq-err"></div><button class="cq-next" id="cq-asset-go">Continue →</button>');
   if(S.asset.state) document.getElementById('cq-state').value = S.asset.state;
+  var ewr = document.querySelectorAll('input[name="cq-ew"]');
+  for(var ei = 0; ei < ewr.length; ei++) ewr[ei].addEventListener('change', function(e){ var y = e.target.value === 'yes'; document.getElementById('cq-ew-wrap').style.display = y ? '' : 'none'; document.getElementById('cq-ew-note').style.display = y ? '' : 'none'; });
   var msel = document.getElementById('cq-make-sel');
   if(msel) msel.addEventListener('change', function(){ var o = msel.value === '__other', inp = document.getElementById('cq-make'); inp.style.display = o ? '' : 'none'; if(o) inp.focus(); });
   document.getElementById('cq-asset-go').addEventListener('click', function(){
@@ -260,6 +267,10 @@ R.asset = function(){
     if(!a.street || !a.suburb || !a.state){ err('Please enter your street address, suburb and state.'); return; }
     if(!/^\d{4}$/.test(a.postcode)){ err('Please enter a 4-digit postcode.'); return; }
     if(a.abn && !/^\d{11}$/.test(a.abn)){ err('An ABN has 11 digits. Please check it, or leave it blank.'); return; }
+    var ewc = document.querySelector('input[name="cq-ew"]:checked'); a.ew = ewc ? ewc.value : ''; a.ewEnd = a.ew === 'yes' ? v('cq-ew-end') : '';
+    if(!a.ew){ err('Please tell us whether the ' + D.noun + ' is still covered by a manufacturer\'s or dealer warranty.'); return; }
+    if(a.ew === 'yes' && !/^\d{4}-\d{2}-\d{2}$/.test(a.ewEnd)){ err('Please enter the date that warranty ends, so your cover can start the day after.'); return; }
+    if(a.ew === 'yes' && a.ewEnd < new Date().toISOString().slice(0,10)){ err('That end date is in the past. If the warranty has already ended, choose "No, it has ended".'); return; }
     if(D.seaworthy && !document.getElementById('cq-sea').checked){ err('Cover is only available if the ' + D.noun + ' is seaworthy. Please tick the box to confirm, or request a callback instead.'); return; }
     S.asset = a; go('finish');
   });
@@ -275,6 +286,7 @@ function leadPayload(extraNote){
   var notes = ['CATEGORY CHECKOUT (' + D.name + ')',
     S.level !== null ? 'Selected on site: ' + productLabel() + ' | Price shown: ' + money(p) + ' incl. GST' : 'Over eligibility limits. Asked us to check what is possible',
     cap1(D.noun) + ': ' + S.asset.make + ' ' + S.asset.model + ', ' + S.year + (S.km !== null ? ', ' + S.km.toLocaleString('en-AU') + ' ' + D.kmUnit : '') + (S.asset.ident ? ', ' + D.idLabel + ': ' + S.asset.ident : ''),
+    (S.asset.ew ? 'Manufacturer/dealer warranty: ' + (S.asset.ew === 'yes' ? 'yes, ends ' + startText(S.asset.ewEnd, 0) + ' (Integrity cover starts ' + startText(S.asset.ewEnd, 1) + ')' : S.asset.ew === 'no' ? 'no, ended' : 'not sure') : ''),
     (S.asset.company ? 'Company: ' + S.asset.company + (S.asset.abn ? ', ABN ' + S.asset.abn : '') : ''),
     extraNote || '', 'Consent given: ' + new Date().toISOString()].filter(Boolean).join(' | ');
   return {
@@ -323,13 +335,14 @@ function sumHtml(){
   return '<div class="cq-sum">' +
     '<div class="row"><span>' + esc(productLabel()) + '</span><span></span></div>' +
     '<div class="row"><span>' + esc(S.asset.make + ' ' + S.asset.model) + ', ' + S.year + '</span><span></span></div>' +
+    (S.asset.ew === 'yes' ? '<div class="row"><span>Cover starts</span><span>' + startText(S.asset.ewEnd, 1) + '</span></div>' : '') +
     '<div class="row tot"><span>Total, incl. GST</span><span>' + money(p) + '</span></div></div>';
 }
 
 /* ---- payment ---- */
 function renderPay(){
   var p = price();
-  q('Check and pay', 'Secure card payment by Stripe. Your warranty is lodged with Integrity after payment; cover starts when Integrity issues your schedule.');
+  q('Check and pay', 'Secure card payment by Stripe. Your warranty is lodged with Integrity after payment; cover starts ' + (S.asset.ew === 'yes' ? 'on ' + startText(S.asset.ewEnd, 1) + ', the day after your current warranty ends.' : 'when Integrity issues your schedule.'));
   h(sumHtml() +
     '<label class="cq-tick"><input type="checkbox" id="cq-pds"> I’ve had the chance to read the <a href="' + D.pds + '" target="_blank" rel="noopener">' + esc(D.pdsName) + '</a> and the details I’ve given are true.</label>' +
     '<div id="cq-payel"></div><div class="cq-err"></div>' +
@@ -358,6 +371,7 @@ function intentPayload(){
     ident: S.asset.ident, identLabel: D.idLabel, seaworthy: !!D.seaworthy,
     street: S.asset.street, suburb: S.asset.suburb, state: S.asset.state, postcode: S.asset.postcode,
     company: S.asset.company || '', abn: S.asset.abn || '',
+    existingWarranty: S.asset.ew || '', existingWarrantyEnd: S.asset.ewEnd || '',
     roadside: 'none', awd: false,
     termsAccepted: true, termsAcceptedAt: new Date().toISOString(), pdsVersion: D.pdsName
   };

@@ -61,3 +61,5 @@ body.cq-lock{overflow:hidden}
   .cq-body{padding-top:48px}
   .cq-opts.cols{grid-template-columns:1fr 1fr}
 }
+
+.cq-radios{display:flex;flex-wrap:wrap;gap:8px 18px}.cq-radios label{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:15px;color:#1E293B;margin:0}.cq-radios input{width:auto}
