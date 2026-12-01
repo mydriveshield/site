@@ -19,7 +19,7 @@ DOCS = [
   ('Truck',     'Truck Warranty',     'Trucks',                        'ITRKI V3.2', 'integrity-truck-warranty-pds-v3.2.pdf'),
 ]
 FORMS = [
-  ('Vehicle Condition Report form', 'For privately bought cars, and for warranty transfers. A licensed mechanical workshop completes it.', 'https://integritywarranty.com.au/public/assets/images/broucher/Inspection%20Form.pdf'),
+  ('Vehicle Condition Report form', 'For privately bought cars, and for warranty transfers. A licensed mechanical workshop completes it.', '/docs/vehicle-condition-report.pdf'),
   ('Warranty Transfer form', 'To move a warranty to the new owner when you sell. Send it to Integrity within 7 days of the sale.', 'https://integritywarranty.com.au/public/assets/images/broucher/Transfer%20Form.pdf'),
   ('Service Records form', 'A record of each service, with dates and odometer readings.', 'https://integritywarranty.com.au/public/assets/images/broucher/Service%20Records.pdf'),
   ('Claim checklist', 'What Integrity needs from you and your repairer when you claim.', 'https://integritywarranty.com.au/pdf/Claim%20checklist%20-%20Integrity.pdf'),
