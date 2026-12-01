@@ -791,3 +791,6 @@ html:has(.menu.open) .mdsc-btn{display:none!important}
 /* Copyright at the end of the legal paragraph, small gap before the links (01/12/2026) */
 .f-bottom{justify-content:flex-start!important;padding-top:14px!important}
 @media(max-width:640px){footer .f-bottom{padding-top:12px!important}}
+/* Footer group rows: bigger touch targets on phones (01/12/2026) */
+@media(max-width:640px){footer .f-col.fc h4{padding:16px 0!important;min-height:56px;box-sizing:border-box}}
+html.fb-hide .mdsc-btn{opacity:0!important;pointer-events:none!important}
