@@ -380,13 +380,19 @@ def level_cards(p, quote):
         ch, crow = p["cover"]
         col = [j for j, h in enumerate(ch) if h == "Level %d" % n]
         lim = TOPLIMIT.get((p["key"], n)) or ("$" + format(max(r[col[0]] for r in crow if isinstance(r[col[0]], int)), ","))
-        tag = "Lowest price" if n == 1 else ("Highest claim limit" if n == n_levels else "In between")
-        cards.append('<div class="lvl-card"><span class="lvl-tag">%s</span><h3>%s</h3><p class="lvl-lim"><b>%s</b><span>most payable per claim</span></p><p class="lvl-who">%s</p><p class="lvl-from">From <b>$%s</b></p></div>' % (tag, lvl, lim, who, format(min(pr), ",")))
-    return """<h2>The %d levels at a glance</h2>
-<p>Every level is the same warranty. What changes is how much can be paid per claim, which %ss qualify, and the price.</p>
-<div class="lvl-grid lvl-%d">%s</div>
-<p class="lvl-note">"From" is the lowest price for that level, including GST. The claim limit shown is the highest limit for that level. Limits for each part are in the table below.</p>
-<div class="cta-row"><a href="%s" class="btn btn-primary btn-lg" data-cat="%s">Request a %s quote</a> <a href="/docs/%s" class="btn btn-ghost">Read the PDS</a></div>""" % (n_levels, p["noun"], n_levels, "".join(cards), quote, p["key"], p["noun"], p["pds"])
+        tag = "Lowest price" if n == 1 else ("Highest limit" if n == n_levels else "Middle")
+        short = _re.sub(r"years? old", "yrs", who).replace("Any age and any kilometres", "Any age, any km").replace("Any age and kilometres", "Any age, any km").replace("Any age and any hours", "Any age, any hours").replace("Any age and hours", "Any age, any hours").replace(" and under ", ", under ")
+        cards.append('<div class="lv"><span class="lv-tag">%s</span><b class="lv-name">%s</b><span class="lv-lim">%s</span><span class="lv-sub">per claim</span><span class="lv-who">%s</span><span class="lv-from">from <b>$%s</b></span></div>' % (tag, lvl, lim, short, format(min(pr), ",")))
+    return """<h2 class="lv-h">Choose your level</h2>
+<div class="lv-box lv-%d">%s</div>
+<p class="lv-foot">Prices include GST.</p>
+<div class="cta-row"><a href="%s" class="btn btn-primary btn-lg" data-cat="%s">Get my instant price</a></div>""" % (n_levels, "".join(cards), quote, p["key"])
+
+def terms_txt(p):
+    m = FLOW[p["key"]]["months"]
+    yrs = all(x % 12 == 0 for x in m)
+    nums = [str(x//12) if yrs else str(x) for x in m]
+    return ", ".join(nums[:-1]) + " or " + nums[-1] + (" years" if yrs else " months")
 
 def fold(title, body):
     return '<details class="more"><summary>%s</summary>\n%s\n</details>' % (title, body)
@@ -406,7 +412,7 @@ def page(p):
            "offers": {"@type": "AggregateOffer", "priceCurrency": "AUD", "lowPrice": str(min(all_prices(p))), "highPrice": str(max(all_prices(p))),
                       "offerCount": str(len(all_prices(p))), "url": url}}]
     quote = "/?callback=%s#quote" % p["key"]
-    cta = "See my %s price" % p["noun"]
+    cta = "Get my instant price"
     desc = html.escape(p["desc"], quote=True)
     head = f'''<!DOCTYPE html>
 <html lang="en-AU">
@@ -422,7 +428,7 @@ def page(p):
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="https://mydriveshield.com.au/img/hero/hilux-1920.jpg">
 <meta name="twitter:card" content="summary_large_image">
-{FONTS}<link rel="stylesheet" href="/assets/cat-quote.css?v=20261201b">\n<script type="application/ld+json">{json.dumps(ld)}</script>
+{FONTS}<link rel="stylesheet" href="/assets/cat-quote.css?v=20261201c">\n<script type="application/ld+json">{json.dumps(ld)}</script>
 '''
     cover_note = '<p>%s</p>' % p["cover_note"] if p.get("cover_note") else ""
     price_note = '<p>%s</p>' % p["price_note"] if p.get("price_note") else ""
@@ -434,14 +440,14 @@ def page(p):
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span aria-current="page">{p["name"]}</span></nav>
     <h1>{p["h1"]}</h1>
-    <p>{p["lead"]}</p>
     <div class="hx-actions"><a href="{quote}" class="btn btn-primary btn-lg" data-cat="{p["key"]}">{cta}</a></div>
+    <ul class="hx-ticks"><li>Exact price, not an estimate</li><li>Buy online in a few minutes</li><li>Issued by Integrity Car Care</li></ul>
   </div>
 </section>
 <div class="doc">
 {calc}
-<p>{p["intro"]} The warranty is issued by Integrity Car Care. If the {p["noun"]} is still under the manufacturer's warranty, cover begins when that ends.{EXTRA[p["key"]]["alias"]}</p>
-<div class="note"><p><b>This is not insurance.</b> It is a discretionary risk product. Integrity decides whether to pay each claim and considers every claim on its merits. The claim limit is the most that can be paid for a listed part per claim, and an approved amount may be lower.</p></div>
+<p class="lv-intro">Pays to repair or replace listed parts of your {p["noun"]} after a breakdown. Pick a level, then a term of {terms_txt(p)}.</p>
+<p class="lv-disc">Not insurance: Integrity decides each claim on its merits. <a href="#about-warranty">How it works</a></p>
 
 {level_cards(p, quote)}
 
@@ -494,8 +500,11 @@ def page(p):
 </div>
 {related_block(p)}
 <div class="cta-row"><a href="{quote}" class="btn btn-primary btn-lg" data-cat="{p["key"]}">{cta}</a></div>
+<h2 id="about-warranty">About this warranty</h2>
+<p>{p["intro"]} The warranty is issued by Integrity Car Care. If the {p["noun"]} is still under the manufacturer's warranty, cover begins when that ends.{EXTRA[p["key"]]["alias"]}</p>
+<div class="note"><p><b>This is not insurance.</b> It is a discretionary risk product. Integrity decides whether to pay each claim and considers every claim on its merits. The claim limit is the most that can be paid for a listed part per claim, and an approved amount may be lower.</p></div>
 <script>window.CATQ={flow_json(p)}</script>
-<script src="/assets/cat-quote.js?v=20261201b" defer></script>
+<script src="/assets/cat-quote.js?v=20261201c" defer></script>
 <p style="font-size:13.5px;color:var(--muted)">MyDriveShield gives factual information and arranges cover as Integrity Car Care's Authorised Representative. We don't give general or personal advice. Read the <a href="{pds}">{p["pds_name"]}</a> to decide whether the product suits you. Eligibility is subject to Integrity's approval.</p>
 </div>
 </main>'''
