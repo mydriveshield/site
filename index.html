@@ -662,6 +662,28 @@
   .hm-car .go{width:38px;height:38px}
 }
 .folds{max-width:1020px;margin:0 auto;padding:6px 16px 8px}
+/* Section 2 v3 (01/12/2026): one panel, questions in a drop-down, snap scrolling on phones */
+.hs-h-sm{font-size:22px;margin:0 0 12px}
+.hs-team{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:15px;color:#334155}
+.hs-team svg{flex:none;width:22px;height:22px;stroke:var(--orange);fill:none}
+.hs-team b{color:var(--navy);margin-right:4px}
+.hs-panel .hs-alt{background:none;padding-top:0}
+details.cq{background:#fff;border:1.5px solid #E2E8F0;border-radius:14px}
+details.cq>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:16px 18px}
+details.cq>summary::-webkit-details-marker{display:none}
+details.cq>summary h2{margin:0;font-size:18px;color:var(--navy);flex:1}
+details.cq>summary .cq-n{font-size:12px;font-weight:700;color:#64748B;background:#EEF2F8;border-radius:999px;padding:3px 9px}
+details.cq>summary::after{content:"+";font-size:24px;line-height:1;color:var(--orange)}
+details.cq[open]>summary::after{content:"\2212"}
+details.cq .faq{padding:0 12px 4px;gap:10px}
+details.cq .hs-more{margin:10px 0 16px}
+@media(max-width:820px){
+  html{scroll-snap-type:y proximity;scroll-padding-top:var(--hdr-h,64px)}
+  #home{scroll-snap-align:start}
+  .hs-panel{scroll-snap-align:start;padding:6px 0 10px}
+  .hs-panel .hs{padding:14px 0}
+  footer{scroll-snap-align:start}
+}
 /* Section 2 (01/12/2026) */
 .hs-top{padding:22px 0 26px}
 .hs-top .hs-badges{margin:0 0 16px}
@@ -943,14 +965,12 @@ document.addEventListener('click', function(ev){
   </div>
 </section>
 
-<!-- Section 2: trust and help -->
+<!-- Section 2: help, then questions in one drop-down -->
+<div class="hs-panel">
 <section class="hs hs-top" id="contact" aria-label="Why MyDriveShield and how to reach us">
   <div class="wrap">
-    <ul class="hs-badges">
-      <li><svg aria-hidden="true"><use href="#i-shield"/></svg><span>Issued by Integrity Car Care<small>AFSL 247069</small></span></li>
-      <li><svg aria-hidden="true"><use href="#i-clock"/></svg><span>30-day cooling-off<small>Full refund if no claim is paid</small></span></li>
-      <li><svg aria-hidden="true"><use href="#i-phone"/></svg><span>Australian team<small>Real people, Sydney office</small></span></li>
-    </ul>
+    <h2 class="hs-h hs-h-sm">Here when you need us</h2>
+    <p class="hs-team"><svg aria-hidden="true"><use href="#i-phone"/></svg><span><b>Australian team</b> Real people, Sydney office</span></p>
     <div class="hs-help">
       <a class="hh hh-urgent" href="tel:1800422772"><span class="ci"><svg aria-hidden="true"><use href="#t-road"/></svg></span><span class="ht"><b>Broken down?</b><small>Roadside members, 24/7</small></span><span class="hn">1800 422 772</span></a>
       <a class="hh" href="tel:1800357227"><span class="ci"><svg aria-hidden="true"><use href="#i-claims"/></svg></span><span class="ht"><b>Warranty claim</b><small>Integrity, weekdays 9 to 5</small></span><span class="hn">1800 357 227</span></a>
@@ -961,7 +981,7 @@ document.addEventListener('click', function(ev){
 
 <section class="hs hs-alt" id="faq" aria-labelledby="faq-title"><span id="products"></span>
   <div class="wrap">
-    <h2 id="faq-title" class="hs-h">Common questions</h2>
+    <details class="cq" id="cq"><summary><h2 id="faq-title">Common questions</h2><span class="cq-n">7</span></summary>
     <div class="faq">
       <div class="qa"><button aria-expanded="false">How does buying work?<span class="plus">+</span></button><div class="ans"><ol class="hs-steps-mini"><li><b>See your exact price.</b> Choose what to cover and answer a few questions. The full price, including GST, shows before you pay.</li><li><b>Pay online.</b> Secure card payment, or lock in the price and we call you.</li><li><b>Get your documents.</b> Your warranty schedule and certificate are emailed, usually the same or next business day.</li></ol></div></div>
       <div class="qa"><button aria-expanded="false">How much does it cost?<span class="plus">+</span></button><div class="ans"><p>Car warranties start at $746 for one year and roadside assistance at $88 a year. Caravan, motorhome, motorbike, boat, jet ski, truck and machinery warranties each show every price on their own page. Your exact price, including GST, shows before you pay.</p></div></div>
@@ -994,8 +1014,10 @@ document.addEventListener('click', function(ev){
       <div class="qa"><button aria-expanded="false">Can I cancel?<span class="plus">+</span></button><div class="ans"><p>Yes. Cancel within 30 days and you get a full refund if no claim has been paid. After that the refund is pro rata, less any accepted claim and a $62.50 administration fee.</p></div></div>
     </div>
     <p class="hs-more"><a href="/faq/">All questions, transfers and forms</a></p>
+    </details>
   </div>
 </section>
+</div>
 
 
 <!-- Quote wizard -->
@@ -3560,5 +3582,8 @@ updatePrices();
 <!-- End of HubSpot Embed Code -->
 <script>(function(){var b=document.getElementById('hdr-price'),g=document.querySelector('.hm-grid');if(!b||!g||!('IntersectionObserver' in window))return;b.classList.add('hide-top');document.body.classList.add('at-top');new IntersectionObserver(function(e){var v=e[0].isIntersecting;b.classList.toggle('hide-top',v);document.body.classList.toggle('at-top',v);}).observe(g);})();</script>
 <script>(function(){if(!matchMedia('(max-width:640px)').matches)return;document.querySelectorAll('footer .f-col').forEach(function(c){var h=c.querySelector('h4');if(!h)return;c.classList.add('fc');h.setAttribute('role','button');h.setAttribute('tabindex','0');h.setAttribute('aria-expanded','false');function t(){var o=c.classList.toggle('op');h.setAttribute('aria-expanded',o?'true':'false');}h.addEventListener('click',t);h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();t();}});});})();</script>
+<script>(function(){var h=document.getElementById('hdr');if(h)document.documentElement.style.setProperty('--hdr-h',h.offsetHeight+'px');
+function o(){var id=location.hash.slice(1);if(['faq','products','warranty','roadside'].indexOf(id)<0)return;var d=document.getElementById('cq');if(d)d.open=true;var q=document.getElementById(id);if(q&&q.classList.contains('qa')){var b=q.querySelector('button');if(b&&!q.classList.contains('open'))b.click();}}
+window.addEventListener('hashchange',o);o();})();</script>
 </body>
 </html>
