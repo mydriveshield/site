@@ -475,7 +475,7 @@ document.addEventListener('click', function(ev){
     <p style="margin-top:6px">Commission rates are indicative and subject to signed partner agreement. Partner programme subject to MyDriveShield Partner Terms &amp; Conditions.</p>
     <p style="margin-top:10px"><a href="/">Main Site</a> · <a href="mailto:info@mydriveshield.com.au">info@mydriveshield.com.au</a></p>
   </div>
-<script>(function(){var f=document.querySelector('footer .f-bottom');if(!f||!('IntersectionObserver' in window))return;new IntersectionObserver(function(e){document.documentElement.classList.toggle('fb-in',e[0].isIntersecting);}).observe(f);})();</script>
+<script>(function(){var f=document.querySelector('footer .f-legal');if(!f)return;var d=document.documentElement,r=0;function u(){r=0;var t=f.getBoundingClientRect().top;var on=t<innerHeight;d.classList.toggle('fb-in',on);if(on)d.style.setProperty('--chat-lift',Math.max(64,Math.round(innerHeight-t+8))+'px');}addEventListener('scroll',function(){if(!r){r=1;requestAnimationFrame(u);}},{passive:true});addEventListener('resize',u);u();})();</script>
 </footer>
 
 <script>

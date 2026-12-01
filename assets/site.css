@@ -757,3 +757,33 @@ footer{padding-bottom:84px}
 footer{padding-bottom:0}
 html.fb-in #hubspot-messages-iframe-container{transform:translateY(-64px)!important;transition:transform .25s}
 @media(max-width:420px){.nav-cta .nav-search{display:none!important}}
+
+/* One logo size per phone width, same on every screen (01/12/2026 v6) */
+@media(max-width:820px){
+  .logo,body.at-top .logo{font-size:20px!important}
+  .logo .mark,body.at-top .logo .mark{height:40px!important;width:40px!important}
+}
+@media(max-width:480px){.nav-cta .nav-search{display:none!important}}
+@media(max-width:413px){.logo,body.at-top .logo{font-size:19px!important}.logo .mark,body.at-top .logo .mark{height:38px!important;width:38px!important}}
+@media(max-width:389px){.logo,body.at-top .logo{font-size:17.5px!important}.logo .mark,body.at-top .logo .mark{height:34px!important;width:34px!important}}
+@media(max-width:374px){.logo,body.at-top .logo{font-size:16.5px!important}.logo .mark,body.at-top .logo .mark{height:32px!important;width:32px!important}}
+/* Menu: Email left, Call right, identical buttons */
+@media(max-width:960px){
+  .menu.open .mm .mm-btns{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px}
+  .menu.open .mm .mm-btns a{box-sizing:border-box;width:100%;min-width:0;height:50px;padding:0 10px!important;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;border:1.5px solid #0B2545!important;font-size:15.5px!important;font-weight:700;line-height:1;white-space:nowrap;background:#fff;color:#0B2545!important}
+  .menu.open .mm .mm-btns a.mm-call{background:#0B2545;color:#fff!important}
+  .menu.open .mm .mm-btns svg{width:18px;height:18px;flex:none}
+}
+/* Chat bubble sits above the footer legal text when it is on screen */
+html.fb-in #hubspot-messages-iframe-container{transform:translateY(calc(-1 * var(--chat-lift,64px)))!important}
+/* Footer on phones: Get in touch first and open */
+@media(max-width:640px){
+  footer .f-top>div:first-child{order:-2}
+  footer .f-col.f-contact{order:-1}
+  footer .f-col.f-contact.op{padding-bottom:12px}
+}
+
+/* Site chat button: lifts above the footer legal text, hidden while the menu is open */
+html.fb-in .mdsc-btn{transform:translateY(calc(-1 * var(--chat-lift,64px)));transition:transform .2s}
+html:has(.menu.open) .mdsc-btn{display:none!important}
+@media(max-width:640px){footer{padding-bottom:16px!important}footer .f-bottom{font-size:12px!important}}
