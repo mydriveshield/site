@@ -693,8 +693,13 @@
 .hx-more{flex-direction:row!important;gap:6px!important;border:1.5px solid rgba(255,255,255,.35);border-radius:999px;padding:9px 16px!important;color:#fff!important;font-size:14px!important;margin-top:auto!important}
 .hx-more svg{width:18px;height:18px}
 .f-c-txt{color:#a9bbd8;font-size:14.5px;margin:0 0 12px}
-.f-btns{display:flex;gap:10px;margin:0 0 10px}
-.f-col a.f-btn{display:inline-flex;align-items:center;justify-content:center;padding:11px 20px;border-radius:999px;border:1.5px solid rgba(255,255,255,.4);color:#fff;font-weight:700}
+.f-btns{display:flex;gap:10px;margin:0 0 10px;max-width:320px}
+.f-claim{display:block;font-size:14.5px;padding:5px 0;color:#a9bbd8}.f-col .f-claim a{display:inline;color:#fff;font-weight:700;text-decoration:underline;padding:0}
+.pl{margin:0 24px 12px 42px;color:var(--muted);font-size:15.5px}.pl li{margin-bottom:6px}
+.qa .ans .pc-actions{padding:0 24px 8px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}.qa .ans .pc-actions a.btn{color:#fff}.qa .ans .pc-fine{font-size:12.5px;color:#64748B}
+@media(max-width:820px){.pl{margin:0 18px 12px 36px}.qa .ans .pc-actions{padding:0 18px 8px}}
+@media(max-width:640px){.f-col.fc .f-c-txt,.f-col.fc .f-btns,.f-col.fc .f-claim{display:none}.f-col.fc.op .f-c-txt,.f-col.fc.op .f-claim{display:block}.f-col.fc.op .f-btns{display:flex}}
+.f-col a.f-btn{flex:1;display:inline-flex;align-items:center;justify-content:center;padding:11px 20px;border-radius:999px;border:1.5px solid rgba(255,255,255,.4);color:#fff;font-weight:700}
 .f-col a.f-btn-call{background:var(--orange);border-color:var(--orange)}
 @media(max-width:640px){.f-contact{padding-top:18px}.f-contact h4{margin-bottom:10px}}
 /* Section 2 v3 (01/12/2026): one panel, questions in a drop-down, snap scrolling on phones */
@@ -997,8 +1002,8 @@ document.addEventListener('click', function(ev){
       </div>
       <p class="hm-trust">Warranties issued by Integrity Car Care.</p>
       <div class="hx-help">
-        <a href="tel:1800357227" aria-label="Call Integrity warranty claims on 1800 357 227"><span><small>Warranty claim</small><b>1800 357 227</b></span><svg class="hx-call" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a>
-        <a href="tel:1800422772" aria-label="Call roadside assistance on 1800 422 772"><span><small>Broken down</small><b>1800 422 772</b></span><svg class="hx-call" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a>
+        <a href="tel:1800357227" aria-label="Call Integrity warranty claims on 1800 357 227"><span><small>To make a claim, call</small><b>1800 357 227</b></span><svg class="hx-call" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a>
+        <a href="tel:1800422772" aria-label="Call roadside assistance on 1800 422 772"><span><small>Broken down? Roadside, call</small><b>1800 422 772</b></span><svg class="hx-call" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a>
       </div>
       <a class="hx-more" href="#faq" onclick="var d=document.getElementById('cq');if(d)d.open=true;"><span>Common questions</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></a>
     </div>
@@ -1012,35 +1017,29 @@ document.addEventListener('click', function(ev){
   <div class="wrap">
     <details class="cq" id="cq"><summary><h2 id="faq-title">Common questions</h2><span class="cq-n">7</span></summary>
     <div class="faq">
-      <div class="qa"><button aria-expanded="false">How does buying work?<span class="plus">+</span></button><div class="ans"><ol class="hs-steps-mini"><li><b>See your exact price.</b> Choose what to cover and answer a few questions. The full price, including GST, shows before you pay.</li><li><b>Pay online.</b> Secure card payment, or lock in the price and we call you.</li><li><b>Get your documents.</b> Your warranty schedule and certificate are emailed, usually the same or next business day.</li></ol></div></div>
-      <div class="qa"><button aria-expanded="false">How much does it cost?<span class="plus">+</span></button><div class="ans"><p>Car warranties start at $746 for one year and roadside assistance at $88 a year. Caravan, motorhome, motorbike, boat, jet ski, truck and machinery warranties each show every price on their own page. Your exact price, including GST, shows before you pay.</p></div></div>
-      <div class="qa" id="warranty"><button aria-expanded="false">Car warranty: options and prices<span class="plus">+</span></button><div class="ans pc-in"><p class="pc-from">From <b>$746</b> incl. GST for 1 year</p><p >Four warranties, all issued by Integrity Car Care: Absolute, Endurance, Total Cover and EV Warranty. Your car's make, age, kilometres and fuel type decide which ones and which levels you can choose. The online quote shows only the options your car can have.</p>
-        <ul>
-          <li>4WD and AWD vehicles: $110 surcharge</li>
-          <li>Servicing by any licensed mechanic, on the schedule in your terms</li>
-          <li>Bought privately? A vehicle condition report from a licensed mechanic is required (for Total Cover, unless you buy the car from a licensed dealer)</li>
-        </ul>
-        <div class="pc-actions">
-          <a href="#quote" class="btn btn-primary" onclick="startWarranty();return false;">Check my warranty options</a>
-          <a class="more" href="/extended-car-warranty/">Full prices and what's covered</a>
-        </div>
-        <p class="pc-fine">"From" price: Absolute Category 1, Level 1, 1 year, or Endurance Option 1, 12 months. Total Cover from Category 1, Level 1, 1 year; EV Warranty from an electric vehicle, Plan A, 12 months. Exclusions, claim limits and conditions apply. Read the product terms before you buy.</p></div></div>
-      <div class="qa" id="roadside"><button aria-expanded="false">Roadside assistance: plans and prices<span class="plus">+</span></button><div class="ans pc-in"><p class="pc-from">From <b>$88</b> incl. GST a year</p><p >Help when you break down, on its own or added to a warranty.</p>
-        <div class="pc-sub">
-          <div><h4>3 Star</h4>$88 for 1 year, up to $440 for 5 years</div>
-          <div><h4>5 Star</h4>$154 for 1 year, up to $610 for 5 years</div>
-        </div>
-        <ul>
-          <li>Towing, jumpstarts, flat tyres and emergency fuel, 24/7</li>
-          <li>5 Star adds unlimited call-outs, longer towing, lockout help, and car hire and accommodation benefits. Starts two working days after payment.</li>
-        </ul>
-        <div class="pc-actions">
-          <a href="/roadside-assistance/" class="btn btn-navy">Compare roadside plans</a>
-        </div>
-        <p class="pc-fine">Benefits, limits and conditions are set out in the roadside plan terms.</p></div></div>
-      <div class="qa"><button aria-expanded="false">What does an extended warranty cover?<span class="plus">+</span></button><div class="ans"><p>It helps pay for repairs when a covered part breaks down, up to the claim limit for your level. Wear and tear, items like tyres and batteries, and faults that existed before you bought are excluded. The full lists are in the <a href="/documents/">product terms</a>. It is not insurance: Integrity decides each claim on its merits.</p></div></div>
-      <div class="qa"><button aria-expanded="false">How do I make a claim?<span class="plus">+</span></button><div class="ans"><p>Call Integrity on <a href="tel:1800357227">1800 357 227</a> (free call) or <a href="tel:0391206666">03 9120 6666</a> before any repair starts. Repairs started without Integrity's approval are not covered.</p></div></div>
-      <div class="qa"><button aria-expanded="false">Can I cancel?<span class="plus">+</span></button><div class="ans"><p>Yes. Cancel within 30 days and you get a full refund if no claim has been paid. After that the refund is pro rata, less any accepted claim and a $62.50 administration fee.</p></div></div>
+      <div class="qa"><button aria-expanded="false">How does buying work?<span class="plus">+</span></button><div class="ans"><ol class="hs-steps-mini">
+        <li>Tap what you want to cover and answer a few simple questions.</li>
+        <li>You see the full price straight away, GST included. Nothing is added later.</li>
+        <li>Pay by card. Or, if you'd like to talk first, lock in the price and we'll call you.</li>
+        <li>Your warranty papers arrive by email, usually the same or next business day.</li></ol></div></div>
+      <div class="qa"><button aria-expanded="false">How much does it cost?<span class="plus">+</span></button><div class="ans"><p>It depends on what you're covering, how old it is and how long you want cover for.</p><ul class="pl">
+        <li>Car warranty: from <b>$746</b> for one year</li>
+        <li>Roadside assistance: from <b>$88</b> a year</li>
+        <li>Caravans, motorhomes, motorbikes, boats, jet skis, trucks and machinery: each has its own page with every price listed</li></ul><p>You always see the full price before you pay.</p></div></div>
+      <div class="qa" id="warranty"><button aria-expanded="false">Car warranty: what you can get and prices<span class="plus">+</span></button><div class="ans"><p>We offer four car warranties, all from Integrity Car Care: <b>Absolute</b>, <b>Endurance</b>, <b>Total Cover</b> and <b>EV Warranty</b>. Which ones you can get depends on your car's make, age, kilometres and fuel type. Our quote only shows the ones your car can have.</p><p>Prices start at <b>$746</b> for one year.</p><p><b>Good to know</b></p><ul class="pl">
+        <li>4WDs and AWDs cost $110 extra.</li>
+        <li>Keep your car serviced on time. Any licensed mechanic can do it.</li>
+        <li>Bought the car privately? You'll need a short inspection report from a licensed mechanic. Total Cover needs one too, unless you're buying from a licensed dealer.</li></ul>
+        <p class="pc-actions"><a href="#quote" class="btn btn-primary" onclick="startWarranty();return false;">See my car's price</a> <a class="more" href="/extended-car-warranty/">Every price and what's covered</a></p>
+        <p class="pc-fine">The $746 price is Absolute Level 1 or Endurance Option 1 for one year. Limits and exclusions apply. Please read the product terms before you buy.</p></div></div>
+      <div class="qa" id="roadside"><button aria-expanded="false">Roadside assistance: plans and prices<span class="plus">+</span></button><div class="ans"><p>Help when your car breaks down. Buy it on its own or add it to a warranty.</p><ul class="pl">
+        <li><b>3 Star:</b> $88 for one year, up to $440 for five years</li>
+        <li><b>5 Star:</b> $154 for one year, up to $610 for five years</li></ul><p>Both plans give you towing, jump starts, flat tyre changes and emergency fuel, day or night. 5 Star adds unlimited call-outs, longer towing, help if you're locked out, and help with a hire car or a place to stay. Cover starts two working days after you pay.</p>
+        <p class="pc-actions"><a href="/roadside-assistance/" class="btn btn-navy">Compare the two plans</a></p>
+        <p class="pc-fine">Full details are in the roadside plan terms.</p></div></div>
+      <div class="qa"><button aria-expanded="false">What does a warranty cover?<span class="plus">+</span></button><div class="ans"><p>It pays to fix or replace parts that break down, like the engine or gearbox, up to a set amount for each claim.</p><p>It doesn't cover parts that wear out (like tyres, brake pads and batteries), accident damage, or problems the vehicle already had.</p><p>It's not insurance. Integrity looks at every claim and decides whether to pay it. The full list is in the <a href="/documents/">product terms</a>.</p></div></div>
+      <div class="qa"><button aria-expanded="false">How do I make a claim?<span class="plus">+</span></button><div class="ans"><p>Call Integrity on <a href="tel:1800357227">1800 357 227</a> (free call) <b>before</b> any repairs start.</p><p>If work starts before Integrity says yes, it won't be covered.</p></div></div>
+      <div class="qa"><button aria-expanded="false">Can I cancel?<span class="plus">+</span></button><div class="ans"><p>Yes. Change your mind within 30 days and you get all your money back, as long as no claim has been paid.</p><p>After 30 days, you get back part of what you paid for the time left, less any claim paid and a $62.50 fee.</p></div></div>
     </div>
     <p class="hs-more"><a href="/faq/">All questions, transfers and forms</a></p>
     </details>
@@ -1762,7 +1761,7 @@ document.addEventListener('click', function(ev){
         <div class="f-col"><h4>More warranties</h4><a href="/caravan-warranty/">Caravan warranty</a><a href="/motorhome-warranty/">Motorhome warranty</a><a href="/motorbike-warranty/">Motorbike warranty</a><a href="/boat-warranty/">Boat warranty</a><a href="/jet-ski-warranty/">Jet ski warranty</a><a href="/machinery-warranty/">Machinery warranty</a><a href="/truck-warranty/">Truck warranty</a></div>
         <div class="f-col"><h4>Guides</h4><a href="/integrity-car-care-warranty/">Integrity warranty prices</a><a href="/best-extended-car-warranty-australia/">Warranty options compared</a><a href="/statutory-warranty-used-car/">Statutory warranty by state</a><a href="/used-car-warranty-nsw/">Used car warranty NSW</a><a href="/used-car-warranty-vic/">Used car warranty Victoria</a><a href="/used-car-warranty-wa/">Used car warranty WA</a><a href="/bmw-extended-warranty/">BMW extended warranty</a><a href="/mercedes-extended-warranty/">Mercedes extended warranty</a><a href="/toyota-extended-warranty/">Toyota extended warranty</a><a href="/audi-extended-warranty/">Audi extended warranty</a><a href="/volkswagen-extended-warranty/">VW extended warranty</a><a href="/land-rover-extended-warranty/">Land Rover extended warranty</a><a href="/roadside-assistance-cost/">Roadside cost compared</a></div>
         <div class="f-col"><h4>Help</h4><a href="/faq/">FAQ</a><a href="/faq/#forms">Transfers &amp; forms</a><a href="/documents/">Product documents (PDS)</a><a href="/search/">Search</a><a href="/partners">Partner portal</a></div>
-        <div class="f-col f-contact" id="contact"><h4>Get in touch</h4><p class="f-c-txt">Australian team, Sydney office.</p><div class="f-btns"><a class="f-btn f-btn-call" href="tel:0485007300">Call us</a><a class="f-btn" href="mailto:quotes@mydriveshield.com.au">Email us</a></div><a href="#quote" onclick="showCallback('contact');return false">Request a callback</a><a href="/contact/">All contact details</a><a href="tel:1800357227">Claims: Integrity 1800 357 227</a></div>
+        <div class="f-col f-contact" id="contact"><h4>Get in touch</h4><p class="f-c-txt">Australian team, Sydney office.</p><div class="f-btns"><a class="f-btn" href="mailto:quotes@mydriveshield.com.au">Email us</a><a class="f-btn f-btn-call" href="tel:0485007300">Call us</a></div><a href="#quote" onclick="showCallback('contact');return false">Request a callback</a><a href="/contact/">All contact details</a><span class="f-claim">To make a claim, call <a href="tel:1800357227">1800 357 227</a></span></div>
       </div>
       <p class="f-legal">MyDriveShield (ABN 36 667 087 685) is Authorised Representative No. 001323971 of Integrity Car Care Pty Ltd (ABN 58 056 621 893, AFSL 247069), which issues the warranties. We give factual information only, not financial product advice. A warranty is not insurance. Cover depends on eligibility and the product terms. Please read the <a href="/documents/">Product Disclosure Statement</a> before you buy.</p>
     <div class="f-bottom"><span>© 2026 MyDriveShield. All rights reserved.</span><span><a href="/privacy.html">Privacy Policy</a> · <a href="/terms/">Terms of Use</a> · <a href="/complaints/">Complaints</a></span></div>
@@ -3610,16 +3609,24 @@ updatePrices();
 <script type="text/javascript" id="hs-script-loader" async defer src="https://js-ap1.hs-scripts.com/443386238.js"></script>
 <!-- End of HubSpot Embed Code -->
 <script>(function(){var b=document.getElementById('hdr-price'),g=document.querySelector('.hm-grid');if(!b||!g||!('IntersectionObserver' in window))return;b.classList.add('hide-top');document.body.classList.add('at-top');new IntersectionObserver(function(e){var v=e[0].isIntersecting;b.classList.toggle('hide-top',v);document.body.classList.toggle('at-top',v);}).observe(g);})();</script>
-<script>(function(){if(!matchMedia('(max-width:640px)').matches)return;document.querySelectorAll('footer .f-col:not(.f-contact)').forEach(function(c){var h=c.querySelector('h4');if(!h)return;c.classList.add('fc');h.setAttribute('role','button');h.setAttribute('tabindex','0');h.setAttribute('aria-expanded','false');function t(){var o=c.classList.toggle('op');h.setAttribute('aria-expanded',o?'true':'false');}h.addEventListener('click',t);h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();t();}});});})();</script>
+<script>(function(){if(!matchMedia('(max-width:640px)').matches)return;document.querySelectorAll('footer .f-col').forEach(function(c){var h=c.querySelector('h4');if(!h)return;c.classList.add('fc');h.setAttribute('role','button');h.setAttribute('tabindex','0');h.setAttribute('aria-expanded','false');function t(){var o=c.classList.toggle('op');h.setAttribute('aria-expanded',o?'true':'false');}h.addEventListener('click',t);h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();t();}});});})();</script>
 <script>(function(){var h=document.getElementById('hdr');if(h)document.documentElement.style.setProperty('--hdr-h',h.offsetHeight+'px');
 function o(){var id=location.hash.slice(1);if(['faq','products','warranty','roadside'].indexOf(id)<0)return;var d=document.getElementById('cq');if(d)d.open=true;var q=document.getElementById(id);if(q&&q.classList.contains('qa')){var b=q.querySelector('button');if(b&&!q.classList.contains('open'))b.click();}}
 window.addEventListener('hashchange',o);o();})();</script>
-<script>(function(){/* phone: flick from the full-screen hero to the next section, and back */
-if(!matchMedia('(max-width:820px)').matches)return;var hero=document.getElementById('home'),hdr=document.getElementById('hdr');if(!hero)return;
+<script>(function(){/* phones: each flick moves one section (hero, questions, footer), up or down */
+if(!matchMedia('(max-width:820px)').matches)return;var hdr=document.getElementById('hdr');
+var els=[document.getElementById('home'),document.querySelector('.hs-panel'),document.querySelector('footer')].filter(Boolean);if(els.length<2)return;
 var last=scrollY,dir=0,t=null,busy=false;
+document.addEventListener('click',function(){window.__pg=Date.now();},true);addEventListener('hashchange',function(){window.__pg=Date.now();});
+function tops(){var hh=hdr?hdr.offsetHeight:64;return els.map(function(e,i){return i===0?0:Math.max(0,e.getBoundingClientRect().top+scrollY-hh);});}
 addEventListener('scroll',function(){var y=scrollY;if(y!==last){dir=y>last?1:-1;last=y;}if(busy)return;clearTimeout(t);t=setTimeout(function(){
- var hh=hdr?hdr.offsetHeight:64,stop=hero.offsetTop+hero.offsetHeight-hh,y2=scrollY;
- if(y2>2&&y2<stop-2){busy=true;scrollTo({top:dir>0?stop:0,behavior:'smooth'});setTimeout(function(){busy=false;},700);}
-},90);},{passive:true});})();</script>
+ if(Date.now()-(window.__pg||0)<1300){last=scrollY;return;}
+ var T=tops(),y=scrollY,vh=innerHeight-(hdr?hdr.offsetHeight:64),max=document.documentElement.scrollHeight-innerHeight,i=0;
+ for(var k=0;k<T.length;k++){if(y>=T[k]-2)i=k;}
+ var target=null,H=(i<T.length-1?T[i+1]:max+vh)-T[i];
+ if(dir>0&&i<T.length-1&&y>T[i]+2&&T[i+1]<y+vh*0.98)target=T[i+1];
+ else if(dir<0&&y>T[i]+2&&(H<=vh+4||y<T[i]+vh*0.5))target=T[i];
+ if(target!==null){target=Math.min(Math.max(0,target),max);if(Math.abs(target-y)>3){busy=true;scrollTo({top:target,behavior:'smooth'});setTimeout(function(){busy=false;last=scrollY;},700);}}
+},110);},{passive:true});})();</script>
 </body>
 </html>
