@@ -271,8 +271,10 @@
     .f-bottom{flex-direction:column;gap:6px}
   }
   @media(max-width:400px){
-    .logo{font-size:16.5px}
-    .logo .mark{height:30px;width:30px}
+    .logo{font-size:16.5px;transition:font-size .2s}
+    .logo .mark{height:30px;width:30px;transition:height .2s,width .2s}
+    body.at-top .logo{font-size:20px}
+    body.at-top .logo .mark{height:38px;width:38px}
     .nav-cta .btn{padding:9px 13px;font-size:13px}
     .wrap{padding:0 16px}
   }
@@ -641,7 +643,10 @@
 .hm-car .hm-t{display:flex;flex-direction:column;gap:2px}
 .hm-car b{font-size:19px}
 .hm-car small{font-size:13px}
-.hm-car .go{margin-left:auto;background:var(--orange);color:#fff;border-radius:999px;padding:10px 16px;font-weight:700;font-size:14px;white-space:nowrap}
+.hm-car .go{margin-left:auto;background:var(--orange);color:#fff;border-radius:50%;width:42px;height:42px;display:grid;place-items:center;flex:none}
+.hm-car .go svg{width:20px;height:20px;padding:0;background:none;stroke:#fff;border-radius:0}
+.hm-car{border:2px solid var(--orange)}
+#hdr-price.hide-top{display:none}
 .hm-trust{margin-top:14px;font-size:13px;color:#CBD5E1;max-width:620px;line-height:1.5}
 .hm-trust a{color:#fff;font-weight:700;text-decoration:underline}
 @media(max-width:760px){
@@ -654,7 +659,7 @@
   .hm-car svg{width:26px;height:26px;padding:10px}
   .hm-tile b{font-size:13px}
   .hm-car b{font-size:17px}
-  .hm-car .go{padding:9px 12px;font-size:13px}
+  .hm-car .go{width:38px;height:38px}
 }
 .folds{max-width:1020px;margin:0 auto;padding:6px 16px 8px}
 details.fold{border-bottom:1px solid #e5e7eb}
@@ -844,7 +849,7 @@ document.addEventListener('click', function(ev){
       </div>
       <div class="nav-cta">
         <a href="/search/" class="nav-search" aria-label="Search this site" title="Search"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></a>
-        <a href="#quote" class="btn btn-primary btn-pill" onclick="startWarranty();return false;">Get my price</a>
+        <a href="#quote" id="hdr-price" class="btn btn-primary btn-pill" onclick="startWarranty();return false;">Get my price</a>
         <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
       </div>
     </nav>
@@ -881,10 +886,10 @@ document.addEventListener('click', function(ev){
   <div class="hx-shade" aria-hidden="true"></div>
   <div class="wrap hx-inner">
     <div class="hx-copy">
-      <h1 class="hx-eyebrow">Extended car warranty &amp; roadside assistance for used cars</h1>
+      <h1 class="hx-eyebrow">Extended warranty &amp; roadside assistance for cars, caravans, boats, bikes and more</h1>
       <p id="hx-title" class="hm-q">What do you want to cover?</p>
       <div class="hm-grid">
-        <a class="hm-tile hm-car" href="#quote" onclick="startWarranty();return false;"><svg aria-hidden="true"><use href="#t-car"/></svg><span class="hm-t"><b>Car, ute or 4WD</b><small>See your price in 2 minutes</small></span><span class="go">Get my price</span></a>
+        <a class="hm-tile hm-car" href="#quote" onclick="startWarranty();return false;"><svg aria-hidden="true"><use href="#t-car"/></svg><span class="hm-t"><b>Car, ute or 4WD</b><small>See your price in 2 minutes</small></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span></a>
         <a class="hm-tile" href="/caravan-warranty/"><svg aria-hidden="true"><use href="#t-caravan"/></svg><b>Caravan</b></a>
         <a class="hm-tile" href="/motorhome-warranty/"><svg aria-hidden="true"><use href="#t-motorhome"/></svg><b>Motorhome</b></a>
         <a class="hm-tile" href="/motorbike-warranty/"><svg aria-hidden="true"><use href="#t-bike"/></svg><b>Motorbike</b></a>
@@ -3573,5 +3578,6 @@ updatePrices();
 <script src="/assets/chat.js?v=20261028" defer></script>
 <script type="text/javascript" id="hs-script-loader" async defer src="https://js-ap1.hs-scripts.com/443386238.js"></script>
 <!-- End of HubSpot Embed Code -->
+<script>(function(){var b=document.getElementById('hdr-price'),g=document.querySelector('.hm-grid');if(!b||!g||!('IntersectionObserver' in window))return;b.classList.add('hide-top');document.body.classList.add('at-top');new IntersectionObserver(function(e){var v=e[0].isIntersecting;b.classList.toggle('hide-top',v);document.body.classList.toggle('at-top',v);}).observe(g);})();</script>
 </body>
 </html>
