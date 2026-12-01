@@ -109,7 +109,7 @@ async function checkPayment() {
     card.innerHTML = `
       <div class="icon">✅</div>
       <h1>Payment received</h1>
-      <p>Thank you. We'll lodge your cover with Integrity Car Care and email your schedule and certificate, usually within 1 to 2 business days of having everything we need. Cover starts from the date on your schedule.</p>
+      <p>Thank you. We'll email your warranty schedule and certificate, usually the same or next business day once we have everything we need. Cover starts from the date on your schedule.</p>
       ${photoPending ? `<div class="detail-box" style="border:1px solid #F3C98B;background:#FFF7EA"><strong>One more step: your odometer photo.</strong><div style="padding-top:6px">We can't lodge your warranty until we have a clear photo of the odometer. Upload it now, or use the link in your confirmation email.</div><a class="btn" style="margin-top:12px" href="/upload.html?pi=${encodeURIComponent(paymentIntent.id)}">Upload odometer photo</a></div>` : ''}
       ${proofPending ? `<div class="detail-box" style="border:1px solid #F3C98B;background:#FFF7EA"><strong>${photoPending ? 'Also needed' : 'One more step'}: proof of purchase.</strong><div style="padding-top:6px">We can't lodge your warranty until we have the dealer's tax invoice or contract of sale. Upload it now, or later using the link in your confirmation email.</div><a class="btn" style="margin-top:12px" href="/upload.html?pi=${encodeURIComponent(paymentIntent.id)}">Upload proof of purchase</a></div>` : ''}
       <div class="detail-box">

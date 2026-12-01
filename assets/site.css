@@ -665,3 +665,21 @@ details.more>ul,details.more>ol{padding-left:22px}
 details.more>summary:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
 details.more>.cta-row{margin-top:14px;margin-bottom:16px}
 details.more>:last-child{margin-bottom:16px}
+
+/* Footer groups (01/12/2026): fold on phones, contact buttons */
+.f-c-txt{color:#a9bbd8;font-size:14.5px;margin:0 0 12px}
+.f-btns{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px;max-width:320px}
+.f-col a.f-btn{flex:1 1 auto;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;padding:10px 16px;border-radius:999px;border:1.5px solid rgba(255,255,255,.4);color:#fff;font-weight:700}
+.f-col a.f-btn-call{background:#F97316;border-color:#F97316}
+.f-claim{display:block;font-size:14.5px;padding:5px 0;color:#a9bbd8}
+.f-col .f-claim a{display:inline;color:#fff;font-weight:700;text-decoration:underline;padding:0}
+@media(max-width:640px){
+  .f-top{gap:0}
+  .f-col.fc h4{cursor:pointer;display:flex;justify-content:space-between;align-items:center;margin:0;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+  .f-col.fc h4::after{content:"+";font-size:20px;color:#F97316;font-weight:400}
+  .f-col.fc.op h4::after{content:"\2212"}
+  .f-col.fc a,.f-col.fc .f-c-txt,.f-col.fc .f-btns,.f-col.fc .f-claim{display:none}
+  .f-col.fc.op a,.f-col.fc.op .f-c-txt,.f-col.fc.op .f-claim{display:block}
+  .f-col.fc.op .f-btns{display:flex}.f-col.fc.op .f-btns a{display:inline-flex}
+  .f-col.fc.op{padding-bottom:10px}
+}

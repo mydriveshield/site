@@ -17,6 +17,7 @@ var S = { band: D.bands ? null : 'one', year: null, km: null, level: null, term:
           who: {}, asset: {}, hist: [] };
 var stripe = null, elements = null, payEl = null, payReady = false;
 
+function startText(iso, add){ var d = new Date(iso + 'T00:00:00'); d.setDate(d.getDate() + add); return ('0' + d.getDate()).slice(-2) + '/' + ('0' + (d.getMonth() + 1)).slice(-2) + '/' + d.getFullYear(); }
 function money(n){ return '$' + n.toLocaleString('en-AU'); }
 function track(ev, p){ if(window.gtag) try{ gtag('event', ev, p || {}); }catch(e){} }
 function esc(t){ var d = document.createElement('div'); d.textContent = t == null ? '' : String(t); return d.innerHTML; }
@@ -201,7 +202,7 @@ R.price = function(){
     '<div class="row tot"><span>Total, incl. GST</span><span>' + money(p) + '</span></div></div>' +
     '<button class="cq-next" id="cq-paygo">Buy now, pay by card →</button>' +
     '<button class="cq-alt" id="cq-leadgo">Or lock this price in and we’ll call you back</button>' +
-    '<p class="cq-note">This is not insurance. It is a discretionary risk product issued by Integrity Car Care (AFSL 247069); Integrity decides each claim on its merits. Cover starts when Integrity issues your warranty schedule. If your ' + esc(D.noun) + ' can’t be accepted, you get a full refund. 30-day cooling off. Read the <a href="' + D.pds + '" target="_blank" rel="noopener">' + esc(D.pdsName) + '</a> before you buy.</p>');
+    '<p class="cq-note">This is not insurance. It is a discretionary risk product issued by Integrity Car Care (AFSL 247069); Integrity decides each claim on its merits. Cover starts when Integrity issues your warranty schedule, or the day after any manufacturer\'s or dealer warranty ends. If your ' + esc(D.noun) + ' can’t be accepted, you get a full refund. 30-day cooling off. Read the <a href="' + D.pds + '" target="_blank" rel="noopener">' + esc(D.pdsName) + '</a> before you buy.</p>');
   document.getElementById('cq-paygo').addEventListener('click', function(){ S.mode = 'pay'; go('who'); });
   document.getElementById('cq-leadgo').addEventListener('click', function(){ S.mode = 'lead'; go('who'); });
 };
@@ -232,23 +233,44 @@ R.who = function(){
 
 R.asset = function(){
   q('About the ' + D.noun, 'We use this to prepare your warranty with Integrity.');
-  h('<div class="cq-2col"><div class="cq-field"><label for="cq-make">Make</label><input id="cq-make" placeholder="' + esc(D.makePh) + '" value="' + esc(S.asset.make || '') + '"></div>' +
+  var mk = S.asset.make || '', known = (D.makes || []).indexOf(mk) >= 0, other = !!mk && !known;
+  var makeHtml = (D.makes && D.makes.length)
+    ? '<select id="cq-make-sel"><option value="">Select make</option>' + D.makes.map(function(m){ return '<option' + (m === mk ? ' selected' : '') + '>' + esc(m) + '</option>'; }).join('') +
+      '<option value="__other"' + (other ? ' selected' : '') + '>Other (type it in)</option></select>' +
+      '<input id="cq-make" placeholder="Type the make" value="' + esc(other ? mk : '') + '" style="margin-top:8px;' + (other ? '' : 'display:none') + '">'
+    : '<input id="cq-make" placeholder="' + esc(D.makePh) + '" value="' + esc(mk) + '">';
+  h('<div class="cq-2col"><div class="cq-field"><label for="' + (D.makes && D.makes.length ? 'cq-make-sel' : 'cq-make') + '">Make</label>' + makeHtml + '</div>' +
     '<div class="cq-field"><label for="cq-model">Model</label><input id="cq-model" placeholder="' + esc(D.modelPh) + '" value="' + esc(S.asset.model || '') + '"></div></div>' +
     '<div class="cq-field"><label for="cq-ident">' + esc(D.idLabel) + '</label><input id="cq-ident" value="' + esc(S.asset.ident || '') + '"><p class="cq-note" style="margin-top:6px">' + esc(D.idHelp || '') + '</p></div>' +
+    (D.business ? '<div class="cq-2col"><div class="cq-field"><label for="cq-company">Company name <small>(if a business owns it)</small></label><input id="cq-company" autocomplete="organization" value="' + esc(S.asset.company || '') + '"></div>' +
+      '<div class="cq-field"><label for="cq-abn">ABN <small>(optional)</small></label><input id="cq-abn" inputmode="numeric" maxlength="14" value="' + esc(S.asset.abn || '') + '"></div></div>' : '') +
     '<div class="cq-field"><label for="cq-street">Your street address</label><input id="cq-street" autocomplete="address-line1" value="' + esc(S.asset.street || '') + '"></div>' +
     '<div class="cq-2col"><div class="cq-field"><label for="cq-suburb">Suburb</label><input id="cq-suburb" autocomplete="address-level2" value="' + esc(S.asset.suburb || '') + '"></div>' +
-    '<div class="cq-field"><label for="cq-state">State</label><select id="cq-state"><option value="">, State ,</option><option>VIC</option><option>NSW</option><option>QLD</option><option>WA</option><option>SA</option><option>TAS</option><option>ACT</option><option>NT</option></select></div></div>' +
+    '<div class="cq-field"><label for="cq-state">State</label><select id="cq-state"><option value="">Select state</option><option>VIC</option><option>NSW</option><option>QLD</option><option>WA</option><option>SA</option><option>TAS</option><option>ACT</option><option>NT</option></select></div></div>' +
     '<div class="cq-field"><label for="cq-pc">Postcode</label><input id="cq-pc" inputmode="numeric" autocomplete="postal-code" maxlength="4" value="' + esc(S.asset.postcode || '') + '"></div>' +
+    '<div class="cq-field"><label>Is the ' + esc(D.noun) + ' still covered by a manufacturer\'s or dealer warranty?</label><div class="cq-radios">' +
+      [['yes','Yes'],['no','No, it has ended'],['unsure','Not sure']].map(function(o){ return '<label><input type="radio" name="cq-ew" value="' + o[0] + '"' + (S.asset.ew === o[0] ? ' checked' : '') + '> ' + o[1] + '</label>'; }).join('') + '</div>' +
+      '<div id="cq-ew-wrap" style="margin-top:10px;' + (S.asset.ew === 'yes' ? '' : 'display:none') + '"><label for="cq-ew-end">When does that warranty end?</label><input type="date" id="cq-ew-end" value="' + esc(S.asset.ewEnd || '') + '"></div>' +
+      '<p class="cq-note" id="cq-ew-note" style="margin-top:6px;' + (S.asset.ew === 'yes' ? '' : 'display:none') + '">Two warranties can\'t run at the same time, so your Integrity cover starts the day after it ends. The term counts from that day.</p></div>' +
     (D.seaworthy ? '<label class="cq-tick"><input type="checkbox" id="cq-sea"> The ' + esc(D.noun) + ' is seaworthy and in working order (a PDS condition of cover).</label>' : '') +
     '<div class="cq-err"></div><button class="cq-next" id="cq-asset-go">Continue →</button>');
   if(S.asset.state) document.getElementById('cq-state').value = S.asset.state;
+  var ewr = document.querySelectorAll('input[name="cq-ew"]');
+  for(var ei = 0; ei < ewr.length; ei++) ewr[ei].addEventListener('change', function(e){ var y = e.target.value === 'yes'; document.getElementById('cq-ew-wrap').style.display = y ? '' : 'none'; document.getElementById('cq-ew-note').style.display = y ? '' : 'none'; });
+  var msel = document.getElementById('cq-make-sel');
+  if(msel) msel.addEventListener('change', function(){ var o = msel.value === '__other', inp = document.getElementById('cq-make'); inp.style.display = o ? '' : 'none'; if(o) inp.focus(); });
   document.getElementById('cq-asset-go').addEventListener('click', function(){
     var v = function(id){ return (document.getElementById(id).value || '').trim(); };
-    var a = { make: v('cq-make'), model: v('cq-model'), ident: v('cq-ident'), street: v('cq-street'), suburb: v('cq-suburb'), state: v('cq-state'), postcode: v('cq-pc') };
-    if(!a.make || !a.model){ err('Please enter the make and model.'); return; }
+    var ms = document.getElementById('cq-make-sel'); var a = { make: ms && ms.value !== '__other' ? ms.value : v('cq-make'), model: v('cq-model'), ident: v('cq-ident'), street: v('cq-street'), suburb: v('cq-suburb'), state: v('cq-state'), postcode: v('cq-pc'), company: D.business ? v('cq-company') : '', abn: D.business ? v('cq-abn').replace(/\s/g,'') : '' };
+    if(!a.make || !a.model){ err('Please choose the make and enter the model.'); return; }
     if(D.idRequired && !a.ident){ err('Please enter the ' + D.idLabel.charAt(0).toLowerCase() + D.idLabel.slice(1) + '.'); return; }
     if(!a.street || !a.suburb || !a.state){ err('Please enter your street address, suburb and state.'); return; }
     if(!/^\d{4}$/.test(a.postcode)){ err('Please enter a 4-digit postcode.'); return; }
+    if(a.abn && !/^\d{11}$/.test(a.abn)){ err('An ABN has 11 digits. Please check it, or leave it blank.'); return; }
+    var ewc = document.querySelector('input[name="cq-ew"]:checked'); a.ew = ewc ? ewc.value : ''; a.ewEnd = a.ew === 'yes' ? v('cq-ew-end') : '';
+    if(!a.ew){ err('Please tell us whether the ' + D.noun + ' is still covered by a manufacturer\'s or dealer warranty.'); return; }
+    if(a.ew === 'yes' && !/^\d{4}-\d{2}-\d{2}$/.test(a.ewEnd)){ err('Please enter the date that warranty ends, so your cover can start the day after.'); return; }
+    if(a.ew === 'yes' && a.ewEnd < new Date().toISOString().slice(0,10)){ err('That end date is in the past. If the warranty has already ended, choose "No, it has ended".'); return; }
     if(D.seaworthy && !document.getElementById('cq-sea').checked){ err('Cover is only available if the ' + D.noun + ' is seaworthy. Please tick the box to confirm, or request a callback instead.'); return; }
     S.asset = a; go('finish');
   });
@@ -264,6 +286,8 @@ function leadPayload(extraNote){
   var notes = ['CATEGORY CHECKOUT (' + D.name + ')',
     S.level !== null ? 'Selected on site: ' + productLabel() + ' | Price shown: ' + money(p) + ' incl. GST' : 'Over eligibility limits. Asked us to check what is possible',
     cap1(D.noun) + ': ' + S.asset.make + ' ' + S.asset.model + ', ' + S.year + (S.km !== null ? ', ' + S.km.toLocaleString('en-AU') + ' ' + D.kmUnit : '') + (S.asset.ident ? ', ' + D.idLabel + ': ' + S.asset.ident : ''),
+    (S.asset.ew ? 'Manufacturer/dealer warranty: ' + (S.asset.ew === 'yes' ? 'yes, ends ' + startText(S.asset.ewEnd, 0) + ' (Integrity cover starts ' + startText(S.asset.ewEnd, 1) + ')' : S.asset.ew === 'no' ? 'no, ended' : 'not sure') : ''),
+    (S.asset.company ? 'Company: ' + S.asset.company + (S.asset.abn ? ', ABN ' + S.asset.abn : '') : ''),
     extraNote || '', 'Consent given: ' + new Date().toISOString()].filter(Boolean).join(' | ');
   return {
     source: 'website-quote', leadType: 'private-callback',
@@ -311,13 +335,14 @@ function sumHtml(){
   return '<div class="cq-sum">' +
     '<div class="row"><span>' + esc(productLabel()) + '</span><span></span></div>' +
     '<div class="row"><span>' + esc(S.asset.make + ' ' + S.asset.model) + ', ' + S.year + '</span><span></span></div>' +
+    (S.asset.ew === 'yes' ? '<div class="row"><span>Cover starts</span><span>' + startText(S.asset.ewEnd, 1) + '</span></div>' : '') +
     '<div class="row tot"><span>Total, incl. GST</span><span>' + money(p) + '</span></div></div>';
 }
 
 /* ---- payment ---- */
 function renderPay(){
   var p = price();
-  q('Check and pay', 'Secure card payment by Stripe. Your warranty is lodged with Integrity after payment; cover starts when Integrity issues your schedule.');
+  q('Check and pay', 'Secure card payment by Stripe. Your warranty is lodged with Integrity after payment; cover starts ' + (S.asset.ew === 'yes' ? 'on ' + startText(S.asset.ewEnd, 1) + ', the day after your current warranty ends.' : 'when Integrity issues your schedule.'));
   h(sumHtml() +
     '<label class="cq-tick"><input type="checkbox" id="cq-pds"> I’ve had the chance to read the <a href="' + D.pds + '" target="_blank" rel="noopener">' + esc(D.pdsName) + '</a> and the details I’ve given are true.</label>' +
     '<div id="cq-payel"></div><div class="cq-err"></div>' +
@@ -345,6 +370,8 @@ function intentPayload(){
     odometer: S.km === null ? '' : S.km, kmUnit: D.kmUnit,
     ident: S.asset.ident, identLabel: D.idLabel, seaworthy: !!D.seaworthy,
     street: S.asset.street, suburb: S.asset.suburb, state: S.asset.state, postcode: S.asset.postcode,
+    company: S.asset.company || '', abn: S.asset.abn || '',
+    existingWarranty: S.asset.ew || '', existingWarrantyEnd: S.asset.ewEnd || '',
     roadside: 'none', awd: false,
     termsAccepted: true, termsAcceptedAt: new Date().toISOString(), pdsVersion: D.pdsName
   };
@@ -404,11 +431,51 @@ function submitPay(){
 }
 
 /* ---- wire up the page ---- */
+/* ---- level box: live price by term (and cover type) ---- */
+function termLabel(m){ return m % 12 === 0 ? (m/12) + (m === 12 ? ' year' : ' years') : m + ' months'; }
+function liveBox(){
+  var box = document.querySelector('.lv-box'); if(!box) return;
+  var cols = box.querySelectorAll('.lv'); if(cols.length !== D.levels.length) return;
+  var band = D.bands ? D.bands[0].k : 'one', term = D.defTerm || 0;
+  var ctl = document.createElement('div'); ctl.className = 'lv-ctl';
+  var html = '';
+  if(D.bands){
+    html += '<div class="lv-seg" role="group" aria-label="' + esc(D.bandRowLabel || 'Cover') + '">' + D.bands.map(function(b, i){
+      return '<button type="button" data-b="' + b.k + '" class="' + (i === 0 ? 'on' : '') + '">' + esc(('inName' in b) ? D.noun.charAt(0).toUpperCase() + D.noun.slice(1) + (b.inName ? ' ' + b.inName : '') : b.label) + '</button>'; }).join('') + '</div>';
+  }
+  html += '<div class="lv-tl">How long?</div><div class="lv-seg lv-terms" role="group" aria-label="Term">' + D.months.map(function(m, i){
+    return '<button type="button" data-t="' + i + '" class="' + (i === term ? 'on' : '') + '">' + termLabel(m).replace(' years',' yrs').replace(' year',' yr').replace(' months',' mths') + '</button>'; }).join('') + '</div>';
+  ctl.innerHTML = html;
+  box.parentNode.insertBefore(ctl, box);
+  function upd(){
+    for(var i = 0; i < cols.length; i++){
+      var f = cols[i].querySelector('.lv-from');
+      f.innerHTML = termLabel(D.months[term]) + ' <b>' + money(D.price[band][i][term]) + '</b>';
+    }
+    S.term = term; if(D.bands) S.band = band;
+  }
+  var tb = ctl.querySelectorAll('.lv-terms button');
+  for(var ti = 0; ti < tb.length; ti++) tb[ti].addEventListener('click', function(e){
+    term = +e.currentTarget.getAttribute('data-t');
+    for(var k = 0; k < tb.length; k++) tb[k].classList.toggle('on', tb[k] === e.currentTarget);
+    upd();
+  });
+  var segs = ctl.querySelectorAll('.lv-seg:not(.lv-terms) button');
+  for(var j = 0; j < segs.length; j++) segs[j].addEventListener('click', function(e){
+    band = e.currentTarget.getAttribute('data-b');
+    for(var k = 0; k < segs.length; k++) segs[k].classList.toggle('on', segs[k] === e.currentTarget);
+    upd();
+  });
+  var foot = box.nextElementSibling; if(foot && foot.classList.contains('lv-foot')) foot.textContent = 'Prices include GST. Tap a term to see its price.';
+  upd();
+}
+
 function wire(){
   var ctas = document.querySelectorAll('[data-cat="' + D.key + '"]');
   for(var i = 0; i < ctas.length; i++) (function(a){
     a.addEventListener('click', function(e){ e.preventDefault(); open(); });
   })(ctas[i]);
 }
-if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire); else wire();
+function boot(){ wire(); try{ liveBox(); }catch(e){} }
+if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
