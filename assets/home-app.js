@@ -1545,3 +1545,55 @@ async function staffSendLink(){
 
 // Init
 updatePrices();
+
+// Hero photo rotation on desktop (01/12/2026): fades every 6 s, no slider controls.
+// Extra photos load only after the page has finished loading, and never on phones (the photo is hidden there).
+(function(){
+  var box=document.getElementById('hx-media');
+  if(!box||!matchMedia('(min-width:821px)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  var names=['caravan','hilux','motorbike','boat','landcruiser','motorhome','tesla','jetski','truck','sedan','machinery','porsche'];
+  var alts={caravan:'A caravan',hilux:'A Toyota HiLux ute',motorbike:'A motorbike',boat:'A boat',landcruiser:'A LandCruiser 4WD',motorhome:'A motorhome',tesla:'An electric car',jetski:'A jet ski',truck:'A truck',sedan:'A sedan',machinery:'A machine',porsche:'A sports car'};
+  function start(){
+    var slides=[box.querySelector('.hx-slide')],i=0;
+    function make(n){var p=document.createElement('picture');p.className='hx-slide';
+      p.innerHTML='<source type="image/webp" srcset="/img/hero/'+n+'-960.webp 960w, /img/hero/'+n+'-1440.webp 1440w, /img/hero/'+n+'-1920.webp 1920w" sizes="100vw"><img src="/img/hero/'+n+'-1920.jpg" alt="'+alts[n]+'" width="1920" height="1086" decoding="async">';
+      box.appendChild(p);return p;}
+    function ready(p,cb){var im=p.querySelector('img');if(im.complete&&im.naturalWidth)cb();else{im.addEventListener('load',cb,{once:true});im.addEventListener('error',function(){p.remove();},{once:true});}}
+    function next(){
+      var k=slides.length;if(k<names.length+1){slides.push(make(names[k-1]));}
+      var n=(i+1)%slides.length,p=slides[n];
+      ready(p,function(){if(!p.isConnected)return;slides[i].classList.remove('on');p.classList.add('on');i=n;setTimeout(next,6000);});
+    }
+    setTimeout(next,6000);
+  }
+  if(document.readyState==='complete')start();else addEventListener('load',start,{once:true});
+})();
+
+// Desktop: one mouse-wheel or trackpad flick moves one full screen (01/12/2026).
+// CSS snapping handles the keyboard; this handles the wheel, which browsers otherwise snap back for small scrolls.
+(function(){
+  if(!matchMedia('(min-width:821px)').matches)return;
+  var hdr=document.getElementById('hdr');
+  var secs=[document.getElementById('home'),document.querySelector('.hs-panel'),document.querySelector('footer')].filter(Boolean);
+  if(secs.length<3)return;
+  var lock=0,acc=0,quietT=null,gestureUsed=false;
+  function H(){return hdr?hdr.offsetHeight:76;}
+  function tops(){var h=H();return secs.map(function(e,i){return i===0?0:Math.round(e.getBoundingClientRect().top+scrollY-h);});}
+  function cur(T){var y=scrollY,i=0;for(var k=0;k<T.length;k++){if(y>=T[k]-4)i=k;}return i;}
+  addEventListener('wheel',function(e){
+    if(e.ctrlKey||Math.abs(e.deltaY)<Math.abs(e.deltaX))return;
+    var tgt=e.target;if(tgt.closest&&tgt.closest('.mdsc-panel,.menu.open,#quote'))return;
+    var T=tops(),i=cur(T),y=scrollY,vh=innerHeight-H(),max=document.documentElement.scrollHeight-innerHeight;
+    if(i>=secs.length)return;
+    var secH=(i<T.length-1?T[i+1]:max+vh)-T[i];
+    // A section taller than the screen (e.g. answers opened): scroll normally inside it until its edge
+    if(secH>vh+8){var down=e.deltaY>0;if((down&&y+vh<T[i]+secH-4)||(!down&&y>T[i]+4))return;}
+    e.preventDefault();
+    clearTimeout(quietT);quietT=setTimeout(function(){gestureUsed=false;acc=0;},180);
+    if(Date.now()<lock||gestureUsed)return;
+    acc+=e.deltaY;if(Math.abs(acc)<25)return;
+    var n=acc>0?Math.min(i+1,T.length-1):(y>T[i]+4?i:Math.max(i-1,0));
+    acc=0;gestureUsed=true;lock=Date.now()+650;
+    var target=Math.min(T[n],max);if(Math.abs(target-y)>2)scrollTo({top:target,behavior:'smooth'});
+  },{passive:false});
+})();
