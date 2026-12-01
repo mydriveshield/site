@@ -1545,3 +1545,26 @@ async function staffSendLink(){
 
 // Init
 updatePrices();
+
+// Hero photo rotation on desktop (01/12/2026): fades every 6 s, no slider controls.
+// Extra photos load only after the page has finished loading, and never on phones (the photo is hidden there).
+(function(){
+  var box=document.getElementById('hx-media');
+  if(!box||!matchMedia('(min-width:821px)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  var names=['caravan','hilux','motorbike','boat','landcruiser','motorhome','tesla','jetski','truck','sedan','machinery','porsche'];
+  var alts={caravan:'A caravan',hilux:'A Toyota HiLux ute',motorbike:'A motorbike',boat:'A boat',landcruiser:'A LandCruiser 4WD',motorhome:'A motorhome',tesla:'An electric car',jetski:'A jet ski',truck:'A truck',sedan:'A sedan',machinery:'A machine',porsche:'A sports car'};
+  function start(){
+    var slides=[box.querySelector('.hx-slide')],i=0;
+    function make(n){var p=document.createElement('picture');p.className='hx-slide';
+      p.innerHTML='<source type="image/webp" srcset="/img/hero/'+n+'-960.webp 960w, /img/hero/'+n+'-1440.webp 1440w, /img/hero/'+n+'-1920.webp 1920w" sizes="100vw"><img src="/img/hero/'+n+'-1920.jpg" alt="'+alts[n]+'" width="1920" height="1086" decoding="async">';
+      box.appendChild(p);return p;}
+    function ready(p,cb){var im=p.querySelector('img');if(im.complete&&im.naturalWidth)cb();else{im.addEventListener('load',cb,{once:true});im.addEventListener('error',function(){p.remove();},{once:true});}}
+    function next(){
+      var k=slides.length;if(k<names.length+1){slides.push(make(names[k-1]));}
+      var n=(i+1)%slides.length,p=slides[n];
+      ready(p,function(){if(!p.isConnected)return;slides[i].classList.remove('on');p.classList.add('on');i=n;setTimeout(next,6000);});
+    }
+    setTimeout(next,6000);
+  }
+  if(document.readyState==='complete')start();else addEventListener('load',start,{once:true});
+})();
