@@ -219,7 +219,7 @@ COMMON_FAQ = ("Can I cancel?", "Yes. You get a full refund if you cancel within 
 # ---- SEO template rules (claude/mds-seo-round3-mr-warranty-20-11-2026.md) ----
 EXTRA = {
  "caravan": dict(cat="Caravan", term="caravan extended warranty", alias="", ex=("a part covered by the manufacturer's warranty", 6000),
-    ready=["Make, model and year of the caravan", "Chassis number or VIN", "Whether the manufacturer's warranty is still running and when it ends", "Date of the last service"],
+    ready=["Make, model and year of the caravan", "Registration number or VIN", "Whether the manufacturer's warranty is still running and when it ends", "Date of the last service"],
     xfaq=[("Can I buy a warranty for a used caravan?", "Yes, if it is within the age limit for the level: up to 12 years old for Level 1, 7 years for Level 2 and 5 years for Level 3.")]),
  "jetski": dict(cat="Jet Ski", term="jet ski extended warranty", alias=" A jet ski is also called a personal watercraft, or PWC.", ex=("the engine", 2400),
     ready=["Make, model and year of the jet ski", "Engine hours", "Whether it is a 2 stroke or 4 stroke", "Hull identification number (HIN)", "Date and hours of the last service"],
@@ -258,23 +258,25 @@ FLOW = {
   price=dict(std=[[375,419,464,508,553],[410,464,508,544,589],[464,508,553,580,642]],
              plus=[[732,866,1000,1133,1267],[758,901,1044,1178,1303],[821,955,1089,1223,1357]]),
   levels=[dict(n=1, who="Up to 12 years old", cap="$2,500", maxAge=12), dict(n=2, who="Up to 7 years old", cap="$5,000", maxAge=7), dict(n=3, who="Up to 5 years old", cap="$10,000", maxAge=5)],
-  idLabel="Chassis number or VIN", idHelp="On the compliance plate. You can add it later if it's not handy.", makePh="e.g. Jayco", modelPh="e.g. Starcraft 19.61"),
+  idLabel="Registration number or VIN", idRequired=True, idHelp="Enter the registration number or the VIN from the compliance plate. One of them is enough.", makePh="e.g. Jayco", modelPh="e.g. Starcraft 19.61"),
  "jetski": dict(months=[12,36,60], product="Jetski Warranty",
   price=dict(one=[[589,1026,1214],[910,1330,1500],[1160,1580,1776],[1776,2410,2678]]),
   levels=[dict(n=1, who="Any age", cap="$1,000"), dict(n=2, who="Up to 10 years old", cap="$2,000", maxAge=10), dict(n=3, who="Up to 8 years old", cap="$3,000", maxAge=8), dict(n=4, who="Up to 5 years old", cap="Market value", maxAge=5)],
-  seaworthy=True, idLabel="Hull identification number (HIN)", idHelp="You can add it later if it's not handy.", makePh="e.g. Sea-Doo", modelPh="e.g. GTI SE 130"),
+  km=dict(q="How many hours are on the engine?", help="A round figure is fine. It's on the display or hour meter.", unit="hours", word="hour", max=5000, ph="For example 120"),
+  seaworthy=True, idLabel="Hull identification number (HIN)", idRequired=True, idHelp="Integrity needs the HIN to issue the warranty. It's on the hull plate, usually at the back of the jet ski.", makePh="e.g. Sea-Doo", modelPh="e.g. GTI SE 130"),
  "marine": dict(months=[12,36,60], bands=[
     dict(k="single", label="One engine", help=""), dict(k="twin", label="Two engines", help="")],
   bandQ="How many engines does the boat have?", bandRowLabel="Engines", product="Marine Warranty",
   price=dict(single=[[500,821,982],[714,1000,1160],[1000,1464,1625]], twin=[[732,1071,1250],[857,1214,1357],[1285,1714,1964]]),
   levels=[dict(n=1, who="Any age", cap="$1,500"), dict(n=2, who="Up to 10 years old", cap="$3,000", maxAge=10), dict(n=3, who="Up to 7 years old", cap="$5,000", maxAge=7)],
-  seaworthy=True, idLabel="Hull identification number (HIN)", idHelp="You can add it later if it's not handy.", makePh="e.g. Quintrex", modelPh="e.g. 481 Fishabout, Yamaha 75"),
+  km=dict(q="How many hours are on the engine?", help="A round figure is fine. If it has two engines, use the higher reading.", unit="hours", word="hour", max=20000, ph="For example 350"),
+  seaworthy=True, idLabel="Hull identification number (HIN)", idRequired=True, idHelp="Integrity needs the HIN to issue the warranty. It's on the hull plate, usually on the transom.", makePh="e.g. Quintrex", modelPh="e.g. 481 Fishabout, Yamaha 75"),
  "motorbike": dict(months=[12,36,60], product="Motorbike Warranty",
   price=dict(one=[[232,410,589],[696,875,1053],[785,982,1178],[1053,1321,1767]]),
   levels=[dict(n=1, who="Any age and kilometres", cap="$500"), dict(n=2, who="Up to 10 years and under 100,000 km", cap="$2,000", maxAge=10, maxKm=100000),
           dict(n=3, who="Up to 6 years and under 50,000 km", cap="$5,000", maxAge=6, maxKm=50000), dict(n=4, who="Up to 5 years and under 40,000 km", cap="Market value", maxAge=5, maxKm=40000)],
   km=dict(q="How many kilometres has it done?", help="A round figure is fine.", unit="km", word="kilometre", max=500000, ph="For example 45000"),
-  idLabel="Registration number or VIN", makePh="e.g. Honda", modelPh="e.g. CB500X"),
+  idLabel="Registration number or VIN", idRequired=True, idHelp="Enter the registration number or the VIN. One of them is enough.", makePh="e.g. Honda", modelPh="e.g. CB500X"),
  "motorhome": dict(months=[12,36,60], bands=[
     dict(k="std", label="The motorhome itself", help="20 mechanical sections, plus water ingress", inName=""),
     dict(k="plus", label="Motorhome Plus: also the living quarters", help="Adds fridge, air conditioning, hot water, solar, stove and more", inName="Plus")],
@@ -283,12 +285,12 @@ FLOW = {
   levels=[dict(n=1, who="Any age and kilometres", cap="$1,000"), dict(n=2, who="Up to 15 years and under 200,000 km", cap="$3,000", maxAge=15, maxKm=200000),
           dict(n=3, who="Up to 10 years and under 160,000 km", cap="$5,000", maxAge=10, maxKm=160000)],
   km=dict(q="How many kilometres has it done?", help="A round figure is fine.", unit="km", word="kilometre", max=500000, ph="For example 85000"),
-  idLabel="Registration number or VIN", makePh="e.g. Jayco", modelPh="e.g. Conquest"),
+  idLabel="Registration number or VIN", idRequired=True, idHelp="Enter the registration number or the VIN. One of them is enough.", makePh="e.g. Jayco", modelPh="e.g. Conquest"),
  "machinery": dict(months=[12,36,60], product="Machinery Warranty",
   price=dict(one=[[942,1300,1478],[1308,1541,1933]]),
   levels=[dict(n=1, who="Any age and hours", cap="$2,000"), dict(n=2, who="Up to 10 years and under 10,000 hours", cap="$3,000", maxAge=10, maxKm=10000)],
   km=dict(q="How many hours are on the meter?", help="A round figure is fine.", unit="hours", word="hour", max=60000, ph="For example 4500"),
-  idLabel="Serial number", makePh="e.g. Kubota", modelPh="e.g. U55-4 excavator"),
+  idLabel="Registration, VIN or serial number", idRequired=True, idHelp="If the machine isn't registered, give the serial number from its plate. One of them is enough.", business=True, makePh="e.g. Kubota", modelPh="e.g. U55-4 excavator"),
  "truck": dict(months=[6,12,24], bands=[
     dict(k="medium", label="Medium", help="4,000 to 16,500 kg GVM"), dict(k="heavy", label="Heavy", help="16,501 to 22,500 kg GVM"), dict(k="prime", label="Prime mover", help="22,501 kg GVM and above")],
   bandQ="How heavy is the truck?", bandRowLabel="Weight class", product="Truck Warranty",
@@ -296,7 +298,19 @@ FLOW = {
   levels=[dict(n=1, who="Up to 15 years and under 800,000 km", cap="$5,000", maxAge=15, maxKm=800000), dict(n=2, who="Up to 12 years and under 650,000 km", cap="$10,000", maxAge=12, maxKm=650000),
           dict(n=3, who="Up to 10 years and under 500,000 km", cap="$20,000", maxAge=10, maxKm=500000)],
   km=dict(q="How many kilometres has it done?", help="A round figure is fine.", unit="km", word="kilometre", max=3000000, ph="For example 420000"),
-  idLabel="Registration number or VIN", idRequired=True, idHelp="Enter the registration number or the VIN. One of them is enough.", makePh="e.g. Isuzu", modelPh="e.g. FVZ 1400"),
+  idLabel="Registration number or VIN", idRequired=True, business=True, idHelp="Enter the registration number or the VIN. One of them is enough.", makePh="e.g. Isuzu", modelPh="e.g. FVZ 1400"),
+}
+
+
+# Make dropdown lists per category (Australian market). "Other" lets the customer type any make.
+MAKES = {
+ "caravan": ["Avan","Coromal","Concept","Crusader","Donway","Evernew","Franklin","Freebirds","Golden Eagle","Goldstream","Jayco","Kokoda","Lotus","Majestic","Masterpiece","MDC","Network RV","New Age","Opal","Paramount","Regent","Retreat","Roadstar","Royal Flair","Snowy River","Sunland","Supreme","Track Trailer","Trakmaster","Viscount","Windsor","Zone RV"],
+ "jetski": ["Kawasaki","Krash","Sea-Doo","Taiga","Yamaha"],
+ "marine": ["Bar Crusher","Bayliner","Brooker","Caribbean","Chaparral","Cruise Craft","Haines Hunter","Horizon","Maritimo","Mustang","Quintrex","Riviera","Savage","Sea Jay","Sea Ray","Signature","Stacer","Stessco","Surtees","Whittley","Yellowfin","Honda (engine)","Mercury (engine)","MerCruiser (engine)","Suzuki (engine)","Tohatsu (engine)","Volvo Penta (engine)","Yamaha (engine)"],
+ "motorbike": ["Aprilia","Benelli","Beta","BMW","Can-Am","CFMoto","Ducati","GasGas","Harley-Davidson","Honda","Husqvarna","Indian","Kawasaki","KTM","Kymco","Moto Guzzi","MV Agusta","Piaggio","Polaris","Royal Enfield","Sherco","Suzuki","Triumph","Vespa","Yamaha","Zero"],
+ "motorhome": ["Adria","Avida","Bailey","Burstner","Dethleffs","Fiat","Ford","Frontline","Horizon","Hymer","Iveco","Jayco","Knaus","Mercedes-Benz","Paradise","Sunliner","Swift","Talvor","Toyota","Trakka","Volkswagen","Winnebago","Wonderland"],
+ "machinery": ["Bobcat","Case","Caterpillar","Crown","Develon","Doosan","Gehl","Genie","Hangcha","Heli","Hitachi","Hyster","Hyundai","JCB","JLG","John Deere","Kioti","Kobelco","Komatsu","Kubota","Liebherr","Linde","Mahindra","Manitou","Massey Ferguson","Mitsubishi","New Holland","Sany","Takeuchi","Toyota","Volvo","Wacker Neuson","XCMG","Yale","Yanmar"],
+ "truck": ["DAF","Dennis Eagle","Foton","Freightliner","Fuso","Hino","Hyundai","International","Isuzu","Iveco","Kenworth","Mack","MAN","Mercedes-Benz","Scania","UD","Volvo","Western Star"],
 }
 
 def flow_json(p):
@@ -306,6 +320,7 @@ def flow_json(p):
     if km: F.update(km=True, kmQ=km["q"], kmHelp=km["help"], kmUnit=km["unit"], kmWord=km["word"], kmMax=km["max"], kmPh=km["ph"])
     else: F.update(km=False, kmUnit="")
     if "bands" not in F: F["bands"] = None
+    F["makes"] = MAKES.get(p["key"], [])
     return json.dumps(F)
 
 def all_prices(p):
@@ -365,13 +380,19 @@ def level_cards(p, quote):
         ch, crow = p["cover"]
         col = [j for j, h in enumerate(ch) if h == "Level %d" % n]
         lim = TOPLIMIT.get((p["key"], n)) or ("$" + format(max(r[col[0]] for r in crow if isinstance(r[col[0]], int)), ","))
-        tag = "Lowest price" if n == 1 else ("Highest claim limit" if n == n_levels else "In between")
-        cards.append('<div class="lvl-card"><span class="lvl-tag">%s</span><h3>%s</h3><p class="lvl-lim"><b>%s</b><span>most payable per claim</span></p><p class="lvl-who">%s</p><p class="lvl-from">From <b>$%s</b></p></div>' % (tag, lvl, lim, who, format(min(pr), ",")))
-    return """<h2>The %d levels at a glance</h2>
-<p>Every level is the same warranty. What changes is how much can be paid per claim, which %ss qualify, and the price.</p>
-<div class="lvl-grid lvl-%d">%s</div>
-<p class="lvl-note">"From" is the lowest price for that level, including GST. The claim limit shown is the highest limit for that level. Limits for each part are in the table below.</p>
-<div class="cta-row"><a href="%s" class="btn btn-primary btn-lg" data-cat="%s">Request a %s quote</a> <a href="/docs/%s" class="btn btn-ghost">Read the PDS</a></div>""" % (n_levels, p["noun"], n_levels, "".join(cards), quote, p["key"], p["noun"], p["pds"])
+        tag = "Lowest price" if n == 1 else ("Highest limit" if n == n_levels else "Middle")
+        short = _re.sub(r"years? old", "yrs", who).replace("Any age and any kilometres", "Any age, any km").replace("Any age and kilometres", "Any age, any km").replace("Any age and any hours", "Any age, any hours").replace("Any age and hours", "Any age, any hours").replace(" and under ", ", under ")
+        cards.append('<div class="lv"><span class="lv-tag">%s</span><b class="lv-name">%s</b><span class="lv-lim">%s</span><span class="lv-sub">per claim</span><span class="lv-who">%s</span><span class="lv-from">from <b>$%s</b></span></div>' % (tag, lvl, lim, short, format(min(pr), ",")))
+    return """<h2 class="lv-h">Choose your level</h2>
+<div class="lv-box lv-%d">%s</div>
+<p class="lv-foot">Prices include GST.</p>
+<div class="cta-row"><a href="%s" class="btn btn-primary btn-lg" data-cat="%s">Get my instant price</a></div>""" % (n_levels, "".join(cards), quote, p["key"])
+
+def terms_txt(p):
+    m = FLOW[p["key"]]["months"]
+    yrs = all(x % 12 == 0 for x in m)
+    nums = [str(x//12) if yrs else str(x) for x in m]
+    return ", ".join(nums[:-1]) + " or " + nums[-1] + (" years" if yrs else " months")
 
 def fold(title, body):
     return '<details class="more"><summary>%s</summary>\n%s\n</details>' % (title, body)
@@ -391,7 +412,7 @@ def page(p):
            "offers": {"@type": "AggregateOffer", "priceCurrency": "AUD", "lowPrice": str(min(all_prices(p))), "highPrice": str(max(all_prices(p))),
                       "offerCount": str(len(all_prices(p))), "url": url}}]
     quote = "/?callback=%s#quote" % p["key"]
-    cta = "See my %s price" % p["noun"]
+    cta = "Get my instant price"
     desc = html.escape(p["desc"], quote=True)
     head = f'''<!DOCTYPE html>
 <html lang="en-AU">
@@ -407,7 +428,7 @@ def page(p):
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="https://mydriveshield.com.au/img/hero/hilux-1920.jpg">
 <meta name="twitter:card" content="summary_large_image">
-{FONTS}<link rel="stylesheet" href="/assets/cat-quote.css">\n<script type="application/ld+json">{json.dumps(ld)}</script>
+{FONTS}<link rel="stylesheet" href="/assets/cat-quote.css?v=20261201c">\n<script type="application/ld+json">{json.dumps(ld)}</script>
 '''
     cover_note = '<p>%s</p>' % p["cover_note"] if p.get("cover_note") else ""
     price_note = '<p>%s</p>' % p["price_note"] if p.get("price_note") else ""
@@ -419,14 +440,14 @@ def page(p):
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span aria-current="page">{p["name"]}</span></nav>
     <h1>{p["h1"]}</h1>
-    <p>{p["lead"]}</p>
     <div class="hx-actions"><a href="{quote}" class="btn btn-primary btn-lg" data-cat="{p["key"]}">{cta}</a></div>
+    <ul class="hx-ticks"><li>Exact price, not an estimate</li><li>Buy online in a few minutes</li><li>Issued by Integrity Car Care</li></ul>
   </div>
 </section>
 <div class="doc">
 {calc}
-<p>{p["intro"]} The warranty is issued by Integrity Car Care. If the {p["noun"]} is still under the manufacturer's warranty, cover begins when that ends.{EXTRA[p["key"]]["alias"]}</p>
-<div class="note"><p><b>This is not insurance.</b> It is a discretionary risk product. Integrity decides whether to pay each claim and considers every claim on its merits. The claim limit is the most that can be paid for a listed part per claim, and an approved amount may be lower.</p></div>
+<p class="lv-intro">Pays to repair or replace listed parts of your {p["noun"]} after a breakdown. Pick a level, then a term of {terms_txt(p)}.</p>
+<p class="lv-disc">Not insurance: Integrity decides each claim on its merits. <a href="#about-warranty">How it works</a></p>
 
 {level_cards(p, quote)}
 
@@ -479,8 +500,11 @@ def page(p):
 </div>
 {related_block(p)}
 <div class="cta-row"><a href="{quote}" class="btn btn-primary btn-lg" data-cat="{p["key"]}">{cta}</a></div>
+<h2 id="about-warranty">About this warranty</h2>
+<p>{p["intro"]} The warranty is issued by Integrity Car Care. If the {p["noun"]} is still under the manufacturer's warranty, cover begins when that ends.{EXTRA[p["key"]]["alias"]}</p>
+<div class="note"><p><b>This is not insurance.</b> It is a discretionary risk product. Integrity decides whether to pay each claim and considers every claim on its merits. The claim limit is the most that can be paid for a listed part per claim, and an approved amount may be lower.</p></div>
 <script>window.CATQ={flow_json(p)}</script>
-<script src="/assets/cat-quote.js?v=20261129" defer></script>
+<script src="/assets/cat-quote.js?v=20261201c" defer></script>
 <p style="font-size:13.5px;color:var(--muted)">MyDriveShield gives factual information and arranges cover as Integrity Car Care's Authorised Representative. We don't give general or personal advice. Read the <a href="{pds}">{p["pds_name"]}</a> to decide whether the product suits you. Eligibility is subject to Integrity's approval.</p>
 </div>
 </main>'''
