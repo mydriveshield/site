@@ -1551,8 +1551,8 @@ updatePrices();
 (function(){
   var box=document.getElementById('hx-media');
   if(!box||!matchMedia('(min-width:821px)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-  var names=['mercedes','caravan','maserati','motorbike','landcruiser','boat','sedan','motorhome','tesla','jetski','truck','machinery'];
-  var alts={mercedes:'A Mercedes-Benz SUV',maserati:'A Maserati sedan',caravan:'A caravan',hilux:'A Toyota HiLux ute',motorbike:'A motorbike',boat:'A boat',landcruiser:'A LandCruiser 4WD',motorhome:'A motorhome',tesla:'An electric car',jetski:'A jet ski',truck:'A truck',sedan:'A BMW sedan',machinery:'A machine',porsche:'A sports car'};
+  var names=['mercedes','caravan','maserati','motorbike','landcruiser','boatjetski','sedan','motorhome','tesla','truck','machinery'];
+  var alts={boatjetski:'A boat and a jet ski on trailers at a boat ramp',mercedes:'A Mercedes-Benz SUV',maserati:'A Maserati sedan',caravan:'A caravan',hilux:'A Toyota HiLux ute',motorbike:'A motorbike',boat:'A boat',landcruiser:'A LandCruiser 4WD',motorhome:'A motorhome',tesla:'An electric car',jetski:'A jet ski',truck:'A truck',sedan:'A BMW sedan',machinery:'A machine',porsche:'A sports car'};
   function start(){
     var slides=[box.querySelector('.hx-slide')],i=0;
     function make(n){var p=document.createElement('picture');p.className='hx-slide';
