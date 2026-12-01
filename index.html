@@ -662,6 +662,39 @@
   .hm-car .go{width:38px;height:38px}
 }
 .folds{max-width:1020px;margin:0 auto;padding:6px 16px 8px}
+/* Section 2 (01/12/2026) */
+.hs{padding:34px 0}
+.hs-alt{background:#F5F8FC}
+.hs-h{font-size:clamp(24px,3vw,32px);margin:0 0 18px;color:var(--navy)}
+.hs-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.hs-steps li{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:16px}
+.hs-n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--orange);color:#fff;font-weight:800;display:grid;place-items:center;font-size:16px}
+.hs-steps b{display:block;color:var(--navy);font-size:16.5px;margin-bottom:3px}
+.hs-steps p{margin:0;font-size:14.5px;color:#475569;line-height:1.5}
+.hs-badges{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.hs-badges li{display:flex;gap:10px;align-items:center;font-size:14px;font-weight:700;color:var(--navy)}
+.hs-badges svg{flex:none;width:22px;height:22px;stroke:var(--orange);fill:none}
+.hs-badges small{display:block;font-weight:500;color:#64748B;font-size:12.5px}
+.hs-more{text-align:center;margin:16px 0 0}.hs-more a{font-weight:700;color:var(--blue)}
+.hs-help{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.hh{display:flex;align-items:center;gap:12px;background:#fff;border:1.5px solid #E2E8F0;border-radius:14px;padding:14px;color:inherit}
+.hh:hover{border-color:var(--navy)}
+.hh .ci{flex:none;width:42px;height:42px;border-radius:50%;background:#EEF2F8;display:grid;place-items:center}
+.hh .ci svg{width:22px;height:22px;stroke:var(--navy);fill:none}
+.hh-urgent{border-color:#FDBA74;background:#FFF7ED}.hh-urgent .ci{background:#FFEDD5}.hh-urgent .ci svg{stroke:var(--orange)}
+.hh .ht{flex:1;min-width:0}.hh .ht b{display:block;color:var(--navy);font-size:15.5px}.hh .ht small{color:#64748B;font-size:12.5px}
+.hh .hn{font-weight:800;color:var(--navy);font-size:15.5px;white-space:nowrap}
+.hs-alt-links{text-align:center;margin:14px 0 0;font-size:14.5px}.hs-alt-links a{font-weight:600;color:var(--blue)}
+@media(max-width:820px){.hs-steps,.hs-badges,.hs-help{grid-template-columns:1fr}.hs-steps li{padding:14px}.hs{padding:28px 0}}
+/* footer link groups fold on phones */
+@media(max-width:640px){
+  .f-col.fc h4{cursor:pointer;display:flex;justify-content:space-between;align-items:center;margin:0;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+  .f-col.fc h4::after{content:"+";font-size:20px;color:#F97316;font-weight:400}
+  .f-col.fc.op h4::after{content:"\2212"}
+  .f-col.fc a{display:none}.f-col.fc.op a{display:block}
+  .f-col.fc.op{padding-bottom:8px}
+  .f-top{gap:0}
+}
 details.fold{border-bottom:1px solid #e5e7eb}
 details.fold>summary{list-style:none;cursor:pointer;padding:19px 4px;font-weight:700;font-size:17px;color:var(--navy);display:flex;justify-content:space-between;align-items:center;gap:12px}
 details.fold>summary::-webkit-details-marker{display:none}
@@ -904,102 +937,47 @@ document.addEventListener('click', function(ev){
   </div>
 </section>
 
-<div class="folds">
-<details class="fold"><summary>Warranty and roadside: what we sell and prices from</summary>
-<!-- Products -->
-<section class="pad" id="products" aria-labelledby="prod-title" style="padding-top:30px">
+<!-- Section 2: how it works, questions, help -->
+<section class="hs" id="products" aria-labelledby="how-title">
   <div class="wrap">
-    <div class="sec-head"><span class="eyebrow">Our products</span><h2 id="prod-title" style="margin-top:12px">Choose the protection that fits your car</h2></div>
-    <div class="pc-grid">
-      <article class="pc" id="warranty">
-        <div class="pc-head"><svg aria-hidden="true"><use href="#i-shield"/></svg><div><h3>Extended car warranty</h3><p class="pc-from">From <b>$746</b> incl. GST for 1 year</p></div></div>
-        <p style="color:var(--muted);font-size:15px">Four warranties, all issued by Integrity Car Care: Absolute, Endurance, Total Cover and EV Warranty. Your car's make, age, kilometres and fuel type decide which ones and which levels you can choose. The online quote shows only the options your car can have.</p>
-        <ul>
-          <li>4WD and AWD vehicles: $110 surcharge</li>
-          <li>Servicing by any licensed mechanic, on the schedule in your terms</li>
-          <li>Bought privately? A vehicle condition report from a licensed mechanic is required (for Total Cover, unless you buy the car from a licensed dealer)</li>
-        </ul>
-        <div class="pc-actions">
-          <a href="#quote" class="btn btn-primary" onclick="startWarranty();return false;">Check my warranty options</a>
-          <a class="more" href="/extended-car-warranty/">Full prices and what's covered</a>
-        </div>
-        <p class="pc-fine">"From" price: Absolute Category 1, Level 1, 1 year, or Endurance Option 1, 12 months. Total Cover from Category 1, Level 1, 1 year; EV Warranty from an electric vehicle, Plan A, 12 months. Exclusions, claim limits and conditions apply. Read the product terms before you buy.</p>
-      </article>
-      <article class="pc" id="roadside">
-        <div class="pc-head"><svg aria-hidden="true"><use href="#t-road"/></svg><div><h3>Roadside assistance</h3><p class="pc-from">From <b>$88</b> incl. GST a year</p></div></div>
-        <p style="color:var(--muted);font-size:15px">Help when you break down, on its own or added to a warranty.</p>
-        <div class="pc-sub">
-          <div><h4>3 Star</h4>$88 for 1 year, up to $440 for 5 years</div>
-          <div><h4>5 Star</h4>$154 for 1 year, up to $610 for 5 years</div>
-        </div>
-        <ul>
-          <li>Towing, jumpstarts, flat tyres and emergency fuel, 24/7</li>
-          <li>5 Star adds unlimited call-outs, longer towing, lockout help, and car hire and accommodation benefits. Starts two working days after payment.</li>
-        </ul>
-        <div class="pc-actions">
-          <a href="/roadside-assistance/" class="btn btn-navy">Compare roadside plans</a>
-        </div>
-        <p class="pc-fine">Benefits, limits and conditions are set out in the roadside plan terms.</p>
-      </article>
-    </div>
-  </div>
-</section>
-</details>
-
-<details class="fold"><summary>How buying works</summary>
-<!-- Buying and activation -->
-<section class="pad why" aria-labelledby="act-title">
-  <div class="wrap">
-    <div class="sec-head"><span class="eyebrow">How buying works</span><h2 id="act-title" style="margin-top:12px">From price to certificate, step by step</h2></div>
-    <ol class="act">
-      <li><h3>Check your price</h3><p>Tell us the make, model, year and kilometres. You see the options your car qualifies for and the full price, including GST.</p></li>
-      <li><h3>Choose and pay</h3><p>Pick your cover and term. Roadside is optional and only added if you choose it. Pay securely by card.</p></li>
-      <li><h3>Send what's needed</h3><p>A clear photo of the odometer. If you bought privately, a vehicle condition report from a licensed mechanic. Upload at checkout or later from the link we email you.</p></li>
-      <li><h3>We lodge, Integrity confirms</h3><p>We check your details and lodge your warranty with Integrity Car Care, who issue your schedule and certificate. We email them to you, usually within 1 to 2 business days.</p></li>
+    <h2 id="how-title" class="hs-h">How it works</h2>
+    <ol class="hs-steps">
+      <li><span class="hs-n">1</span><div><b>See your exact price</b><p>Choose what to cover and answer a few questions. The full price, including GST, shows before you pay.</p></div></li>
+      <li><span class="hs-n">2</span><div><b>Pay online</b><p>Secure card payment, or lock in the price and we call you.</p></div></li>
+      <li><span class="hs-n">3</span><div><b>Integrity issues your warranty</b><p>We lodge it with Integrity Car Care. Your schedule and certificate are emailed, usually within 1 to 2 business days.</p></div></li>
     </ol>
-    <p class="act-note"><b>Paying does not start your cover on its own.</b> Your warranty is in place once Integrity issues your schedule, from the start date shown on it. If your vehicle can't be accepted, we'll tell you and arrange a refund.</p>
-  </div>
-</section>
-</details>
-
-<details class="fold"><summary>Common questions and guides</summary>
-<!-- Essential FAQs -->
-<section class="pad why" id="faq" aria-labelledby="faq-title">
-  <div class="wrap">
-    <div class="sec-head"><span class="eyebrow">FAQ</span><h2 id="faq-title" style="margin-top:12px">Common questions</h2></div>
-    <div class="faq">
-      <div class="qa"><button aria-expanded="false">What does an extended warranty cover?<span class="plus">+</span></button><div class="ans"><p>It helps pay for repairs when a covered mechanical or electrical part breaks down, up to the claim limit for your level or option. Parts like tyres, brake pads, batteries and trim are excluded, as are wear and tear and faults that existed before you bought the car. The full lists are in the product terms.</p></div></div>
-      <div class="qa"><button aria-expanded="false">I bought my car privately. Can I still get cover?<span class="plus">+</span></button><div class="ans"><p>Yes. Integrity needs a vehicle condition report from a licensed mechanic before a warranty for a privately bought car can be lodged. A fee may apply for the inspection. <a href="/private-sale-car-warranty/">See how it works</a>.</p></div></div>
-      <div class="qa"><button aria-expanded="false">How do I make a claim?<span class="plus">+</span></button><div class="ans"><p>Call Integrity Claims on <a href="tel:1800357227">1800 357 227</a> (free call) or <a href="tel:0391206666">03 9120 6666</a> before any work starts. Repairs done without Integrity's authorisation are not covered.</p></div></div>
-    </div>
-    <p class="faq-more"><a href="/faq/" class="btn btn-ghost">All questions, transfers and forms</a></p>
-    <div class="sec-head" style="margin-top:40px"><span class="eyebrow">Guides</span><h2 style="margin-top:12px">Read before you buy</h2></div>
-    <ul class="guides">
-      <li><a href="/extended-car-warranty/">Extended car warranty: every price</a></li>
-      <li><a href="/integrity-car-care-warranty/">Integrity Car Care warranty</a></li>
-      <li><a href="/best-extended-car-warranty-australia/">The main warranty options compared</a></li>
-      <li><a href="/what-extended-car-warranty-covers/">What a warranty covers</a></li>
-      <li><a href="/private-sale-car-warranty/">Bought privately?</a></li>
-      <li><a href="/high-kilometre-car-warranty/">Older or high-kilometre car</a></li>
-      <li><a href="/hybrid-electric-car-warranty/">Hybrid or electric car</a></li>
-      <li><a href="/toyota-extended-warranty/">Toyota extended warranty</a></li>
-      <li><a href="/bmw-extended-warranty/">BMW extended warranty</a></li>
-      <li><a href="/mercedes-extended-warranty/">Mercedes-Benz extended warranty</a></li>
-      <li><a href="/audi-extended-warranty/">Audi extended warranty</a></li>
-      <li><a href="/volkswagen-extended-warranty/">Volkswagen extended warranty</a></li>
-      <li><a href="/land-rover-extended-warranty/">Land Rover extended warranty</a></li>
-      <li><a href="/roadside-assistance-cost/">Roadside assistance cost compared</a></li>
-      <li><a href="/extended-warranty-vs-consumer-rights/">Warranty vs your consumer rights</a></li>
-      <li><a href="/statutory-warranty-used-car/">Statutory warranty by state</a></li>
-      <li><a href="/used-car-warranty-nsw/">Used car warranty NSW</a></li>
-      <li><a href="/used-car-warranty-vic/">Used car warranty Victoria</a></li>
-      <li><a href="/used-car-warranty-wa/">Used car warranty WA</a></li>
-      <li><a href="/roadside-assistance/">Roadside assistance from $88 a year</a></li>
+    <ul class="hs-badges">
+      <li><svg aria-hidden="true"><use href="#i-shield"/></svg><span>Issued by Integrity Car Care<small>AFSL 247069</small></span></li>
+      <li><svg aria-hidden="true"><use href="#i-clock"/></svg><span>30-day cooling-off<small>Full refund if no claim is paid</small></span></li>
+      <li><svg aria-hidden="true"><use href="#i-phone"/></svg><span>Australian team<small>Real people, Sydney office</small></span></li>
     </ul>
   </div>
 </section>
-</details>
-</div>
+
+<section class="hs hs-alt" id="faq" aria-labelledby="faq-title">
+  <div class="wrap">
+    <h2 id="faq-title" class="hs-h">Common questions</h2>
+    <div class="faq">
+      <div class="qa"><button aria-expanded="false">How much does it cost?<span class="plus">+</span></button><div class="ans"><p>Car warranties start at $746 for one year and roadside assistance at $88 a year. Caravan, motorhome, motorbike, boat, jet ski, truck and machinery warranties each show every price on their own page. Your exact price, including GST, shows before you pay.</p></div></div>
+      <div class="qa"><button aria-expanded="false">What does an extended warranty cover?<span class="plus">+</span></button><div class="ans"><p>It helps pay for repairs when a covered part breaks down, up to the claim limit for your level. Wear and tear, items like tyres and batteries, and faults that existed before you bought are excluded. The full lists are in the <a href="/documents/">product terms</a>. It is not insurance: Integrity decides each claim on its merits.</p></div></div>
+      <div class="qa"><button aria-expanded="false">How do I make a claim?<span class="plus">+</span></button><div class="ans"><p>Call Integrity on <a href="tel:1800357227">1800 357 227</a> (free call) or <a href="tel:0391206666">03 9120 6666</a> before any repair starts. Repairs started without Integrity's approval are not covered.</p></div></div>
+      <div class="qa"><button aria-expanded="false">Can I cancel?<span class="plus">+</span></button><div class="ans"><p>Yes. Cancel within 30 days and you get a full refund if no claim has been paid. After that the refund is pro rata, less any accepted claim and a $62.50 administration fee.</p></div></div>
+    </div>
+    <p class="hs-more"><a href="/faq/">All questions, transfers and forms</a></p>
+  </div>
+</section>
+
+<section class="hs" id="contact" aria-labelledby="help-title">
+  <div class="wrap">
+    <h2 id="help-title" class="hs-h">Need help?</h2>
+    <div class="hs-help">
+      <a class="hh hh-urgent" href="tel:1800422772"><span class="ci"><svg aria-hidden="true"><use href="#t-road"/></svg></span><span class="ht"><b>Broken down?</b><small>Roadside members, 24/7</small></span><span class="hn">1800 422 772</span></a>
+      <a class="hh" href="tel:1800357227"><span class="ci"><svg aria-hidden="true"><use href="#i-claims"/></svg></span><span class="ht"><b>Warranty claim</b><small>Integrity, weekdays 9 to 5</small></span><span class="hn">1800 357 227</span></a>
+      <a class="hh" href="tel:0485007300"><span class="ci"><svg aria-hidden="true"><use href="#i-phone"/></svg></span><span class="ht"><b>Before you buy</b><small>Talk to our team</small></span><span class="hn">0485 007 300</span></a>
+    </div>
+    <p class="hs-alt-links"><a href="mailto:quotes@mydriveshield.com.au">quotes@mydriveshield.com.au</a> · <a href="#quote" onclick="showCallback('contact');return false">Request a callback</a></p>
+  </div>
+</section>
 
 <!-- Quote wizard -->
 <section id="quote" class="wizard-bg">
@@ -1699,23 +1677,6 @@ document.addEventListener('click', function(ev){
   </div>
 </section>
 
-<div class="folds">
-<details class="fold" id="contact-fold" open><summary>Contact and claims</summary>
-<!-- Contact -->
-<section class="pad" id="contact">
-  <div class="wrap">
-    <div class="sec-head"><span class="eyebrow">Contact</span><h2 style="margin-top:12px">Talk to a real person</h2></div>
-    <div class="contact-grid">
-      <div class="cc"><span class="ci"><svg aria-hidden="true"><use href="#t-road"/></svg></span><div class="ct"><h3>Broken down?</h3><a href="tel:1800422772">1800 422 772</a><p>24-hour roadside line (Extended Dealer Services), for roadside members.</p></div></div>
-      <div class="cc"><span class="ci"><svg aria-hidden="true"><use href="#i-claims"/></svg></span><div class="ct"><h3>Warranty claims</h3><a href="tel:1800357227">1800 357 227</a><p>Free call, or <a href="tel:0391206666" style="display:inline;font-size:inherit!important;font-weight:600">03 9120 6666</a>. Integrity Car Care, Monday to Friday 9am to 5pm AEST. Call before any repair work starts.</p></div></div>
-      <div class="cc"><span class="ci"><svg aria-hidden="true"><use href="#i-mail"/></svg></span><div class="ct"><h3>Email us</h3><a href="mailto:info@mydriveshield.com.au">info@mydriveshield.com.au</a></div></div>
-      <div class="cc"><span class="ci"><svg aria-hidden="true"><use href="#i-callback"/></svg></span><div class="ct"><h3>Request a callback</h3><a href="#quote" onclick="showCallback('contact');return false">We call you within 1 business day</a></div></div>
-      <div class="cc"><span class="ci"><svg aria-hidden="true"><use href="#i-clock"/></svg></span><div class="ct"><h3>Support hours</h3><span class="cv">Office Monday to Friday</span><p>Roadside help 24 hours, every day</p></div></div>
-    </div>
-  </div>
-</section>
-</details>
-</div>
 
 </main>
 
@@ -1725,11 +1686,11 @@ document.addEventListener('click', function(ev){
     <div class="f-top">
       <div>
         <a href="/" class="logo" aria-label="MyDriveShield home"><svg class="mark" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="MyDriveShield"><circle cx="24" cy="24" r="21" fill="#F97316"/><circle cx="24" cy="24" r="17.5" stroke="#0B2545" stroke-width="1.3" opacity=".5"/><path d="M10 33c9-2.5 19-2.5 28 0" stroke="#0B2545" stroke-width="2" stroke-linecap="round" opacity=".8"/><path d="M19 33c1.2-7.5 3-13.5 5-19 2 5.5 3.8 11.5 5 19" stroke="#0B2545" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 20v2.6M24 27v2.6" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg><b>MyDrive<span class="o">Shield</span><span class="tm" aria-hidden="true" style="font-family:Arial,Helvetica,sans-serif;font-size:.45em;font-weight:500;line-height:1;vertical-align:top;margin-left:2px;letter-spacing:0">™</span></b></a>
-        <p class="f-about">Extended vehicle warranty and emergency roadside assistance for used-car owners across Australia. Backed by Integrity Car Care Pty Ltd.</p>
+        <p class="f-about">Extended warranties for cars, caravans, motorhomes, motorbikes, boats, jet skis, trucks and machinery, plus roadside assistance, across Australia. Warranties issued by Integrity Car Care Pty Ltd.</p>
       </div>
       <div class="f-col"><h4>Protection</h4><a href="/extended-car-warranty/">Extended car warranty</a><a href="/roadside-assistance/">Roadside assistance</a><a href="/private-sale-car-warranty/">Private sale warranty</a><a href="/high-kilometre-car-warranty/">High-km &amp; older cars</a><a href="/hybrid-electric-car-warranty/">Hybrid &amp; EV warranty</a><a href="/what-extended-car-warranty-covers/">What a warranty covers</a><a href="/extended-warranty-vs-consumer-rights/">Warranty vs your rights</a><a href="#quote" onclick="startWarranty();return false;">Get my price</a></div>
         <div class="f-col"><h4>More warranties</h4><a href="/caravan-warranty/">Caravan warranty</a><a href="/motorhome-warranty/">Motorhome warranty</a><a href="/motorbike-warranty/">Motorbike warranty</a><a href="/boat-warranty/">Boat warranty</a><a href="/jet-ski-warranty/">Jet ski warranty</a><a href="/machinery-warranty/">Machinery warranty</a><a href="/truck-warranty/">Truck warranty</a></div>
-        <div class="f-col"><h4>Guides</h4><a href="/integrity-car-care-warranty/">Integrity warranty prices</a><a href="/best-extended-car-warranty-australia/">Warranty options compared</a><a href="/statutory-warranty-used-car/">Statutory warranty by state</a><a href="/bmw-extended-warranty/">BMW extended warranty</a><a href="/mercedes-extended-warranty/">Mercedes extended warranty</a><a href="/toyota-extended-warranty/">Toyota extended warranty</a><a href="/audi-extended-warranty/">Audi extended warranty</a><a href="/volkswagen-extended-warranty/">VW extended warranty</a><a href="/land-rover-extended-warranty/">Land Rover extended warranty</a><a href="/roadside-assistance-cost/">Roadside cost compared</a></div>
+        <div class="f-col"><h4>Guides</h4><a href="/integrity-car-care-warranty/">Integrity warranty prices</a><a href="/best-extended-car-warranty-australia/">Warranty options compared</a><a href="/statutory-warranty-used-car/">Statutory warranty by state</a><a href="/used-car-warranty-nsw/">Used car warranty NSW</a><a href="/used-car-warranty-vic/">Used car warranty Victoria</a><a href="/used-car-warranty-wa/">Used car warranty WA</a><a href="/bmw-extended-warranty/">BMW extended warranty</a><a href="/mercedes-extended-warranty/">Mercedes extended warranty</a><a href="/toyota-extended-warranty/">Toyota extended warranty</a><a href="/audi-extended-warranty/">Audi extended warranty</a><a href="/volkswagen-extended-warranty/">VW extended warranty</a><a href="/land-rover-extended-warranty/">Land Rover extended warranty</a><a href="/roadside-assistance-cost/">Roadside cost compared</a></div>
         <div class="f-col"><h4>Help</h4><a href="/faq/">FAQ</a><a href="/faq/#forms">Transfers &amp; forms</a><a href="/documents/">Product documents (PDS)</a><a href="/search/">Search</a><a href="/partners">Partner portal</a></div>
         <div class="f-col"><h4>Get in touch</h4><a href="tel:0485007300">0485 007 300</a><a href="mailto:quotes@mydriveshield.com.au">quotes@mydriveshield.com.au</a><a href="/contact/">Contact us</a><a href="#quote" onclick="showCallback('contact');return false">Request a callback</a><a href="tel:1800357227">Claims: Integrity 1800 357 227</a><a href="tel:0391206666">or 03 9120 6666</a></div>
       </div>
@@ -3579,5 +3540,6 @@ updatePrices();
 <script type="text/javascript" id="hs-script-loader" async defer src="https://js-ap1.hs-scripts.com/443386238.js"></script>
 <!-- End of HubSpot Embed Code -->
 <script>(function(){var b=document.getElementById('hdr-price'),g=document.querySelector('.hm-grid');if(!b||!g||!('IntersectionObserver' in window))return;b.classList.add('hide-top');document.body.classList.add('at-top');new IntersectionObserver(function(e){var v=e[0].isIntersecting;b.classList.toggle('hide-top',v);document.body.classList.toggle('at-top',v);}).observe(g);})();</script>
+<script>(function(){if(!matchMedia('(max-width:640px)').matches)return;document.querySelectorAll('footer .f-col').forEach(function(c){var h=c.querySelector('h4');if(!h)return;c.classList.add('fc');h.setAttribute('role','button');h.setAttribute('tabindex','0');h.setAttribute('aria-expanded','false');function t(){var o=c.classList.toggle('op');h.setAttribute('aria-expanded',o?'true':'false');}h.addEventListener('click',t);h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();t();}});});})();</script>
 </body>
 </html>
