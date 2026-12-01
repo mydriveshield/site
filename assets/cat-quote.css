@@ -83,3 +83,14 @@ body.cq-lock{overflow:hidden}
 .lv-foot{font-size:13px;color:#64748B;margin:0}
 @media(max-width:480px){.lv-box.lv-4{grid-template-columns:repeat(2,1fr)}.lv-box.lv-4 .lv:nth-child(3){border-left:0}.lv-box.lv-4 .lv:nth-child(n+3){border-top:1px solid #E2E8F0}.lv-lim{font-size:21px}.lv{padding:14px 6px}}
 .lv-box + .lv-foot + .cta-row .btn{width:100%;justify-content:center}
+
+/* live price slider (01/12/2026) */
+.lv-ctl{background:#F0F5FF;border:1px solid #D6E2F5;border-radius:14px;padding:14px 16px 10px;margin:12px 0 0}
+.lv-seg{display:flex;background:#fff;border:1.5px solid #A9B6C8;border-radius:10px;padding:3px;margin-bottom:12px;gap:3px}
+.lv-seg button{flex:1;border:0;background:none;border-radius:7px;padding:9px 6px;font:700 14px 'Inter',sans-serif;color:#334155;cursor:pointer}
+.lv-seg button.on{background:#0B2545;color:#fff}
+.lv-tl{display:block;font-size:14px;font-weight:600;color:#334155;margin-bottom:6px}
+.lv-tl b{color:#0B2545}
+#lv-term{width:100%;accent-color:#F97316;height:28px;margin:0}
+.lv-ticks{display:flex;justify-content:space-between;font-size:12px;color:#64748B;margin-top:2px}
+.lv-ctl + .lv-box{margin-top:10px}

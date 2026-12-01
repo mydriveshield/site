@@ -417,11 +417,48 @@ function submitPay(){
 }
 
 /* ---- wire up the page ---- */
+/* ---- level box: live price by term (and cover type) ---- */
+function termLabel(m){ return m % 12 === 0 ? (m/12) + (m === 12 ? ' year' : ' years') : m + ' months'; }
+function liveBox(){
+  var box = document.querySelector('.lv-box'); if(!box) return;
+  var cols = box.querySelectorAll('.lv'); if(cols.length !== D.levels.length) return;
+  var band = D.bands ? D.bands[0].k : 'one', term = D.defTerm || 0;
+  var ctl = document.createElement('div'); ctl.className = 'lv-ctl';
+  var html = '';
+  if(D.bands){
+    html += '<div class="lv-seg" role="group" aria-label="' + esc(D.bandRowLabel || 'Cover') + '">' + D.bands.map(function(b, i){
+      return '<button type="button" data-b="' + b.k + '" class="' + (i === 0 ? 'on' : '') + '">' + esc(('inName' in b) ? D.noun.charAt(0).toUpperCase() + D.noun.slice(1) + (b.inName ? ' ' + b.inName : '') : b.label) + '</button>'; }).join('') + '</div>';
+  }
+  html += '<label class="lv-tl" for="lv-term">How long? <b id="lv-tv"></b></label>' +
+    '<input type="range" id="lv-term" min="0" max="' + (D.months.length - 1) + '" step="1" value="' + term + '">' +
+    '<div class="lv-ticks">' + D.months.map(function(m){ return '<span>' + termLabel(m).replace(' years',' yrs').replace(' year',' yr').replace(' months',' mths') + '</span>'; }).join('') + '</div>';
+  ctl.innerHTML = html;
+  box.parentNode.insertBefore(ctl, box);
+  function upd(){
+    document.getElementById('lv-tv').textContent = termLabel(D.months[term]);
+    for(var i = 0; i < cols.length; i++){
+      var f = cols[i].querySelector('.lv-from');
+      f.innerHTML = termLabel(D.months[term]) + ' <b>' + money(D.price[band][i][term]) + '</b>';
+    }
+    S.term = term; if(D.bands) S.band = band;
+  }
+  ctl.querySelector('#lv-term').addEventListener('input', function(e){ term = +e.target.value; upd(); });
+  var segs = ctl.querySelectorAll('.lv-seg button');
+  for(var j = 0; j < segs.length; j++) segs[j].addEventListener('click', function(e){
+    band = e.currentTarget.getAttribute('data-b');
+    for(var k = 0; k < segs.length; k++) segs[k].classList.toggle('on', segs[k] === e.currentTarget);
+    upd();
+  });
+  var foot = box.nextElementSibling; if(foot && foot.classList.contains('lv-foot')) foot.textContent = 'Prices include GST. Move the slider to see the price for each term.';
+  upd();
+}
+
 function wire(){
   var ctas = document.querySelectorAll('[data-cat="' + D.key + '"]');
   for(var i = 0; i < ctas.length; i++) (function(a){
     a.addEventListener('click', function(e){ e.preventDefault(); open(); });
   })(ctas[i]);
 }
-if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire); else wire();
+function boot(){ wire(); try{ liveBox(); }catch(e){} }
+if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
