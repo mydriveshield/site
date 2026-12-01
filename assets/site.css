@@ -689,3 +689,54 @@ details.more>:last-child{margin-bottom:16px}
 .f-legal{font-size:11.5px;line-height:1.55;padding-top:16px}
 .f-bottom{font-size:12.5px;padding-top:12px}
 @media(max-width:640px){.f-top{padding-bottom:14px}footer{padding-top:34px}}
+
+/* Phone menu with sections (01/12/2026) */
+.mm{display:none}
+@media(max-width:960px){
+  .menu.open{position:absolute;top:100%;left:0;right:0;display:block!important;background:#fff;padding:0!important;max-height:calc(100dvh - 64px);overflow-y:auto;overscroll-behavior:contain;box-shadow:0 24px 40px rgba(11,37,69,.35);border-top:0!important}
+  .menu.open>a{display:none!important}
+  .menu.open .mm{display:block;padding:16px 18px 22px;color:#0B2545}
+  .mm a{text-decoration:none;color:#0B2545}
+  .mm .mm-cta{display:flex;justify-content:center;align-items:center;background:#F97316;color:#fff;font-weight:800;font-size:16.5px;border-radius:999px;padding:14px;box-shadow:0 4px 12px rgba(249,115,22,.3)}
+  .mm-h{margin:20px 0 8px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#64748B}
+  .mm-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .mm-grid a{display:flex;align-items:center;min-height:46px;padding:10px 14px;border:1.5px solid #E2E8F0;border-radius:12px;font-weight:700;font-size:15px;background:#F8FAFC}
+  .mm-grid a.mm-wide{grid-column:1/-1;justify-content:center;background:#EEF4FB;border-color:#D5E1F0}
+  .mm-list{border:1.5px solid #E2E8F0;border-radius:14px;overflow:hidden}
+  .mm-row{display:flex;align-items:center;gap:12px;padding:12px 14px;border-top:1px solid #EEF2F7}
+  .mm-row:first-child{border-top:0}
+  .mm-row i{flex:none;width:36px;height:36px;border-radius:50%;background:#FFF1E6;color:#F97316;display:grid;place-items:center}
+  .mm-row i svg{width:19px;height:19px}
+  .mm-row span{flex:1;min-width:0}
+  .mm-row b{display:block;font-size:15.5px}
+  .mm-row small{display:block;font-size:13px;color:#64748B;margin-top:1px}
+  .mm-go{font-size:24px;line-height:1;color:#94A3B8}
+  .mm-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .mm-btns a{display:flex;align-items:center;justify-content:center;gap:8px;padding:13px;border-radius:999px;border:1.5px solid #0B2545;font-weight:700;font-size:15.5px}
+  .mm-btns a.mm-call{background:#0B2545;color:#fff}
+  .mm-btns svg{width:18px;height:18px}
+  .mm-foot{display:flex;justify-content:space-between;margin:18px 2px 0;font-size:14px}
+  .mm-foot a{color:#475569!important;text-decoration:underline!important;text-underline-offset:3px}
+  .menu.open~.nav-cta .burger span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+  .menu.open~.nav-cta .burger span:nth-child(2){opacity:0}
+  .menu.open~.nav-cta .burger span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+}
+@media(max-width:960px){
+  .menu.open .mm a{width:auto;border-bottom:0;font-size:inherit;padding:0}
+  .menu.open .mm .mm-cta{padding:14px;font-size:16.5px}
+  .menu.open .mm .mm-grid a{padding:10px 14px;font-size:15px}
+  .menu.open .mm .mm-row{padding:12px 14px;border-top:1px solid #EEF2F7}
+  .menu.open .mm .mm-row:first-child{border-top:0}
+  .menu.open .mm .mm-btns a{padding:13px;font-size:15.5px}
+  .menu.open .mm .mm-foot a{padding:4px 0;font-size:14px}
+}
+/* Footer fits one phone screen (01/12/2026) */
+@media(max-width:640px){
+  footer .f-col.fc h4{padding:11px 0}
+  footer .f-legal{font-size:11px;line-height:1.5;padding-top:12px}
+  footer .f-bottom{padding-top:8px}
+}
+/* Keep the chat bubble off the footer links (01/12/2026) */
+footer{padding-bottom:84px}
+@media(max-width:640px){footer .f-col.fc{padding-top:0!important}footer .f-col.fc:not(.op){padding-bottom:0!important}footer .f-col.fc h4{padding:11px 0!important;margin:0!important;line-height:1.3}}
+@media(max-width:960px){.menu.open .mm .mm-row .mm-go{flex:none;margin-left:auto}.menu.open .mm{padding-bottom:84px}}
