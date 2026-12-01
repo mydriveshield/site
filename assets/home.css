@@ -984,3 +984,7 @@ html.fb-in #hubspot-messages-iframe-container{transform:translateY(calc(-1 * var
 html.fb-in .mdsc-btn{transform:translateY(calc(-1 * var(--chat-lift,64px)));transition:transform .2s}
 html:has(.menu.open) .mdsc-btn{display:none!important}
 @media(max-width:640px){footer{padding-bottom:16px!important}footer .f-bottom{font-size:12px!important}}
+
+/* Copyright at the end of the legal paragraph, small gap before the links (01/12/2026) */
+.f-bottom{justify-content:flex-start!important;padding-top:14px!important}
+@media(max-width:640px){footer .f-bottom{padding-top:12px!important}}
