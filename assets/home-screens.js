@@ -125,10 +125,10 @@
       { k:'level', q:()=> levelCount() === 1 ? 'Your cover, and for how long?' : 'How much cover, and for how long?', hint:()=> levelHint(), hintHtml:true, els:()=>[$('absolute-duration'), $('totalcover-duration'), $('ev-duration'), $('endurance-duration'), $('endurance-enquiry')] }
     ],
     3: [
-      { k:'roadside', q:()=> isRs() ? 'Choose your roadside plan' : 'Add roadside assistance?', hint:'24-hour breakdown help. It starts two working days after you pay.', els:()=>[quote.querySelector('#step-3 .roadside-grid'), $('rs-duration')] }
+      { k:'roadside', q:()=> isRs() ? 'Choose your roadside plan' : 'Add roadside assistance?', hint:'24-hour breakdown help. It starts two working days after you pay.', els:()=>[quote.querySelector('#step-3 .roadside-grid'), $('rs-duration'), quote.querySelector('#step-3 .save-quote')] }
     ],
     4: [
-      { k:'you', q:'Who is the cover for?', els:()=>[grp('c-first'), grp('c-last'), grp('c-email'), grp('c-phone')],
+      { k:'you', q:'Who is the cover for?', els:()=>[grp('c-first'), grp('c-last'), grp('c-email'), grp('c-phone'), quote.querySelector('#step-4 .sq-note')],
         ok:()=> need('c-first','Please type your first name.') && need('c-last','Please type your last name.') && (/^\S+@\S+\.\S+$/.test(val('c-email')) || need('__','Please type your email address.')) && need('c-phone','Please type your phone number.') },
       { k:'addr', q:'Where is the vehicle kept?', els:()=>[grp('c-street'), grp('c-company'), grp('c-suburb'), grp('c-postcode'), grp('c-state')],
         ok:()=> streetOk() && need('c-suburb','Please type the suburb.') && (/^\d{4}$/.test(val('c-postcode')) || need('__','Please type a 4-digit postcode.')) && need('c-state','Please choose the state.') },

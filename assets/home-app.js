@@ -3,7 +3,8 @@ const CONFIG = {
   N8N_CREATE_INTENT: 'https://layden.app.n8n.cloud/webhook/driveshield-create-intent',
   N8N_PARTNER_LEAD:  'https://layden.app.n8n.cloud/webhook/driveshield-partner-lead',
   N8N_UPLOAD:        'https://layden.app.n8n.cloud/webhook/driveshield-upload',
-  N8N_STAFF:         'https://layden.app.n8n.cloud/webhook/driveshield-staff'
+  N8N_STAFF:         'https://layden.app.n8n.cloud/webhook/driveshield-staff',
+  N8N_SAVE_QUOTE:    'https://layden.app.n8n.cloud/webhook/driveshield-save-quote'
 };
 
 // === PRICING DATA ===
@@ -1053,47 +1054,79 @@ function signupPayload(){
 }
 
 // === STRIPE INIT ===
-async function initStripe(){
-  if(paymentElement) return; // already initialised
-  const {base,awd,rs,total} = calcTotal();
-  const amountCents = Math.round(total * 100);
-
-  // Call n8n to create PaymentIntent
-  let clientSecret;
-  try {
-    const res = await fetch(CONFIG.N8N_CREATE_INTENT, {
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body: JSON.stringify({
-        amount: amountCents,
-        customerName: document.getElementById('c-first').value+' '+document.getElementById('c-last').value,
-        email: document.getElementById('c-email').value,
-        phone: document.getElementById('c-phone').value,
-        product: productLabel(),
-        ...vehiclePayload(),
-        quoteRef: (window.mdsPayLink && window.mdsPayLink.ref) || ''
-      })
-    });
-    const data = await res.json();
-    clientSecret = data.clientSecret;
-  } catch(e){
-    // Fallback for development — show element without real intent
-    console.warn('n8n not reachable, using test mode');
-    clientSecret = null;
-  }
-
+// The payment form loads without creating anything in Stripe. The Stripe payment record is created
+// only when the customer presses Pay (submitPayment), so people who look at the price and leave
+// no longer show up as "incomplete" payments.
+function initStripe(){
+  const amountCents = Math.round(calcTotal().total * 100);
+  if(paymentElement){ try{ elements.update({ amount: amountCents }); }catch(e){} return; }
   stripe = Stripe(CONFIG.STRIPE_PK);
-  if(clientSecret){
-    elements = stripe.elements({clientSecret});
-  } else {
-    elements = stripe.elements({mode:'payment', amount: amountCents, currency:'aud'});
-  }
+  elements = stripe.elements({ mode:'payment', amount: amountCents, currency:'aud' });
   paymentElement = elements.create('payment', {
     layout: 'tabs',
     wallets: { googlePay: 'auto', applePay: 'auto' }
   });
   paymentElement.mount('#payment-element');
 }
+
+// === SAVE THIS QUOTE / UNFINISHED CHECKOUT ===
+// Price is shown first with no details needed. Customers can ask for the quote by email, and if they
+// start checkout and leave, the details they typed are kept so we can follow up (unless they opt out).
+function quoteLeadPayload(extra){
+  const t = calcTotal();
+  return Object.assign({ product: productLabel(), total: t.total, page: location.pathname,
+    ...vehiclePayload(), at: new Date().toISOString() }, extra);
+}
+function postQuoteLead(body){
+  return fetch(CONFIG.N8N_SAVE_QUOTE, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body) });
+}
+function toggleSaveQuote(){
+  const w = document.getElementById('sq-wrap'); if(!w) return;
+  const open = w.style.display === 'none';
+  w.style.display = open ? 'block' : 'none';
+  if(open){ const f = document.getElementById('sq-first'); if(f) f.focus(); if(window.mdsTrack) window.mdsTrack('save_quote_open', { value: calcTotal().total, currency:'AUD', product: productLabel() }); }
+}
+async function submitSaveQuote(){
+  const v = id => (document.getElementById(id).value||'').trim();
+  const msg = document.getElementById('sq-msg'), btn = document.getElementById('sq-btn');
+  const first = v('sq-first'), email = v('sq-email'), phone = v('sq-phone').replace(/[^\d+]/g,'');
+  msg.className = 'sq-msg';
+  if(v('sq-hp')) return;
+  if(first.length < 2){ msg.textContent = 'Please enter your first name.'; return; }
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ msg.textContent = 'Please enter a valid email address.'; return; }
+  if(phone && !/^(\+?61|0)4\d{8}$/.test(phone)){ msg.textContent = 'Please check the mobile number (for example 0412 345 678), or leave it blank.'; return; }
+  if(!document.getElementById('sq-ok').checked){ msg.textContent = 'Please tick the box so we are allowed to email you this quote.'; return; }
+  btn.disabled = true; btn.textContent = 'Sending…';
+  try{
+    const r = await postQuoteLead(quoteLeadPayload({ action:'save', first, email, phone, contactOk:true }));
+    const d = await r.json().catch(()=>({}));
+    if(!r.ok || d.ok === false) throw new Error('save failed');
+    msg.className = 'sq-msg ok';
+    msg.textContent = 'Sent. Check your inbox for your quote' + (d.ref ? ' (reference ' + d.ref + ')' : '') + '. You can come back and buy it any time, or call us on 0485 007 300.';
+    btn.textContent = 'Sent ✓';
+    ['c-first','c-email','c-phone'].forEach((id,i)=>{ const el=document.getElementById(id); const val=[first,email,v('sq-phone')][i]; if(el && !el.value && val) el.value = val; });
+    if(window.mdsTrack) window.mdsTrack('save_quote', { value: calcTotal().total, currency:'AUD', product: productLabel() });
+  }catch(e){
+    btn.disabled = false; btn.textContent = 'Email me this quote';
+    msg.textContent = 'Sorry, that did not send. Please try again or call 0485 007 300.';
+  }
+}
+let lastCheckoutLead = '';
+function captureCheckoutLead(){
+  if(window.mdsPayLink) return; // staff pay links are already on file
+  const v = id => ((document.getElementById(id)||{}).value||'').trim();
+  const optOut = !!(document.getElementById('c-nofollow') && document.getElementById('c-nofollow').checked);
+  const first = v('c-first'), last = v('c-last'), email = v('c-email'), phone = v('c-phone').replace(/[^\d+]/g,'');
+  const okEmail = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email), okPhone = /^(\+?61|0)4\d{8}$/.test(phone);
+  if(!first || !(okEmail || okPhone)) return;
+  const sig = [first,last,okEmail?email:'',okPhone?phone:'',optOut,calcTotal().total,productLabel()].join('|');
+  if(sig === lastCheckoutLead) return;
+  lastCheckoutLead = sig;
+  postQuoteLead(quoteLeadPayload({ action:'checkout', first, last, email: okEmail?email:'', phone: okPhone?phone:'', contactOk: !optOut })).catch(()=>{});
+}
+document.addEventListener('change', e=>{
+  if(e.target && ['c-first','c-last','c-email','c-phone','c-nofollow'].includes(e.target.id)) captureCheckoutLead();
+});
 
 // === PAYMENT SUBMIT ===
 async function submitPayment(){
@@ -1125,11 +1158,12 @@ async function submitPayment(){
   document.getElementById('pay-btn-text').innerHTML = '<span class="spinner"></span> Processing…';
   if(window.mdsTrack) window.mdsTrack('checkout_details', { value: calcTotal().total, currency:'AUD', product: productLabel() });
 
-  const {error} = await elements.submit();
-  if(error){ showError(error.message); return; }
-
   const {base,awd,rs,total} = calcTotal();
   const amountCents = Math.round(total*100);
+  try{ elements.update({ amount: amountCents }); }catch(e){}
+
+  const {error} = await elements.submit();
+  if(error){ showError(error.message); return; }
 
   let uploads = {};
   try{

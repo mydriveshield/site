@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/home.css?v=20261202c">
+<link rel="stylesheet" href="/assets/home.css?v=20261202d">
 <!-- Google tag (gtag.js): GA4 + Google Ads. Single loader, placed in <head> on every page. -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-HZMK5CPS6Z"></script>
 <script>
@@ -534,6 +534,20 @@ document.addEventListener('click', function(ev){
           <h4>Price Summary</h4>
           <div id="ps3-lines"></div>
         </div>
+        <div class="save-quote">
+          <button type="button" class="sq-toggle" onclick="toggleSaveQuote()" aria-controls="sq-wrap">Not ready to buy? Email me this quote</button>
+          <div id="sq-wrap" style="display:none">
+            <div class="form-row form-row-3">
+              <div class="form-group"><label for="sq-first">First name *</label><input type="text" id="sq-first" autocomplete="given-name" maxlength="40"></div>
+              <div class="form-group"><label for="sq-email">Email *</label><input type="email" id="sq-email" autocomplete="email" maxlength="80"></div>
+              <div class="form-group"><label for="sq-phone">Mobile <span style="font-weight:400;color:var(--gray-500)">(optional)</span></label><input type="tel" id="sq-phone" autocomplete="tel" maxlength="16"></div>
+            </div>
+            <input type="text" id="sq-hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+            <label class="sq-tick"><input type="checkbox" id="sq-ok"> Email me this quote. MyDriveShield may also contact me about it by email, SMS or phone. I can opt out at any time.</label>
+            <button type="button" class="btn btn-outline" id="sq-btn" onclick="submitSaveQuote()">Email me this quote</button>
+            <p id="sq-msg" class="sq-msg" role="status" aria-live="polite"></p>
+          </div>
+        </div>
         <div class="wizard-nav">
           <button class="step-back" onclick="goStep(2)">← Back</button>
           <button class="btn btn-primary" onclick="goStep(4)">Next: Your Details →</button>
@@ -565,6 +579,7 @@ document.addEventListener('click', function(ev){
             <input type="tel" id="c-phone" placeholder="04XX XXX XXX">
           </div>
         </div>
+        <p class="sq-note">If you don’t finish checkout, we may contact you once about this quote. <label><input type="checkbox" id="c-nofollow"> Please don’t contact me</label></p>
         <div class="form-row">
           <div class="form-group">
             <label for="c-street">Street address (number and street name) *</label>
@@ -973,7 +988,7 @@ document.addEventListener('click', function(ev){
 <script>(function(){var f=document.querySelector('footer .f-legal');if(!f)return;var d=document.documentElement,r=0;function u(){r=0;var t=f.getBoundingClientRect().top;var on=t<innerHeight;d.classList.toggle('fb-in',on);if(on)d.style.setProperty('--chat-lift',Math.max(64,Math.round(innerHeight-t+8))+'px');var ft=document.querySelector('footer .f-top');d.classList.toggle('fb-hide',on&&!!ft&&(t-ft.getBoundingClientRect().bottom)<72);}addEventListener('scroll',function(){if(!r){r=1;requestAnimationFrame(u);}},{passive:true});addEventListener('resize',u);u();})();</script>
 </footer>
 
-<script src="/assets/home-app.js?v=20261202t"></script>
+<script src="/assets/home-app.js?v=20261202u"></script>
 <script>
   const hdr=document.getElementById('hdr');
   addEventListener('scroll',()=>hdr.classList.toggle('scrolled',scrollY>10));
@@ -1031,7 +1046,7 @@ document.addEventListener('click', function(ev){
   });
 })();
 </script>
-<script src="/assets/home-screens.js?v=20261202b"></script>
+<script src="/assets/home-screens.js?v=20261202c"></script>
 <!-- Start of HubSpot Embed Code -->
 <script>window.hsConversationsSettings={loadImmediately:false};</script>
 <script src="/assets/chat.js?v=20261028" defer></script>
