@@ -302,7 +302,8 @@ const normModel = s => String(s||'').toLowerCase().replace(/[^a-z0-9#]+/g,' ').t
 function modelListed(make, model){
   const list = MODELS[make]; const t = normModel(model);
   if(!list || !t) return true;
-  return list.some(m => { const n = normModel(m); return t === n || t.startsWith(n + ' '); });
+  const ct = t.replace(/ /g,'');
+  return list.some(m => { const n = normModel(m); const cn = n.replace(/ /g,''); return t === n || t.startsWith(n + ' ') || ct === cn || (/\d/.test(cn) && ct.startsWith(cn)); });
 }
 function fillModelList(){
   const dl = document.getElementById('v-model-list'); if(!dl) return;
@@ -528,8 +529,10 @@ function mmItems(){
   const q = normModel(document.getElementById('v-model').value);
   // Full list when empty or when the box still holds the model just picked, so reopening shows every model.
   if(!q || q===normModel(window._mmPicked)) return {make, items:list, all:true};
-  const starts = list.filter(m => normModel(m).startsWith(q));
-  const has = list.filter(m => !normModel(m).startsWith(q) && normModel(m).includes(q));
+  // Spaces are ignored, so "C250" finds "C 250" and "gle350" finds "GLE 350d".
+  const cq = q.replace(/ /g,''), cm = m => normModel(m).replace(/ /g,'');
+  const starts = list.filter(m => cm(m).startsWith(cq));
+  const has = list.filter(m => !cm(m).startsWith(cq) && cm(m).includes(cq));
   return {make, items:starts.concat(has), all:false};
 }
 function mmRender(){
@@ -843,7 +846,7 @@ function goStep(n){
   // Validate step 1
   if(n>1 && !validateStep1()) return;
   // Refresh level eligibility from vehicle details
-  if(n===2){ syncHevProducts(); updateLevelAvail(true); updateEndAvail(true); updateTcAvail(true); updateEvAvail(true); refreshProductChoice(); if(state.product==='absolute'||state.product==='endurance'||state.product==='totalcover'||state.product==='ev') selectProduct(state.product); }
+  if(n===2){ const fwd = n > curStep; syncHevProducts(); updateLevelAvail(fwd); updateEndAvail(fwd); updateTcAvail(fwd); updateEvAvail(fwd); refreshProductChoice(); if(state.product==='absolute'||state.product==='endurance'||state.product==='totalcover'||state.product==='ev') selectProduct(state.product); }
   // Init Stripe when hitting step 4
   if(n===3) applyRoadsideOnlyUI();
   if(n===4 && state.product==='roadside' && state.roadside==='none') selectRoadside('star3');

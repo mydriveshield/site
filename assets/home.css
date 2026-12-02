@@ -1026,3 +1026,58 @@ footer .f-legal{border-top:1px solid rgba(255,255,255,.12);padding-top:16px!impo
 .f-claim a{white-space:nowrap}
 .product-sel .ps-svc{margin-top:6px;font-size:12.5px;color:var(--gray-600)}
 .q-plain{margin:-4px 0 8px;font-size:13px;color:var(--gray-600)}
+
+/* ===== Quote flow fixes (02/12/2026): make search, year entry, level screen, resume prompt ===== */
+html.screens #v-make,html.screens #v-year{display:none!important}
+#mk-pick,#yr-pick{display:none}
+html.screens #mk-pick,html.screens #yr-pick{display:block}
+#mk-q,#yr-q{width:100%;font-size:19px;padding:15px 14px;min-height:58px;border:2px solid var(--gray-200);border-radius:var(--r-sm);background:#fff;box-sizing:border-box}
+#mk-q:focus,#yr-q:focus{outline:none;border-color:var(--navy)}
+#mk-list{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.mk-head,.mk-none{grid-column:1/-1;font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.02em}
+.mk-none{font-weight:600;font-size:14.5px;padding:8px 2px}
+.mk-opt,.yr-opt{padding:14px 10px;border:2px solid var(--gray-200);border-radius:var(--r-sm);background:#fff;font-size:17px;font-weight:700;color:var(--navy);text-align:center;cursor:pointer}
+.mk-opt.on,.yr-opt.on{border-color:var(--navy);background:#F0F5FF}
+#yr-list{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.yr-opt{padding:14px 4px}
+/* level slider: bigger, with tappable stops */
+.lvs input[type=range]{-webkit-appearance:none;appearance:none;height:40px;background:transparent;margin:14px 0 4px;--p:0%}
+.lvs input[type=range]::-webkit-slider-runnable-track{height:14px;border-radius:7px;background:linear-gradient(to right,var(--orange) var(--p),#E5E7EB var(--p))}
+.lvs input[type=range]::-moz-range-track{height:14px;border-radius:7px;background:#E5E7EB}
+.lvs input[type=range]::-moz-range-progress{height:14px;border-radius:7px;background:var(--orange)}
+.lvs input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:40px;height:40px;margin-top:-13px;border-radius:50%;background:#fff;border:6px solid var(--orange);box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.lvs input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:#fff;border:6px solid var(--orange);box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.lvs:not(.used) input[type=range]::-webkit-slider-thumb{animation:lvsPulse 1.6s ease-out infinite}
+@keyframes lvsPulse{0%{box-shadow:0 2px 8px rgba(0,0,0,.25),0 0 0 0 rgba(232,119,34,.55)}100%{box-shadow:0 2px 8px rgba(0,0,0,.25),0 0 0 16px rgba(232,119,34,0)}}
+@media (prefers-reduced-motion:reduce){.lvs:not(.used) input[type=range]::-webkit-slider-thumb{animation:none}}
+.lvs-stops{display:flex;gap:8px;margin-top:6px}
+.lvs-stop{flex:1;padding:8px 4px;border:2px solid var(--gray-200);border-radius:var(--r-sm);background:#fff;cursor:pointer;line-height:1.2;color:var(--muted)}
+.lvs-stop span{display:block;font-size:12px;font-weight:700}
+.lvs-stop b{display:block;font-size:16px;color:var(--navy)}
+.lvs-stop.on{border-color:var(--orange);background:#FFF4EA}
+.lvs-ends{margin-top:8px}
+.lvs-count:empty{display:none}
+.lvs-count{margin-top:6px}
+/* level screen has to fit one phone screen: title, card, years and price with no scrolling */
+body[data-screen=level] #app-head{padding:10px 0 8px}
+body[data-screen=level] #app-q{font-size:22px}
+body[data-screen=level] #app-hint{font-size:13.5px;line-height:1.35;margin-top:4px}
+body[data-screen=level] .lvs{padding:12px 14px 10px;margin:0 0 12px}
+body[data-screen=level] .lvs-limit{font-size:26px}
+body[data-screen=level] .lvs-sub{font-size:13px;margin-top:2px}
+body[data-screen=level] #quote .wizard-wrap{padding-bottom:10px}
+html.screens #quote [id$="-duration"] #dur-label{display:none}
+/* resume prompt */
+#app-resume{position:absolute;inset:0;z-index:5;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;padding:20px}
+#app-resume[hidden]{display:none}
+.rs-card{background:#fff;border-radius:18px;padding:22px 20px;width:100%;max-width:420px;text-align:center}
+.rs-card h3{margin:0 0 6px;font-size:21px;color:var(--navy)}
+.rs-card p{margin:0 0 16px;color:var(--muted)}
+.rs-card .btn{display:flex;width:100%;justify-content:center;margin-top:10px}
+body[data-screen=level] #quote [id$="-duration"]>label:first-child{display:none!important}
+body[data-screen=level] .lvs-name,body[data-screen=level] .lvs-ends{display:none}
+body[data-screen=level] .lvs-limit{margin-top:0}
+body[data-screen=level] .lvs input[type=range]{margin:8px 0 2px}
+body[data-screen=level] .lvs-stops{margin-top:2px}
+body[data-screen=level] .lvs-count{margin-top:4px}
+.yr-opt[data-y=old]{grid-column:span 2;font-size:15px}
