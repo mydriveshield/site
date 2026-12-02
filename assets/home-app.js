@@ -331,11 +331,11 @@ let stripe = null, elements = null, paymentElement = null;
 (function(){
   const sel = document.getElementById('v-year');
   const cur = new Date().getFullYear();
-  for(let y = cur; y >= cur-25; y--){
+  // Any year from now back to 1950. Endurance Option 1 has no age or kilometre limit, so older cars can be bought online.
+  for(let y = cur; y >= 1950; y--){
     const o = document.createElement('option');
     o.value = y; o.text = y; sel.appendChild(o);
   }
-  const old = document.createElement('option'); old.value = 'old'; old.text = (cur-26)+' or older'; sel.appendChild(old);
 })();
 
 // === NAV ===
@@ -895,7 +895,6 @@ function validateStep1(){
   if(!fuelChosen() && state.product!=='roadside') errs.push(['fuel-opts','Please choose what your car runs on.']);
   if(!state.driveSet && state.product!=='roadside') errs.push(['drv-opts','Please choose 2WD or 4WD/AWD.']);
   if(errs.length){ errs.forEach(([id,m])=>fieldError(id,m)); document.getElementById(errs[0][0]).focus(); return false; }
-  if(year==='old'){ fieldError('v-year','Cars made in 2000 or earlier can only be covered by Endurance Option 1, which we arrange with you by phone. <a href="#quote" onclick="showCallback(\'endurance\');return false">Request a callback</a> or call 0485 007 300.', true); document.getElementById('v-year').focus(); return false; }
   state.year = year; state.odo = String(parseInt(odo,10)); state.model = model; checkModelListed();
   recalcCategory();
   return true;
@@ -1642,6 +1641,8 @@ updatePrices();
     var tgt=e.target;if(tgt.closest&&tgt.closest('.mdsc-panel,.menu.open,#quote'))return;
     var T=tops(),i=cur(T),y=scrollY,vh=innerHeight-H(),max=document.documentElement.scrollHeight-innerHeight;
     if(i>=secs.length)return;
+    // Already in the footer (the last screen) and heading down: let the page scroll normally. Snapping back to the footer's top made the page bounce at the bottom.
+    if(e.deltaY>0&&i===secs.length-1)return;
     var secH=(i<T.length-1?T[i+1]:max+vh)-T[i];
     // A section taller than the screen (e.g. answers opened): scroll normally inside it until its edge
     if(secH>vh+8){var down=e.deltaY>0;if((down&&y+vh<T[i]+secH-4)||(!down&&y>T[i]+4))return;}

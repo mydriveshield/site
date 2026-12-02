@@ -12,7 +12,7 @@
 
   // Chrome: top bar, question heading, bottom bar
   const top = document.createElement('div'); top.id = 'app-top';
-  top.innerHTML = '<button type="button" id="app-back" aria-label="Back">&lsaquo;</button><div class="app-prog" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100"><i id="app-prog-i"></i></div><button type="button" id="app-help" aria-label="Ask a question">?</button><button type="button" id="app-x" aria-label="Close and return to the home page">&times;</button>';
+  top.innerHTML = '<div class="app-bk"><button type="button" id="app-back" aria-label="Back">&lsaquo;</button><span>Back</span></div><div class="app-pg"><div class="app-prog" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100"><i id="app-prog-i"></i></div><span id="app-steps"></span></div><button type="button" id="app-help" aria-label="Ask a question">?</button><button type="button" id="app-x" aria-label="Close and return to the home page">&times;</button>';
   quote.insertBefore(top, quote.firstChild);
   const head = document.createElement('div'); head.id = 'app-head';
   head.innerHTML = '<h2 id="app-q" tabindex="-1"></h2><p id="app-hint"></p>';
@@ -84,16 +84,15 @@
   // ---- Year: tap a year or type it ----
   const yr = document.createElement('div'); yr.id = 'yr-pick';
   const thisYear = new Date().getFullYear();
-  let chips = ''; for(let y = thisYear; y > thisYear - 10; y--) chips += '<button type="button" class="yr-opt" data-y="' + y + '">' + y + '</button>';
-  chips += '<button type="button" class="yr-opt" data-y="old">' + (thisYear - 26) + ' or older</button>';
-  yr.innerHTML = '<input type="text" id="yr-q" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="Type the year, e.g. 2016" autocomplete="off" aria-label="Year of manufacture"><div id="yr-list">' + chips + '</div>';
+  let chips = ''; for(let y = thisYear; y > thisYear - 12; y--) chips += '<button type="button" class="yr-opt" data-y="' + y + '">' + y + '</button>';
+  yr.innerHTML = '<input type="text" id="yr-q" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="Older car? Type the year, e.g. 1998" autocomplete="off" aria-label="Year of manufacture"><div id="yr-list">' + chips + '</div>';
   $('v-year').insertAdjacentElement('afterend', yr);
   function yrMark(){ const v = $('v-year').value; yr.querySelectorAll('.yr-opt').forEach(b => b.classList.toggle('on', b.dataset.y === v)); }
   function yrSet(v){ $('v-year').value = v; $('v-year').dispatchEvent(new Event('change', { bubbles:true })); yrMark(); }
-  yr.querySelector('#yr-list').addEventListener('click', e => { const b = e.target.closest('.yr-opt'); if(!b) return; $('yr-q').value = b.dataset.y === 'old' ? '' : b.dataset.y; yrSet(b.dataset.y); });
+  yr.querySelector('#yr-list').addEventListener('click', e => { const b = e.target.closest('.yr-opt'); if(!b) return; $('yr-q').value = b.dataset.y; yrSet(b.dataset.y); });
   $('yr-q').addEventListener('input', () => {
     const v = $('yr-q').value.replace(/\D/g,'').slice(0,4); $('yr-q').value = v;
-    if(v.length === 4){ const y = +v; if(y > thisYear) { $('v-year').value = ''; yrMark(); say('That year is in the future. Please check it.'); return; } say(''); const ok = y >= thisYear - 25; $('v-year').value = ok ? String(y) : 'old'; recalcCategory(); yrMark(); }
+    if(v.length === 4){ const y = +v; if(y > thisYear) { $('v-year').value = ''; yrMark(); say('That year is in the future. Please check it.'); return; } if(y < 1950){ $('v-year').value = ''; yrMark(); say('Please check the year. For cars made before 1950, call 0485 007 300.'); return; } say(''); $('v-year').value = String(y); recalcCategory(); yrMark(); }
     else { $('v-year').value = ''; yrMark(); }
   });
   $('yr-q').addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); e.stopPropagation(); next(); } });
@@ -109,14 +108,14 @@
     const lock = g ? [...g.querySelectorAll('.lv-btn.disabled')].length : 0;
     const b = g && [...g.querySelectorAll('.lv-btn')].find(x => !x.classList.contains('disabled') && x.style.display !== 'none');
     const lim = b && b.querySelector('.lv-limit') ? b.querySelector('.lv-limit').textContent.replace('/claim',' per claim').trim() : '';
-    return 'Because of your car\'s age and kilometres, one level of cover is available' + (lim ? ' (' + lim + ')' : '') + '. Choose how long you want it for.' + (lock ? ' <a href="#" id="app-higher">Ask us about a higher limit</a>' : '');
+    return 'Because of your car\'s age and kilometres, one level of cover is available' + (lim && lim.indexOf('/') < 0 ? ' (' + lim + ')' : '') + '. Choose how long you want it for.' + (lock ? ' <a href="#" id="app-higher">Ask us about a higher limit</a>' : '');
   }
 
   const SUBS = {
     1: [
       { k:'make',  q:'What make is it?', hint:'Start typing the brand, or tap it below.', els:()=>[grp('v-make')], ok:()=>makeOk() },
       { k:'model', q:'What model is it?', hint:'For example Corolla, Ranger or CX-5.', els:()=>[grp('v-model')], ok:()=> val('v-model').length>=2 || need('__','Please type the model.') },
-      { k:'year',  q:'What year was it made?', hint:'Tap a year, or type it. It is on your registration papers.', els:()=>[grp('v-year')], ok:()=>yearOk() },
+      { k:'year',  q:'What year was it made?', hint:'Tap a year, or type it for an older car. It is on your registration papers.', els:()=>[grp('v-year')], ok:()=>yearOk() },
       { k:'odo',   q:'How many kilometres has it done?', hint:'The number on the dashboard. Close enough is fine for a price.', els:()=>[grp('v-odo')], ok:()=> (val('v-odo')!=='' && parseInt(val('v-odo'),10)>=0) || need('__','Please type the kilometres.') },
       { k:'fuel',  q:'What does it run on?', els:()=>[grp('fuel-opts')], skip:isRs, ok:()=> fuelChosen() || need('__','Please choose one.') },
       { k:'drive', q:'Is it 2WD or 4WD?', hint:'4WD and AWD cost $110 more.', els:()=>[$('drive-group')], skip:isRs, ok:()=> state.driveSet || need('__','Please choose one.') }
@@ -217,7 +216,7 @@
       $('app-q').textContent = txt(s.q);
       if(s.hintHtml) $('app-hint').innerHTML = txt(s.hint); else $('app-hint').textContent = txt(s.hint);
       if(s.k === 'make'){ $('mk-q').value = $('v-make').value ? pretty($('v-make').value) : $('mk-q').value; mkRender(); }
-      if(s.k === 'year'){ const v = $('v-year').value; if(v && v !== 'old') $('yr-q').value = v; yrMark(); }
+      if(s.k === 'year'){ const v = $('v-year').value; if(v) $('yr-q').value = v; yrMark(); }
     } else {
       const lab = (typeof CAT_LABELS!=='undefined' && CAT_LABELS[callbackSource]) || '';
       $('app-q').textContent = lab ? lab.replace(' Warranty',' warranty') + ' quote' : 'We will call you';
@@ -227,6 +226,7 @@
     let done = 0, all = 0;
     [1,2,3,4].forEach(n => { if(n === 2 && isRs()) return; const c = SUBS[n].filter(x => !x.skip || !x.skip()).length; all += c; if(n < curStep) done += c; else if(n === curStep) done += pos; });
     const pct = cb ? 100 : Math.round(100 * (done + 1) / Math.max(1, all));
+    $('app-steps').textContent = cb ? '' : 'Question ' + Math.min(done + 1, all) + ' of ' + all;
     $('app-prog-i').style.width = pct + '%'; top.querySelector('.app-prog').setAttribute('aria-valuenow', pct);
     $('app-next').style.display = (cb || s.k === 'pay') ? 'none' : '';
     $('app-next').textContent = (curStep === 3 || (curStep === 2 && s.k === 'level')) ? 'Continue' : 'Next';
@@ -270,7 +270,7 @@
   const hasProgress = () => !!(val('v-make') || curStep > 1);
   function showResume(){
     const r = $('app-resume'); if(!r) return;
-    const bits = [val('v-year'), val('v-make') && pretty(val('v-make')), val('v-model')].filter(x => x && x !== 'old').join(' ');
+    const bits = [val('v-year'), val('v-make') && pretty(val('v-make')), val('v-model')].filter(Boolean).join(' ');
     r.querySelector('.rs-car').textContent = bits ? 'Your ' + bits + ' quote is saved.' : 'Your quote is saved.';
     r.hidden = false; r.querySelector('#rs-go').focus({preventScroll:true});
   }

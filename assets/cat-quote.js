@@ -126,11 +126,18 @@ R.year = function(){
     c.addEventListener('click', function(){ S.year = y; afterYear(); });
     g.appendChild(c);
   })(y);
-  var old = document.createElement('button'); old.type = 'button'; old.className = 'cq-chip'; old.textContent = (NOW - 21) + ' or older';
-  old.style.gridColumn = 'span 2';
-  old.addEventListener('click', function(){ S.year = NOW - 21; afterYear(); });
-  g.appendChild(old);
   body.appendChild(g);
+  h('<p class="cq-help" style="margin-top:14px">Older than ' + (NOW - 20) + '? Type the exact year.</p>' +
+    '<input class="cq-in" id="cq-yr" type="text" inputmode="numeric" maxlength="4" placeholder="e.g. 1998" value="' + (S.year !== null && S.year < NOW - 20 ? S.year : '') + '">' +
+    '<div class="cq-err"></div><button class="cq-next" id="cq-yr-go">Continue →</button>');
+  var yin = document.getElementById('cq-yr');
+  function yrGo(){
+    var v = parseInt(yin.value, 10);
+    if(isNaN(v) || String(yin.value).length !== 4 || v < 1950 || v > NOW){ err('Please type a four-digit year between 1950 and ' + NOW + '.'); return; }
+    S.year = v; afterYear();
+  }
+  document.getElementById('cq-yr-go').addEventListener('click', yrGo);
+  yin.addEventListener('keydown', function(e){ if(e.key === 'Enter') yrGo(); });
 };
 function afterYear(){ go(D.km ? 'km' : 'level'); }
 
