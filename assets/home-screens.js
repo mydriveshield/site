@@ -42,18 +42,88 @@
   function signupOk(n){ const m = validateSignup(); if(m && signupScreen(m) <= n){ say(m); return false; } return true; }
   const wsale = () => typeof isWarrantySale!=='function' || isWarrantySale();
 
+  // ---- Make: type to search, or tap (replaces the 75-item drop-down) ----
+  const MAKE_TOP = ['TOYOTA','MAZDA','HYUNDAI','KIA','FORD','MITSUBISHI','NISSAN','SUBARU','VOLKSWAGEN','HONDA','MERCEDES-BENZ','BMW','AUDI','ISUZU','SUZUKI','HOLDEN'];
+  const MAKE_ALIAS = { vw:'VOLKSWAGEN', merc:'MERCEDES-BENZ', mercedes:'MERCEDES-BENZ', benz:'MERCEDES-BENZ', chevy:'CHEVROLET', landrover:'LAND ROVER', rangerover:'LAND ROVER', mini:'MINI', ssangyong:'SSANGYONG', greatwall:'GREAT WALL' };
+  const makeNames = () => [...$('v-make').options].map(o => o.value).filter(Boolean);
+  const pretty = m => m.length <= 3 ? m : m.toLowerCase().replace(/(^|[ -])([a-z])/g, (x,a,b) => a + b.toUpperCase());
+  const compact = t => String(t||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+  const mk = document.createElement('div'); mk.id = 'mk-pick';
+  mk.innerHTML = '<input type="text" id="mk-q" placeholder="Type the make, e.g. Toyota" autocomplete="off" autocapitalize="words" enterkeyhint="go" aria-label="Vehicle make"><div id="mk-list" role="listbox" aria-label="Makes"></div>';
+  $('v-make').insertAdjacentElement('afterend', mk);
+  function mkMatches(){
+    const q = compact($('mk-q').value), all = makeNames();
+    if(!q) return { items: MAKE_TOP.filter(m => all.includes(m)), top:true };
+    const alias = MAKE_ALIAS[q];
+    const starts = all.filter(m => compact(m).startsWith(q)), has = all.filter(m => !compact(m).startsWith(q) && compact(m).includes(q));
+    let items = starts.concat(has);
+    if(alias && all.includes(alias)) items = [alias].concat(items.filter(m => m !== alias));
+    return { items, top:false };
+  }
+  function mkRender(){
+    const { items, top } = mkMatches(), cur = $('v-make').value;
+    $('mk-list').innerHTML = (top ? '<div class="mk-head">Popular makes (or type yours above)</div>' : '') +
+      (items.length ? items.map(m => '<button type="button" class="mk-opt' + (m === cur ? ' on' : '') + '" role="option" data-v="' + m + '">' + pretty(m) + '</button>').join('')
+        : '<div class="mk-none">No match. Check the spelling, or call 0485 007 300 and we will help.</div>');
+  }
+  function mkPick(m){
+    const sel = $('v-make'); sel.value = m; $('mk-q').value = pretty(m);
+    sel.dispatchEvent(new Event('change', { bubbles:true }));
+    mkRender();
+  }
+  $('mk-q').addEventListener('input', () => { $('v-make').value = ''; mkRender(); });
+  $('mk-q').addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); e.stopPropagation(); const { items } = mkMatches(); if(items.length && !$('v-make').value) mkPick(items[0]); else if($('v-make').value) next(); } });
+  $('mk-list').addEventListener('click', e => { const b = e.target.closest('.mk-opt'); if(b) mkPick(b.dataset.v); });
+  function makeOk(){
+    if(val('v-make')) return true;
+    const { items } = mkMatches(); const q = compact($('mk-q').value);
+    if(q && items.length){ const exact = items.find(m => compact(m) === q) || (items.length === 1 ? items[0] : null); if(exact){ $('v-make').value = exact; $('v-make').dispatchEvent(new Event('change', { bubbles:true })); return true; } }
+    say(q ? 'Please tap the make from the list.' : 'Please type or tap the make.'); $('mk-q').focus(); return false;
+  }
+
+  // ---- Year: tap a year or type it ----
+  const yr = document.createElement('div'); yr.id = 'yr-pick';
+  const thisYear = new Date().getFullYear();
+  let chips = ''; for(let y = thisYear; y > thisYear - 10; y--) chips += '<button type="button" class="yr-opt" data-y="' + y + '">' + y + '</button>';
+  chips += '<button type="button" class="yr-opt" data-y="old">' + (thisYear - 26) + ' or older</button>';
+  yr.innerHTML = '<input type="text" id="yr-q" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="Type the year, e.g. 2016" autocomplete="off" aria-label="Year of manufacture"><div id="yr-list">' + chips + '</div>';
+  $('v-year').insertAdjacentElement('afterend', yr);
+  function yrMark(){ const v = $('v-year').value; yr.querySelectorAll('.yr-opt').forEach(b => b.classList.toggle('on', b.dataset.y === v)); }
+  function yrSet(v){ $('v-year').value = v; $('v-year').dispatchEvent(new Event('change', { bubbles:true })); yrMark(); }
+  yr.querySelector('#yr-list').addEventListener('click', e => { const b = e.target.closest('.yr-opt'); if(!b) return; $('yr-q').value = b.dataset.y === 'old' ? '' : b.dataset.y; yrSet(b.dataset.y); });
+  $('yr-q').addEventListener('input', () => {
+    const v = $('yr-q').value.replace(/\D/g,'').slice(0,4); $('yr-q').value = v;
+    if(v.length === 4){ const y = +v; if(y > thisYear) { $('v-year').value = ''; yrMark(); say('That year is in the future. Please check it.'); return; } say(''); const ok = y >= thisYear - 25; $('v-year').value = ok ? String(y) : 'old'; recalcCategory(); yrMark(); }
+    else { $('v-year').value = ''; yrMark(); }
+  });
+  $('yr-q').addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); e.stopPropagation(); next(); } });
+  function yearOk(){ if(val('v-year')) return true; say($('yr-q').value ? 'Please type all four digits of the year, for example 2016.' : 'Please tap or type the year.'); $('yr-q').focus(); return false; }
+
+  // ---- Level screen wording (one level or several) ----
+  const levelBox = () => sliders.map(x => x.box).find(b => { const blk = b.closest('[id$="-duration"]'); return blk && blk.offsetParent !== null; });
+  const levelGrid = () => { const b = levelBox(); return b ? b.parentElement.querySelector('.level-grid') : null; };
+  function levelCount(){ const g = levelGrid(); return g ? [...g.querySelectorAll('.lv-btn')].filter(b => !b.classList.contains('disabled') && b.style.display !== 'none').length : 0; }
+  function levelHint(){
+    const g = levelGrid(), n = levelCount();
+    if(n > 1) return 'Drag the dot or tap a level. Your price is at the bottom.';
+    const lock = g ? [...g.querySelectorAll('.lv-btn.disabled')].length : 0;
+    const b = g && [...g.querySelectorAll('.lv-btn')].find(x => !x.classList.contains('disabled') && x.style.display !== 'none');
+    const lim = b && b.querySelector('.lv-limit') ? b.querySelector('.lv-limit').textContent.replace('/claim',' per claim').trim() : '';
+    return 'Because of your car\'s age and kilometres, one level of cover is available' + (lim ? ' (' + lim + ')' : '') + '. Choose how long you want it for.' + (lock ? ' <a href="#" id="app-higher">Ask us about a higher limit</a>' : '');
+  }
+
   const SUBS = {
     1: [
-      { k:'make',  q:'What make is it?', hint:'The brand, for example Toyota, Ford or Mazda.', els:()=>[grp('v-make')], ok:()=>need('v-make','Please choose the make.') },
+      { k:'make',  q:'What make is it?', hint:'Start typing the brand, or tap it below.', els:()=>[grp('v-make')], ok:()=>makeOk() },
       { k:'model', q:'What model is it?', hint:'For example Corolla, Ranger or CX-5.', els:()=>[grp('v-model')], ok:()=> val('v-model').length>=2 || need('__','Please type the model.') },
-      { k:'year',  q:'What year was it made?', hint:'It is on your registration papers.', els:()=>[grp('v-year')], ok:()=>need('v-year','Please choose the year.') },
+      { k:'year',  q:'What year was it made?', hint:'Tap a year, or type it. It is on your registration papers.', els:()=>[grp('v-year')], ok:()=>yearOk() },
       { k:'odo',   q:'How many kilometres has it done?', hint:'The number on the dashboard. Close enough is fine for a price.', els:()=>[grp('v-odo')], ok:()=> (val('v-odo')!=='' && parseInt(val('v-odo'),10)>=0) || need('__','Please type the kilometres.') },
       { k:'fuel',  q:'What does it run on?', els:()=>[grp('fuel-opts')], skip:isRs, ok:()=> fuelChosen() || need('__','Please choose one.') },
       { k:'drive', q:'Is it 2WD or 4WD?', hint:'4WD and AWD cost $110 more.', els:()=>[$('drive-group')], skip:isRs, ok:()=> state.driveSet || need('__','Please choose one.') }
     ],
     2: [
       { k:'product', q:'Choose your warranty', hint:'These are the warranties your car can have. Tap one.', els:()=>[$('ps-car'), quote.querySelector('#step-2 .product-sel-grid'), $('roadside-only-note')] },
-      { k:'level', q:'How much cover, and for how long?', hint:'Slide to change the most the warranty pays for one claim. Your price is at the bottom.', els:()=>[$('absolute-duration'), $('totalcover-duration'), $('ev-duration'), $('endurance-duration'), $('endurance-enquiry')] }
+      { k:'level', q:()=> levelCount() === 1 ? 'Your cover, and for how long?' : 'How much cover, and for how long?', hint:()=> levelHint(), hintHtml:true, els:()=>[$('absolute-duration'), $('totalcover-duration'), $('ev-duration'), $('endurance-duration'), $('endurance-enquiry')] }
     ],
     3: [
       { k:'roadside', q:()=> isRs() ? 'Choose your roadside plan' : 'Add roadside assistance?', hint:'24-hour breakdown help. It starts two working days after you pay.', els:()=>[quote.querySelector('#step-3 .roadside-grid'), $('rs-duration')] }
@@ -96,23 +166,28 @@
     const block = $(id); if(!block) return; const grid = block.querySelector('.level-grid'); if(!grid) return;
     grid.classList.add('has-slider');
     const box = document.createElement('div'); box.className = 'lvs';
-    box.innerHTML = '<div class="lvs-name"></div><div class="lvs-limit"></div><div class="lvs-sub">The most the warranty pays for one claim</div><input type="range" min="0" max="0" step="1" value="0" aria-label="Cover level"><div class="lvs-ends"><span>Lower price</span><span>Higher claim limit</span></div><div class="lvs-count"></div>';
+    box.innerHTML = '<div class="lvs-name"></div><div class="lvs-limit"></div><div class="lvs-sub">The most the warranty pays for one claim</div><input type="range" min="0" max="0" step="1" value="0" aria-label="Cover level, drag to change"><div class="lvs-stops"></div><div class="lvs-ends"><span>Lower price</span><span>Higher claim limit</span></div><div class="lvs-count"></div>';
     grid.insertAdjacentElement('afterend', box);
     const range = box.querySelector('input');
     const avail = () => [...grid.querySelectorAll('.lv-btn')].filter(b => !b.classList.contains('disabled') && b.style.display !== 'none');
-    range.addEventListener('input', () => { const a = avail(); const b = a[+range.value]; if(b) b.click(); sync(); refreshBar(); });
+    range.addEventListener('input', () => { const a = avail(); const b = a[+range.value]; if(b) b.click(); box.classList.add('used'); sync(); refreshBar(); });
+    box.querySelector('.lvs-stops').addEventListener('click', e => { const st = e.target.closest('.lvs-stop'); if(!st) return; const b = avail()[+st.dataset.i]; if(b) b.click(); box.classList.add('used'); sync(); refreshBar(); });
     function sync(){
       const a = avail(); let i = a.findIndex(b => b.classList.contains('selected')); if(i < 0) i = a.length - 1;
       range.max = Math.max(0, a.length - 1); range.value = Math.max(0, i);
+      range.style.setProperty('--p', (a.length > 1 ? 100 * i / (a.length - 1) : 0) + '%');
+      const tl = c => b => { const e = b.querySelector(c); return e ? e.textContent.replace(/\s+/g,' ').trim() : ''; };
+      box.querySelector('.lvs-stops').style.display = a.length > 1 ? '' : 'none';
+      box.querySelector('.lvs-stops').innerHTML = a.map((b, k) => '<button type="button" class="lvs-stop' + (k === i ? ' on' : '') + '" data-i="' + k + '"><span>' + tl('.lv-name')(b) + '</span><b>' + tl('.lv-limit')(b).replace('/claim','') + '</b></button>').join('');
       const multi = a.length > 1; range.style.display = multi ? '' : 'none'; box.querySelector('.lvs-ends').style.display = multi ? '' : 'none';
       const b = a[i]; box.style.display = b ? '' : 'none'; if(!b) return;
       const t = c => { const e = b.querySelector(c); return e ? e.textContent.replace(/\s+/g,' ').trim() : ''; };
       box.querySelector('.lvs-name').textContent = t('.lv-name');
       box.querySelector('.lvs-limit').textContent = t('.lv-limit').replace('/claim',' per claim');
-      box.querySelector('.lvs-count').textContent = multi ? ('Choice ' + (i+1) + ' of ' + a.length + ' for this car') : 'This is the level this car qualifies for';
+      box.querySelector('.lvs-count').textContent = multi ? '' : 'This is the only level this car qualifies for';
       range.setAttribute('aria-valuetext', t('.lv-name') + ', ' + t('.lv-limit'));
     }
-    sliders.push(sync);
+    sliders.push({ sync, box });
   });
 
   let pos = 0, dir = 1;
@@ -126,7 +201,7 @@
     let show = !cbOpen() && (curStep > 2 || (curStep === 2 && (list()[pos]||{}).k === 'level') || (curStep === 3));
     let total = 0; try{ total = calcTotal().total; }catch(e){}
     price.innerHTML = (show && total > 0) ? '<b>$' + Number(total).toLocaleString('en-AU') + '</b>Total, including GST' : '';
-    sliders.forEach(f => f());
+    sliders.forEach(x => x.sync());
   }
   function render(){
     if(!isOpen()) return;
@@ -138,7 +213,11 @@
     if(!cb){
       const card = $('step-'+curStep);
       card && card.querySelectorAll('[data-sub]').forEach(e => e.classList.toggle('sub-on', e.dataset.sub === s.k));
-      $('app-q').textContent = txt(s.q); $('app-hint').textContent = txt(s.hint);
+      document.body.dataset.screen = s.k;
+      $('app-q').textContent = txt(s.q);
+      if(s.hintHtml) $('app-hint').innerHTML = txt(s.hint); else $('app-hint').textContent = txt(s.hint);
+      if(s.k === 'make'){ $('mk-q').value = $('v-make').value ? pretty($('v-make').value) : $('mk-q').value; mkRender(); }
+      if(s.k === 'year'){ const v = $('v-year').value; if(v && v !== 'old') $('yr-q').value = v; yrMark(); }
     } else {
       const lab = (typeof CAT_LABELS!=='undefined' && CAT_LABELS[callbackSource]) || '';
       $('app-q').textContent = lab ? lab.replace(' Warranty',' warranty') + ' quote' : 'We will call you';
@@ -173,13 +252,46 @@
   }
   function back(){
     if(cbOpen() || (curStep === 1 && pos === 0)) return closeApp();
+    say(''); stepBack();
+  }
+  function stepBack(){
     if(pos > 0){ pos--; render(); return; }
     dir = -1; goStep(curStep - 1);
   }
-  function openApp(){ document.body.classList.add('app-on'); render(); const q = $('app-q'); q && q.focus({preventScroll:true}); }
-  function closeApp(){
-    document.body.classList.remove('app-on');
+  // The phone's own Back button steps back one screen instead of leaving the site (and losing the quote).
+  let sentinel = false;
+  const pushSentinel = () => { try{ history.pushState({ mdsQuote:1 }, '', location.href); sentinel = true; }catch(e){} };
+  window.addEventListener('popstate', () => {
+    if(!sentinel) return; sentinel = false;
+    if(!isOpen()) return;
+    if(cbOpen() || (curStep === 1 && pos === 0)){ closeApp(true); return; }
+    stepBack(); pushSentinel();
+  });
+  const hasProgress = () => !!(val('v-make') || curStep > 1);
+  function showResume(){
+    const r = $('app-resume'); if(!r) return;
+    const bits = [val('v-year'), val('v-make') && pretty(val('v-make')), val('v-model')].filter(x => x && x !== 'old').join(' ');
+    r.querySelector('.rs-car').textContent = bits ? 'Your ' + bits + ' quote is saved.' : 'Your quote is saved.';
+    r.hidden = false; r.querySelector('#rs-go').focus({preventScroll:true});
+  }
+  const resume = document.createElement('div'); resume.id = 'app-resume'; resume.hidden = true; resume.setAttribute('role','dialog'); resume.setAttribute('aria-label','Continue your quote');
+  resume.innerHTML = '<div class="rs-card"><h3>Carry on where you left off?</h3><p class="rs-car"></p><button type="button" class="btn btn-primary btn-lg" id="rs-go">Continue my quote</button><button type="button" class="btn btn-outline btn-lg" id="rs-new">Start again</button></div>';
+  quote.appendChild(resume);
+  resume.querySelector('#rs-go').addEventListener('click', () => { resume.hidden = true; });
+  resume.querySelector('#rs-new').addEventListener('click', () => { try{ history.replaceState(null, '', location.pathname + '#quote'); }catch(e){} location.reload(); });
+  function openApp(){
+    const reopen = !isOpen() && hasProgress() && !cbOpen();
+    document.body.classList.add('app-on'); render();
+    if(!sentinel) pushSentinel();
+    if(reopen && !openApp.fresh) showResume();
+    openApp.fresh = false;
+    const q = $('app-q'); q && q.focus({preventScroll:true});
+  }
+  openApp.fresh = true;
+  function closeApp(fromPop){
+    document.body.classList.remove('app-on'); resume.hidden = true;
     if(cbOpen()){ const c = $('step-callback'); c.style.display = 'none'; $('step-'+curStep).style.display = 'block'; }
+    if(sentinel && fromPop !== true){ sentinel = false; try{ history.back(); }catch(e){} }
     window.scrollTo(0,0);
   }
 
@@ -193,10 +305,19 @@
     if(curStep !== prev) pos = dir < 0 ? list().length - 1 : 0;
     dir = 1; render();
   };
-  const _sw = startWarranty; startWarranty = function(){ _sw(); if(curStep === 1 && !$('v-make').value) pos = 0; openApp(); };
+  const _sw = startWarranty; startWarranty = function(){
+    // Re-opening a half-finished quote keeps it where it was and offers Continue or Start again.
+    if(!isOpen() && !cbOpen() && hasProgress() && state.product !== 'roadside'){ openApp(); return; }
+    _sw(); if(curStep === 1 && !$('v-make').value) pos = 0; openApp();
+  };
   const _sr = startRoadsideOnly; startRoadsideOnly = function(){ _sr(); pos = 0; openApp(); };
   const _cb = showCallback; showCallback = function(from){ _cb(from); openApp(); };
 
+  $('app-hint').addEventListener('click', e => {
+    if(!e.target.closest('#app-higher')) return; e.preventDefault();
+    showCallback('limit');
+    const n = $('cb-notes'); if(n && !n.value) n.value = 'Asking about a higher claim limit. ' + [val('v-year'), val('v-make'), val('v-model')].join(' ').trim() + ', ' + val('v-odo') + ' km.';
+  });
   $('app-next').addEventListener('click', next);
   $('app-back').addEventListener('click', back);
   $('app-x').addEventListener('click', closeApp);
