@@ -1641,6 +1641,8 @@ updatePrices();
     var tgt=e.target;if(tgt.closest&&tgt.closest('.mdsc-panel,.menu.open,#quote'))return;
     var T=tops(),i=cur(T),y=scrollY,vh=innerHeight-H(),max=document.documentElement.scrollHeight-innerHeight;
     if(i>=secs.length)return;
+    // Already in the footer (the last screen) and heading down: let the page scroll normally. Snapping back to the footer's top made the page bounce at the bottom.
+    if(e.deltaY>0&&i===secs.length-1)return;
     var secH=(i<T.length-1?T[i+1]:max+vh)-T[i];
     // A section taller than the screen (e.g. answers opened): scroll normally inside it until its edge
     if(secH>vh+8){var down=e.deltaY>0;if((down&&y+vh<T[i]+secH-4)||(!down&&y>T[i]+4))return;}
