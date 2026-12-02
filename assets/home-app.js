@@ -5,7 +5,7 @@ const CONFIG = {
   N8N_UPLOAD:        'https://layden.app.n8n.cloud/webhook/driveshield-upload',
   N8N_STAFF:         'https://layden.app.n8n.cloud/webhook/driveshield-staff',
   N8N_SAVE_QUOTE:    'https://layden.app.n8n.cloud/webhook/driveshield-save-quote',
-  SAVE_QUOTE_ON:     false   // switch on once the n8n save-quote workflow is live
+  SAVE_QUOTE_ON:     true    // n8n: MDS - Saved quotes and unfinished checkouts (Bb9R0QzfEg7MuzrL)
 };
 if(!CONFIG.SAVE_QUOTE_ON) document.documentElement.classList.add('no-save-quote');
 
