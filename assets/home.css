@@ -1024,3 +1024,5 @@ html.fb-hide .mdsc-btn{opacity:0!important;pointer-events:none!important}
 footer .f-top{border-bottom:0!important}
 footer .f-legal{border-top:1px solid rgba(255,255,255,.12);padding-top:16px!important}
 .f-claim a{white-space:nowrap}
+.product-sel .ps-svc{margin-top:6px;font-size:12.5px;color:var(--gray-600)}
+.q-plain{margin:-4px 0 8px;font-size:13px;color:var(--gray-600)}

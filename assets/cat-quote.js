@@ -200,9 +200,10 @@ R.price = function(){
     bandRow() +
     '<div class="row"><span>' + esc(cap1(D.noun)) + '</span><span>' + S.year + (S.km !== null ? ' · ' + S.km.toLocaleString('en-AU') + ' ' + D.kmUnit : '') + '</span></div>' +
     '<div class="row tot"><span>Total, incl. GST</span><span>' + money(p) + '</span></div></div>' +
+    '<p class="cq-svc"><b>Servicing:</b> ' + esc(serviceText()) + ' Keep every invoice. A late service can make the warranty inactive, and servicing is at your cost.</p>' +
     '<button class="cq-next" id="cq-paygo">Buy now, pay by card →</button>' +
     '<button class="cq-alt" id="cq-leadgo">Or lock this price in and we’ll call you back</button>' +
-    '<p class="cq-note">This is not insurance. It is a discretionary risk product issued by Integrity Car Care (AFSL 247069); Integrity decides each claim on its merits. Cover starts when Integrity issues your warranty schedule, or the day after any manufacturer\'s or dealer warranty ends. If your ' + esc(D.noun) + ' can’t be accepted, you get a full refund. 30-day cooling off. Read the <a href="' + D.pds + '" target="_blank" rel="noopener">' + esc(D.pdsName) + '</a> before you buy.</p>');
+    '<p class="cq-note">This is not insurance. It is a discretionary risk product issued by Integrity Car Care (AFSL 247069); Integrity must decide each claim fairly and on its merits, and AFCA can review a decision you disagree with. Cover starts when Integrity issues your warranty schedule, or the day after any manufacturer\'s or dealer warranty ends. If your ' + esc(D.noun) + ' can’t be accepted, you get a full refund. 30-day cooling off. Read the <a href="' + D.pds + '" target="_blank" rel="noopener">' + esc(D.pdsName) + '</a> before you buy.</p>');
   document.getElementById('cq-paygo').addEventListener('click', function(){ S.mode = 'pay'; go('who'); });
   document.getElementById('cq-leadgo').addEventListener('click', function(){ S.mode = 'lead'; go('who'); });
 };
@@ -210,6 +211,19 @@ function bandRow(){
   if(!D.bands) return '';
   var b = D.bands.filter(function(x){ return x.k === S.band; })[0];
   return '<div class="row"><span>' + esc(D.bandRowLabel) + '</span><span>' + esc(b.label) + '</span></div>';
+}
+function serviceText(){
+  var n = D.levels[S.level].n;
+  var t = {
+    caravan: 'every 12 months by a qualified caravan service agent.',
+    motorhome: 'every 6 months or 10,000 km, whichever comes first, by a licensed mechanical workshop.',
+    marine: n <= 2 ? 'every 6 months or 50 hours, whichever comes first, by a qualified vessel service agent.' : 'every 12 months or 100 hours, whichever comes first, by a qualified vessel service agent.',
+    jetski: n === 4 ? 'to the manufacturer\'s schedule, by a qualified jet ski service agent.' : 'every 6 or 12 months (or 15 to 50 hours) depending on the engine type and age, by a qualified jet ski service agent. The PDS sets out the exact schedule.',
+    motorbike: n <= 2 ? 'every 6 months or 6,000 km, whichever comes first, by a licensed mechanical workshop.' : 'to the manufacturer\'s schedule, by a licensed mechanical workshop.',
+    machinery: 'as the manufacturer directs, by a licensed mechanical workshop.',
+    truck: 'as the manufacturer directs, by a licensed mechanical workshop.'
+  }[D.key];
+  return t ? cap1(t) : 'as set out in the PDS.';
 }
 function cap1(s){ return s.charAt(0).toUpperCase() + s.slice(1); }
 

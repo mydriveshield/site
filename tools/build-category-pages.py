@@ -81,7 +81,7 @@ P.append(dict(
     prices=(["Term", "Level 1", "Level 2", "Level 3", "Level 4"], [["12 months", 589, 910, 1160, 1776], ["36 months", 1026, 1330, 1580, 2410], ["60 months", 1214, 1500, 1776, 2678]]),
     benefits=["Towing: up to $100 per claim, if the jet ski's trailer can't be safely towed", "Consequential damage to another listed part: up to $350 per claim"],
     service="Levels 1 to 3, jet ski up to 10 years old: a 4 stroke must be serviced every 12 months or 50 hours, a 2 stroke every 6 months or 25 hours, whichever comes first. Over 10 years old: a 4 stroke every 6 months or 25 hours, a 2 stroke every 6 months or 15 hours. Level 4: follow the manufacturer's schedule. Services must be done by a qualified jet ski service agent. If a service is more than 30 days or 5 hours late, the warranty becomes inactive.",
-    excl_extra="Water ingress, submersion and corrosion are excluded. So is use in racing, competitions or sporting events, and damage from poor quality or incorrect fuel.",
+    excl_extra="Water ingress and submersion are also excluded. So is use in racing, competitions or sporting events, and damage from poor quality or incorrect fuel.",
     faqs=[("Is there an age limit?", "Level 1 has no age limit. Level 2 is for jet skis up to 10 years old, Level 3 up to 8 years and Level 4 up to 5 years."),
           ("Is a supercharged jet ski covered?", "The turbo or supercharger is a listed part on Levels 2 and 3. A failure caused by a unit that wasn't supplied, fitted or endorsed by the manufacturer is excluded."),
           ("Does it cover water getting into the engine?", "No. Failures caused by water ingress, submersion or corrosion are excluded under the PDS.")],
@@ -105,7 +105,7 @@ P.append(dict(
         ["12 months", 500, 732, 714, 857, 1000, 1285], ["36 months", 821, 1071, 1000, 1214, 1464, 1714], ["60 months", 982, 1250, 1160, 1357, 1625, 1964]]),
     benefits=["Towing: up to $100 per claim, if the vessel's trailer can't be safely towed", "Consequential damage to another listed part: up to $350 per claim"],
     service="Levels 1 and 2: service every 6 months or 50 hours, whichever comes first. Level 3: every 12 months or 100 hours. Services must be done by a qualified vessel service agent. If a service is more than 30 days or 5 hours late, the warranty becomes inactive.",
-    excl_extra="Water ingress, submersion and corrosion are excluded. So is use in racing, competitions or sporting events, and damage from poor quality or incorrect fuel.",
+    excl_extra="Water ingress and submersion are also excluded. So is use in racing, competitions or sporting events, and damage from poor quality or incorrect fuel.",
     faqs=[("Why are there single and twin engine prices?", "The price depends on whether the vessel has one engine or two. Both are shown in the price table."),
           ("Is the trailer covered?", "On Levels 2 and 3 the trailer's brake master cylinder and brake calipers are listed parts. Wheels and tyres are excluded."),
           ("Is there an age limit?", "Level 1 has no age limit. Level 2 is for vessels up to 10 years old and Level 3 up to 7 years.")],
@@ -212,7 +212,7 @@ P.append(dict(
           ("How do I buy?", "Tap the button on this page, answer a few quick questions and see the full price. Pay by card online, or lock the price in and we will call you back with a secure pay link.")],
     frm=2500))
 
-COMMON_FAQ2 = [("When does cover start?", "If the manufacturer's warranty is still running, cover begins when that ends. Otherwise it begins on the commencement date shown on your warranty schedule."), ("Is this insurance?", "No. It is a discretionary risk product issued by Integrity Car Care. Integrity decides whether to pay each claim and considers every claim on its merits."), ("Who do I call to make a claim?", "Integrity Car Care on 1800 357 227 (free call) or 03 9120 6666, before any repair starts. Repairs started without approval are rejected.")]
+COMMON_FAQ2 = [("When does cover start?", "If the manufacturer's warranty is still running, cover begins when that ends. Otherwise it begins on the commencement date shown on your warranty schedule."), ("Is this insurance?", "No. It is a discretionary risk product issued by Integrity Car Care. Integrity decides each claim, and its terms say it must do so fairly and on the merits and tell you the outcome. If you disagree, AFCA can review it for free."), ("Who do I call to make a claim?", "Integrity Car Care on 1800 357 227 (free call) or 03 9120 6666, before any repair starts. Repairs started without approval are rejected.")]
 COMMON_FAQ = ("Can I cancel?", "Yes. You get a full refund if you cancel within 30 days of purchase, or before cover starts, and no claim has been paid. After that the refund is pro rata, less any accepted claim and a $62.50 administration fee.")
 
 
@@ -380,7 +380,7 @@ def level_cards(p, quote):
         ch, crow = p["cover"]
         col = [j for j, h in enumerate(ch) if h == "Level %d" % n]
         lim = TOPLIMIT.get((p["key"], n)) or ("$" + format(max(r[col[0]] for r in crow if isinstance(r[col[0]], int)), ","))
-        tag = "Lowest price" if n == 1 else ("Highest limit" if n == n_levels else "Middle")
+        tag = "Lowest price" if n == 1 else ("Highest limit" if n == n_levels else ("More cover" if n == 2 and n_levels == 4 else ("Higher limit" if n == 3 and n_levels == 4 else "Middle")))
         short = _re.sub(r"years? old", "yrs", who).replace("Any age and any kilometres", "Any age, any km").replace("Any age and kilometres", "Any age, any km").replace("Any age and any hours", "Any age, any hours").replace("Any age and hours", "Any age, any hours").replace(" and under ", ", under ")
         cards.append('<div class="lv"><span class="lv-tag">%s</span><b class="lv-name">%s</b><span class="lv-lim">%s</span><span class="lv-sub">per claim</span><span class="lv-who">%s</span><span class="lv-from">from <b>$%s</b></span></div>' % (tag, lvl, lim, short, format(min(pr), ",")))
     return """<h2 class="lv-h">Choose your level</h2>
@@ -447,7 +447,7 @@ def page(p):
 <div class="doc">
 {calc}
 <p class="lv-intro">Pays to repair or replace listed parts of your {p["noun"]} after a breakdown. Pick a level, then a term of {terms_txt(p)}.</p>
-<p class="lv-disc">Not insurance: Integrity decides each claim on its merits. <a href="#about-warranty">How it works</a></p>
+<p class="lv-disc">A warranty, not insurance: Integrity must decide each claim fairly and on its merits. <a href="#about-warranty">How it works</a></p>
 
 {level_cards(p, quote)}
 
@@ -478,7 +478,7 @@ def page(p):
 <h2>Making a claim</h2>
 <ol>
 <li><b>Stop and call first.</b> Contact Integrity on <a href="tel:1800357227">1800 357 227</a> (free call) or <a href="tel:0391206666">03 9120 6666</a> before any repair starts. Repairs started without Integrity's approval are rejected.</li>
-<li><b>Take the {p["noun"]} to a repairer.</b> The repairer diagnoses the fault and sends Integrity the findings and a quote. You pay for diagnosis unless it is accepted as part of an approved claim.</li>
+<li><b>Take the {p["noun"]} to the repairer Integrity authorises.</b> That is one of its approved repairers, or your own repairer if Integrity approves it. The repairer diagnoses the fault and sends Integrity the findings and a quote. You pay for diagnosis unless it is accepted as part of an approved claim.</li>
 <li><b>Integrity assesses the claim.</b> The PDS says claims are assessed within 24 hours of Integrity receiving all the information it needs, or within 5 working days if an inspection is required.</li>
 <li><b>The repair goes ahead.</b> If the claim is approved, Integrity authorises the repair up to the claim limit for your level. You pay anything above the limit and anything that is not covered.</li>
 </ol>
@@ -486,7 +486,7 @@ def page(p):
 
 <h2>Cancelling, transfers and complaints</h2>
 <ul>
-<li><b>Cooling off.</b> You get a full refund if you cancel within 30 days of purchase and no claim has been paid.</li>
+<li><b>Cooling off.</b> You get a full refund if you cancel within 30 days of purchase, or before cover starts, and no claim has been paid.</li>
 <li><b>Cancelling later.</b> The refund is pro rata, less any accepted claim and a $62.50 administration fee.</li>
 <li><b>Selling the {p["noun"]}.</b> The warranty can be transferred to the new owner within 7 days of the sale for a $62.50 fee, with a condition report.</li>
 <li><b>Complaints.</b> Integrity has an internal complaints process and is a member of the Australian Financial Complaints Authority (AFCA). See <a href="/complaints/">how to make a complaint</a>.</li>
@@ -502,7 +502,7 @@ def page(p):
 <div class="cta-row"><a href="{quote}" class="btn btn-primary btn-lg" data-cat="{p["key"]}">{cta}</a></div>
 <h2 id="about-warranty">About this warranty</h2>
 <p>{p["intro"]} The warranty is issued by Integrity Car Care. If the {p["noun"]} is still under the manufacturer's warranty, cover begins when that ends.{EXTRA[p["key"]]["alias"]}</p>
-<div class="note"><p><b>This is not insurance.</b> It is a discretionary risk product. Integrity decides whether to pay each claim and considers every claim on its merits. The claim limit is the most that can be paid for a listed part per claim, and an approved amount may be lower.</p></div>
+<div class="note"><p><b>This is not insurance.</b> It is a discretionary risk product. Integrity decides each claim, and its terms say it must do so fairly and on the merits and tell you the outcome. If you disagree, AFCA can review it for free. The claim limit is the most that can be paid for a listed part per claim, and an approved amount may be lower.</p></div>
 <script>window.CATQ={flow_json(p)}</script>
 <script src="/assets/cat-quote.js?v=20261201c" defer></script>
 <p style="font-size:13.5px;color:var(--muted)">MyDriveShield gives factual information and arranges cover as Integrity Car Care's Authorised Representative. We don't give general or personal advice. Read the <a href="{pds}">{p["pds_name"]}</a> to decide whether the product suits you. Eligibility is subject to Integrity's approval.</p>
