@@ -3,7 +3,7 @@ Text stays in the page (search engines read it); phones show a short list of hea
 Idempotent: a page that already has folded sections is skipped. Run from the repo root: python3 tools/fold-guides.py
 """
 import re, sys
-PAGES = ['extended-car-warranty', 'integrity-car-care-warranty', 'best-extended-car-warranty-australia', 'statutory-warranty-used-car',
+PAGES = ['extended-car-warranty', 'integrity-car-care-warranty', 'statutory-warranty-used-car',
          'toyota-extended-warranty', 'bmw-extended-warranty', 'mercedes-extended-warranty', 'audi-extended-warranty',
          'volkswagen-extended-warranty', 'land-rover-extended-warranty', 'used-car-warranty-nsw', 'used-car-warranty-vic', 'used-car-warranty-wa', 'roadside-assistance-cost', 'presidian-vs-integrity-warranty']
 OPEN_ON_HASH = ('<script>(function(){function o(){var id=location.hash.slice(1);if(!id)return;var e=document.getElementById(id);if(!e)return;'
