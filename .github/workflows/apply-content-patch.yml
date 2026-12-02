@@ -1,0 +1,24 @@
+name: Apply content patch (one-off)
+on:
+  push:
+    branches: [content-fixes-v2]
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Apply patch and remove helper files
+        run: |
+          set -e
+          test -f content-fixes-v2.patch || { echo "patch not uploaded yet"; exit 0; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp content-fixes-v2.patch /tmp/p.patch
+          git rm -q content-fixes-v2.patch .github/workflows/apply-content-patch.yml
+          git commit -q -m "Remove one-off patch helper files"
+          git am -3 /tmp/p.patch
+          git push origin HEAD:content-fixes-v2
