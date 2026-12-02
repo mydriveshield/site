@@ -308,8 +308,8 @@ document.addEventListener('click', function(ev){
           <div class="form-group" style="grid-column:1/-1">
             <label id="fuel-q">What does your car run on? *</label>
             <div class="fuel-opts" id="fuel-opts" tabindex="-1" role="radiogroup" aria-labelledby="fuel-q">
-              <button type="button" class="fuel-opt" role="radio" data-fuel="ice" onclick="pickFuel('ice')"><strong>Petrol or diesel only</strong><span>Includes LPG. No electric motor drives the car.</span></button>
-              <button type="button" class="fuel-opt" role="radio" data-fuel="hybrid" onclick="pickFuel('hybrid')"><strong>Hybrid</strong><span>Petrol engine plus electric motor. Includes plug-in hybrids.</span></button>
+              <button type="button" class="fuel-opt" role="radio" data-fuel="ice" onclick="pickFuel('ice')"><strong>Petrol or diesel only</strong><span>Includes LPG. No hybrid system of any kind.</span></button>
+              <button type="button" class="fuel-opt" role="radio" data-fuel="hybrid" onclick="pickFuel('hybrid')"><strong>Hybrid</strong><span>Any hybrid: plug-in, full, or mild (48-volt or 12-volt, such as Mazda CX-60, Volvo B5, Swift Hybrid).</span></button>
               <button type="button" class="fuel-opt" role="radio" data-fuel="ev" onclick="pickFuel('ev')"><strong>Electric only</strong><span>Plugs in. No petrol engine.</span></button>
             </div>
             <select id="v-fuel" hidden aria-hidden="true" tabindex="-1" onchange="state.fuelManual=true;recalcCategory()">
@@ -973,7 +973,7 @@ document.addEventListener('click', function(ev){
 <script>(function(){var f=document.querySelector('footer .f-legal');if(!f)return;var d=document.documentElement,r=0;function u(){r=0;var t=f.getBoundingClientRect().top;var on=t<innerHeight;d.classList.toggle('fb-in',on);if(on)d.style.setProperty('--chat-lift',Math.max(64,Math.round(innerHeight-t+8))+'px');var ft=document.querySelector('footer .f-top');d.classList.toggle('fb-hide',on&&!!ft&&(t-ft.getBoundingClientRect().bottom)<72);}addEventListener('scroll',function(){if(!r){r=1;requestAnimationFrame(u);}},{passive:true});addEventListener('resize',u);u();})();</script>
 </footer>
 
-<script src="/assets/home-app.js?v=20261202s"></script>
+<script src="/assets/home-app.js?v=20261202t"></script>
 <script>
   const hdr=document.getElementById('hdr');
   addEventListener('scroll',()=>hdr.classList.toggle('scrolled',scrollY>10));
