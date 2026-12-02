@@ -1097,3 +1097,4 @@ body[data-screen=level] .lvs-count{margin-top:4px}
 .sq-msg.ok{color:#047857}
 .sq-note{font-size:13px;color:var(--gray-500);margin:-6px 0 16px;line-height:1.5}
 .sq-note label{display:inline-flex;gap:6px;align-items:center;margin-left:6px;font-weight:600;color:var(--gray-700);cursor:pointer}
+html.no-save-quote .save-quote,html.no-save-quote .sq-note{display:none!important}

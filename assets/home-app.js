@@ -4,8 +4,10 @@ const CONFIG = {
   N8N_PARTNER_LEAD:  'https://layden.app.n8n.cloud/webhook/driveshield-partner-lead',
   N8N_UPLOAD:        'https://layden.app.n8n.cloud/webhook/driveshield-upload',
   N8N_STAFF:         'https://layden.app.n8n.cloud/webhook/driveshield-staff',
-  N8N_SAVE_QUOTE:    'https://layden.app.n8n.cloud/webhook/driveshield-save-quote'
+  N8N_SAVE_QUOTE:    'https://layden.app.n8n.cloud/webhook/driveshield-save-quote',
+  SAVE_QUOTE_ON:     false   // switch on once the n8n save-quote workflow is live
 };
+if(!CONFIG.SAVE_QUOTE_ON) document.documentElement.classList.add('no-save-quote');
 
 // === PRICING DATA ===
 // Source: Integrity Car Care — Absolute Retail Pricelist V2.0 (prices current as at 29/07/2026).
@@ -1061,7 +1063,7 @@ function initStripe(){
   const amountCents = Math.round(calcTotal().total * 100);
   if(paymentElement){ try{ elements.update({ amount: amountCents }); }catch(e){} return; }
   stripe = Stripe(CONFIG.STRIPE_PK);
-  elements = stripe.elements({ mode:'payment', amount: amountCents, currency:'aud' });
+  elements = stripe.elements({ mode:'payment', amount: amountCents, currency:'aud', captureMethod:'automatic_async' });
   paymentElement = elements.create('payment', {
     layout: 'tabs',
     wallets: { googlePay: 'auto', applePay: 'auto' }
@@ -1078,6 +1080,7 @@ function quoteLeadPayload(extra){
     ...vehiclePayload(), at: new Date().toISOString() }, extra);
 }
 function postQuoteLead(body){
+  if(!CONFIG.SAVE_QUOTE_ON) return Promise.resolve(new Response('{"ok":false}'));
   return fetch(CONFIG.N8N_SAVE_QUOTE, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body) });
 }
 function toggleSaveQuote(){
