@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/home.css?v=20261201h">
+<link rel="stylesheet" href="/assets/home.css?v=20261201i">
 <!-- Google tag (gtag.js): GA4 + Google Ads. Single loader, placed in <head> on every page. -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-HZMK5CPS6Z"></script>
 <script>
@@ -194,7 +194,7 @@ document.addEventListener('click', function(ev){
 
 <section class="hs hs-alt" id="faq" aria-labelledby="faq-title"><span id="products"></span>
   <div class="wrap">
-    <details class="cq" id="cq" open><summary><h2 id="faq-title">Common questions</h2><span class="cq-n">7</span></summary>
+    <details class="cq" id="cq" open><summary><h2 id="faq-title">Common questions</h2><span class="cq-n">9</span></summary>
     <div class="faq">
       <div class="qa"><button aria-expanded="false">How does buying work?<span class="plus">+</span></button><div class="ans"><ol class="hs-steps-mini">
         <li>Tap what you want to cover and answer a few simple questions.</li>
@@ -216,8 +216,10 @@ document.addEventListener('click', function(ev){
         <li><b>5 Star:</b> $154 for one year, up to $610 for five years</li></ul><p>Both plans give you towing, jump starts, flat tyre changes and emergency fuel, day or night. 5 Star adds unlimited call-outs, longer towing, help if you're locked out, and help with a hire car or a place to stay. Cover starts two working days after you pay.</p>
         <p class="pc-actions"><a href="/roadside-assistance/" class="btn btn-navy">Compare the two plans</a></p>
         <p class="pc-fine">Full details are in the roadside plan terms.</p></div></div>
-      <div class="qa"><button aria-expanded="false">What does a warranty cover?<span class="plus">+</span></button><div class="ans"><p>It pays to fix or replace parts that break down, like the engine or gearbox, up to a set amount for each claim.</p><p>It doesn't cover parts that wear out (like tyres, brake pads and batteries), accident damage, or problems the vehicle already had.</p><p>It's not insurance. Integrity looks at every claim and decides whether to pay it. The full list is in the <a href="/documents/">product terms</a>.</p></div></div>
+      <div class="qa"><button aria-expanded="false">What does a warranty cover?<span class="plus">+</span></button><div class="ans"><p>It pays to fix or replace parts that break down, like the engine or gearbox, up to a set amount for each claim.</p><p>It doesn't cover parts that wear out (like tyres, brake pads and batteries), accident damage, or problems the vehicle already had.</p><p>It's a warranty, not insurance. Integrity decides each claim and must do it fairly. If you disagree, AFCA can review it for free. The full list is in the <a href="/documents/">product terms</a>.</p></div></div>
       <div class="qa"><button aria-expanded="false">How do I make a claim?<span class="plus">+</span></button><div class="ans"><p>Call Integrity on <a href="tel:1800357227">1800 357 227</a> (free call) <b>before</b> any repairs start.</p><p>If work starts before Integrity says yes, it won't be covered.</p></div></div>
+      <div class="qa"><button aria-expanded="false">Who can service and repair my car?<span class="plus">+</span></button><div class="ans"><p>Any licensed workshop can service it. Follow the schedule for your warranty and keep every invoice. For Endurance that is every 6 months or 10,000 km; for the others it is the manufacturer's schedule.</p><p>For a warranty repair, call Integrity first. Integrity approves the workshop: one of its own repairers, or yours if it agrees.</p></div></div>
+      <div class="qa"><button aria-expanded="false">What does "market value" mean on Level 4?<span class="plus">+</span></button><div class="ans"><p>It is the car's trade-in value in RedBook, using the lower figure. That is the most Integrity pays for one claim on Level 4.</p></div></div>
       <div class="qa"><button aria-expanded="false">Can I cancel?<span class="plus">+</span></button><div class="ans"><p>Yes. Change your mind within 30 days and you get all your money back, as long as no claim has been paid.</p><p>After 30 days, you get back part of what you paid for the time left, less any claim paid and a $62.50 fee.</p></div></div>
     </div>
     <p class="hs-more"><a href="/faq/">All questions and forms</a></p>
@@ -232,7 +234,7 @@ document.addEventListener('click', function(ev){
   <div class="container">
     <div class="section-head">
       <div class="section-label">Get a Quote</div>
-      <h2 class="section-title">Your Price in Under 2 Minutes</h2>
+      <h2 class="section-title">Your price in under 2 minutes</h2>
       <p class="section-sub">Select your vehicle, choose your cover, and pay securely online. Your certificate is emailed once your details are checked and lodged.</p>
     </div>
     <div class="wizard-wrap">
@@ -251,7 +253,7 @@ document.addEventListener('click', function(ev){
           <div class="form-group">
             <label for="v-make">Vehicle Make *</label>
             <select id="v-make" onchange="onMakeChange()">
-              <option value="">— Select make —</option>
+              <option value="">Select make</option>
               <option>ABARTH</option><option>ALFA ROMEO</option><option>ALPINA</option>
               <option>ASTON MARTIN</option><option>AUDI</option><option>BENTLEY</option>
               <option>BMW</option><option>BYD</option><option>CADILLAC</option>
@@ -284,7 +286,7 @@ document.addEventListener('click', function(ev){
           <div class="form-group">
             <label for="v-year">Year of Manufacture *</label>
             <select id="v-year" onchange="recalcCategory()">
-              <option value="">— Select year —</option>
+              <option value="">Select year</option>
             </select>
           </div>
         </div>
@@ -333,7 +335,7 @@ document.addEventListener('click', function(ev){
         </div>
         <div class="wizard-nav">
           <span></span>
-          <button class="btn btn-primary" onclick="goStep(2)">Next: Choose Product →</button>
+          <button class="btn btn-primary" onclick="goStep(2)">Next: choose your warranty →</button>
         </div>
       </div>
 
@@ -345,32 +347,36 @@ document.addEventListener('click', function(ev){
         <div class="product-sel-grid">
           <div class="product-sel selected" id="ps-absolute" onclick="selectProduct('absolute')">
             <span class="ps-kind" data-kind="absolute">All factory-covered parts</span>
-            <h4>🛡️ Absolute Warranty</h4>
+            <h4>Absolute Warranty</h4>
             <p>Covers the parts the manufacturer's warranty covered, apart from listed exclusions. No hybrid or electric parts.</p>
+            <p class="ps-svc">Servicing: the manufacturer's schedule, at a licensed workshop.</p>
             <p class="ps-fit" id="psfit-absolute"></p>
           </div>
           <div class="product-sel" id="ps-totalcover" onclick="selectProduct('totalcover')">
             <span class="ps-kind" data-kind="totalcover">Factory-covered parts + hybrid system</span>
-            <h4>🛡️ Total Cover</h4>
+            <h4>Total Cover</h4>
             <p>All factory-covered parts, plus the hybrid system and electric motor (the battery on Plus)</p>
+            <p class="ps-svc">Servicing: the manufacturer's schedule, at a licensed workshop.</p>
             <p class="ps-fit" id="psfit-totalcover"></p>
           </div>
           <div class="product-sel" id="ps-ev" onclick="selectProduct('ev')" style="display:none">
             <span class="ps-kind" data-kind="ev">EV and hybrid parts + battery</span>
-            <h4>⚡ EV Warranty</h4>
+            <h4>EV Warranty</h4>
             <p>Hybrid and electric vehicles: listed components, including the battery</p>
+            <p class="ps-svc">Servicing: the manufacturer's schedule, and at least every 12 months or 20,000 km.</p>
             <p class="ps-fit" id="psfit-ev"></p>
           </div>
           <div class="product-sel" id="ps-endurance" onclick="selectProduct('endurance')">
             <span class="ps-kind" data-kind="endurance">20 key parts</span>
-            <h4>🔧 Endurance Warranty</h4>
-            <p>20 named components — any age vehicle</p>
+            <h4>Endurance Warranty</h4>
+            <p>20 named parts, each with its own claim limit. Option 1 takes any age and kilometres.</p>
+            <p class="ps-svc">Servicing: every 6 months or 10,000 km on Options 1 and 2.</p>
             <p class="ps-fit" id="psfit-endurance"></p>
           </div>
           <div class="product-sel" id="ps-roadside" onclick="selectProduct('roadside')">
             <span class="ps-kind" data-kind="roadside">Roadside assistance only</span>
-            <h4>🚨 Roadside Only</h4>
-            <p>24/7 assistance — no warranty required</p>
+            <h4>Roadside only</h4>
+            <p>24/7 roadside help on its own, without a warranty.</p>
           </div>
         </div>
         <div class="cmp-note" id="abs-tc-note" style="display:none">
@@ -397,7 +403,7 @@ document.addEventListener('click', function(ev){
             <div class="lv-btn" id="lv3" onclick="selectLevel(3)"><div class="lv-name">Level 3</div><div class="lv-limit">$8,000/claim</div><div class="lv-qual">≤10 yrs<br>&lt;140,000 km</div></div>
             <div class="lv-btn" id="lv4" onclick="selectLevel(4)"><div class="lv-name">Level 4</div><div class="lv-limit">Market value</div><div class="lv-qual">≤8 yrs<br>&lt;120,000 km</div></div>
           </div>
-          <div id="lv-poa-note" style="display:none;background:var(--gray-100);border-radius:var(--r-sm);padding:14px;margin-bottom:20px;font-size:13.5px;color:var(--gray-600)">Level 4 pricing for Category 4 vehicles is available on application — <a href="mailto:info@mydriveshield.com.au?subject=Category 4 Level 4 Warranty Enquiry" style="color:var(--accent);font-weight:700">contact us</a> for a personalised quote.</div>
+          <div id="lv-poa-note" style="display:none;background:var(--gray-100);border-radius:var(--r-sm);padding:14px;margin-bottom:20px;font-size:13.5px;color:var(--gray-600)">Level 4 pricing for Category 4 vehicles is available on application: <a href="mailto:info@mydriveshield.com.au?subject=Category 4 Level 4 Warranty Enquiry" style="color:var(--accent);font-weight:700">contact us</a> for a personalised quote.</div>
           <label id="dur-label" style="font-size:13px;font-weight:600;color:var(--gray-700);display:block;margin-bottom:12px">Coverage Duration</label>
           <div class="duration-grid">
             <div class="dur-btn" onclick="selectDuration(1)" id="d1"><div class="yr">1</div><div class="yr-label">Year</div></div>
@@ -412,7 +418,7 @@ document.addEventListener('click', function(ev){
           </div>
         </div>
         <div id="no-level-note" style="display:none;background:#FFF7ED;border:1px solid #FDBA74;border-radius:var(--r);padding:20px;margin-bottom:8px">
-          <p style="font-size:14.5px;color:var(--gray-700)">Based on the age and kilometres entered, your vehicle may not qualify for Absolute cover. The <strong>Endurance Warranty (Option 1)</strong> has no age or kilometre limits — select it above for an instant price, or call us on <a href="tel:0485007300" style="color:var(--accent);font-weight:700">0485 007 300</a>.</p>
+          <p style="font-size:14.5px;color:var(--gray-700)">Based on the age and kilometres entered, your vehicle may not qualify for Absolute cover. The <strong>Endurance Warranty (Option 1)</strong> has no age or kilometre limits. Select it above for an instant price, or call us on <a href="tel:0485007300" style="color:var(--accent);font-weight:700">0485 007 300</a>.</p>
         </div>
         <div id="totalcover-duration" style="display:none">
           <label style="font-size:13px;font-weight:600;color:var(--gray-700);display:block;margin-bottom:12px">Cover Level <span style="color:var(--gray-400);font-weight:500">(eligibility based on your vehicle's age &amp; kilometres)</span></label>
@@ -492,12 +498,12 @@ document.addEventListener('click', function(ev){
 
       <!-- STEP 3: Roadside -->
       <div class="wizard-card" id="step-3" style="display:none">
-        <h2>Add Roadside Assistance?</h2>
+        <h2>Add roadside assistance?</h2>
         <p>24/7 emergency breakdown help Australia-wide. 5 Star adds lockout help, longer towing and unlimited call-outs. Cover starts two working days after payment.</p>
         <div class="roadside-grid">
           <div class="roadside-opt selected" id="rs-none" onclick="selectRoadside('none')">
             <div class="ro-icon">❌</div>
-            <h4>No Thanks</h4>
+            <h4>No thanks</h4>
             <p>Warranty only</p>
             <div class="ro-price">+$0</div>
           </div>
@@ -505,13 +511,13 @@ document.addEventListener('click', function(ev){
             <div class="ro-icon">⭐⭐⭐</div>
             <h4>3 Star Roadside</h4>
             <p>4 call-outs a year. Towing up to 20 km metro or 50 km country, jumpstarts, flat tyres and emergency fuel</p>
-            <div class="ro-price" id="rs3-price">+$176</div>
+            <div class="ro-price" id="rs3-price">+$176 for 2 years</div>
           </div>
           <div class="roadside-opt" id="rs-star5" onclick="selectRoadside('star5')">
             <div class="ro-icon">⭐⭐⭐⭐⭐</div>
             <h4>5 Star Roadside</h4>
             <p>Unlimited call-outs. Towing up to 50 km metro or 100 km country, plus lockout help and car hire and accommodation benefits</p>
-            <div class="ro-price" id="rs5-price">+$268</div>
+            <div class="ro-price" id="rs5-price">+$300 for 2 years</div>
           </div>
         </div>
         <div id="rs-duration" style="display:none">
@@ -581,7 +587,7 @@ document.addEventListener('click', function(ev){
           <div class="form-group">
             <label for="c-state">State *</label>
             <select id="c-state">
-              <option value="">— State —</option>
+              <option value="">State</option>
               <option>VIC</option><option>NSW</option><option>QLD</option>
               <option>WA</option><option>SA</option><option>TAS</option>
               <option>ACT</option><option>NT</option>
@@ -597,7 +603,7 @@ document.addEventListener('click', function(ev){
             </div>
             <div class="form-group">
               <label for="c-regostate">State of registration *</label>
-              <select id="c-regostate"><option value="">— State —</option><option>VIC</option><option>NSW</option><option>QLD</option><option>WA</option><option>SA</option><option>TAS</option><option>ACT</option><option>NT</option></select>
+              <select id="c-regostate"><option value="">State</option><option>VIC</option><option>NSW</option><option>QLD</option><option>WA</option><option>SA</option><option>TAS</option><option>ACT</option><option>NT</option></select>
             </div>
           </div>
           <div class="ro" id="rs-purchase" style="display:none">
@@ -678,33 +684,39 @@ document.addEventListener('click', function(ev){
                 <strong>A vehicle condition report by a licensed motor repair shop must be completed.</strong> <a href="/docs/vehicle-condition-report.pdf" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700">Download the condition report form</a>.
               </div>
               <input type="file" id="c-vcr" accept="image/*,application/pdf">
-              <p class="hint" id="c-vcr-hint" style="margin-top:4px">For dealer purchases a condition report is not usually needed. If the provider asks for one, we'll let you know.</p>
+              <p class="hint" id="c-vcr-hint" style="margin-top:4px;display:none">For dealer purchases a condition report is not usually needed. If the provider asks for one, we'll let you know.</p>
             </div>
             <div id="q-prefilled" style="display:none;margin:18px 0 12px;padding:14px 16px;border:1px solid #BBF7D0;background:#F0FDF4;border-radius:var(--r-sm);font-size:14px;line-height:1.55;color:var(--gray-800)"></div>
             <h3 id="q-head" style="font-size:17px;margin:18px 0 6px;color:var(--navy)">Before you buy, please confirm</h3>
             <p id="q-sub" style="font-size:13.5px;color:var(--gray-600);margin:0 0 12px">You must answer Yes to all of these to purchase online.</p>
             <div class="q-item" style="padding:12px 14px;border:1px solid var(--gray-200);border-radius:var(--r-sm);margin-bottom:10px">
             <p style="margin:0 0 8px;font-size:14px;line-height:1.5;color:var(--gray-800)">Do you understand that you need to have your vehicle serviced to maintain your warranty, within the requirements detailed in the terms and conditions?</p>
+            <p class="q-plain">In short: service it on schedule and keep the invoices, or a claim can be refused.</p>
             <label style="display:inline-flex;align-items:center;gap:6px;margin-right:18px;font-weight:600;font-size:14px"><input type="radio" name="q1" value="yes" style="width:auto"> Yes</label>
             <label style="display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:14px"><input type="radio" name="q1" value="no" style="width:auto"> No</label>
           </div><div class="q-item" style="padding:12px 14px;border:1px solid var(--gray-200);border-radius:var(--r-sm);margin-bottom:10px">
             <p style="margin:0 0 8px;font-size:14px;line-height:1.5;color:var(--gray-800)">Do you understand that this extended warranty has some specific exclusions listed in the terms and conditions?</p>
+            <p class="q-plain">In short: some parts and causes are not covered. The PDS lists them.</p>
             <label style="display:inline-flex;align-items:center;gap:6px;margin-right:18px;font-weight:600;font-size:14px"><input type="radio" name="q2" value="yes" style="width:auto"> Yes</label>
             <label style="display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:14px"><input type="radio" name="q2" value="no" style="width:auto"> No</label>
           </div><div class="q-item" style="padding:12px 14px;border:1px solid var(--gray-200);border-radius:var(--r-sm);margin-bottom:10px">
             <p style="margin:0 0 8px;font-size:14px;line-height:1.5;color:var(--gray-800)">Are you able to contribute to the diagnostic costs and repair cost of the vehicle if the failure is excluded under the terms and conditions, or if the claim is declined on a discretionary basis?</p>
+            <p class="q-plain">In short: if a claim is refused or the part is excluded, you pay for the diagnosis and the repair.</p>
             <label style="display:inline-flex;align-items:center;gap:6px;margin-right:18px;font-weight:600;font-size:14px"><input type="radio" name="q3" value="yes" style="width:auto"> Yes</label>
             <label style="display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:14px"><input type="radio" name="q3" value="no" style="width:auto"> No</label>
           </div><div class="q-item" style="padding:12px 14px;border:1px solid var(--gray-200);border-radius:var(--r-sm);margin-bottom:10px">
             <p style="margin:0 0 8px;font-size:14px;line-height:1.5;color:var(--gray-800)">Are you able to contribute to the repair cost of the vehicle if the total cost exceeds the claim limit or amount approved, or if the claim is declined on a discretionary basis?</p>
+            <p class="q-plain">In short: you pay anything above the claim limit or the amount Integrity approves.</p>
             <label style="display:inline-flex;align-items:center;gap:6px;margin-right:18px;font-weight:600;font-size:14px"><input type="radio" name="q4" value="yes" style="width:auto"> Yes</label>
             <label style="display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:14px"><input type="radio" name="q4" value="no" style="width:auto"> No</label>
           </div><div class="q-item" style="padding:12px 14px;border:1px solid var(--gray-200);border-radius:var(--r-sm);margin-bottom:10px">
             <p style="margin:0 0 8px;font-size:14px;line-height:1.5;color:var(--gray-800)">Do you understand that you do not have to buy an extended warranty, and there may be consumer guarantees under the Australian Consumer Law that give you rights to parts and components of your vehicle being repaired or replaced?</p>
+            <p class="q-plain">In short: this is optional, and consumer law may already give you rights.</p>
             <label style="display:inline-flex;align-items:center;gap:6px;margin-right:18px;font-weight:600;font-size:14px"><input type="radio" name="q5" value="yes" style="width:auto"> Yes</label>
             <label style="display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:14px"><input type="radio" name="q5" value="no" style="width:auto"> No</label>
           </div><div class="q-item" style="padding:12px 14px;border:1px solid var(--gray-200);border-radius:var(--r-sm);margin-bottom:10px">
             <p style="margin:0 0 8px;font-size:14px;line-height:1.5;color:var(--gray-800)">Do you know that if you finance the cost of your vehicle and you select this extended warranty, the cost of the warranty will also be financed and will include an interest charge?</p>
+            <p class="q-plain">In short: if you add it to a car loan, you pay interest on it too.</p>
             <label style="display:inline-flex;align-items:center;gap:6px;margin-right:18px;font-weight:600;font-size:14px"><input type="radio" name="q6" value="yes" style="width:auto"> Yes</label>
             <label style="display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:14px"><input type="radio" name="q6" value="no" style="width:auto"> No</label>
           </div>
@@ -839,7 +851,7 @@ document.addEventListener('click', function(ev){
         <h2>Request a callback</h2>
         <p id="cb-intro">Not ready to pay today? Leave your details and a MyDriveShield consultant will call you within one business day with a personalised quote.</p>
         <div id="cb-instant" style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:var(--r-sm);padding:16px 18px;margin-bottom:18px">
-          <p id="cb-instant-text" style="font-size:14.5px;color:var(--gray-700);margin:0 0 12px"><strong>Just after a price?</strong> You don’t need to wait for an email — your price is calculated instantly on this page from your vehicle details.</p>
+          <p id="cb-instant-text" style="font-size:14.5px;color:var(--gray-700);margin:0 0 12px"><strong>Just after a price?</strong> You don’t need to wait for an email. Your price is calculated instantly on this page from your vehicle details.</p>
           <a href="#quote" class="btn btn-navy" onclick="cbInstantQuote();return false;">See my price instantly →</a>
           <p style="font-size:12.5px;color:var(--gray-500);margin:12px 0 0">Want cover details, eligibility confirmed or anything in writing? Continue below and we’ll come back to you.</p>
         </div>
@@ -876,7 +888,7 @@ document.addEventListener('click', function(ev){
             <div class="form-group">
               <label for="cb-state">State *</label>
               <select id="cb-state">
-                <option value="">— State —</option>
+                <option value="">State</option>
                 <option>VIC</option><option>NSW</option><option>QLD</option>
                 <option>WA</option><option>SA</option><option>TAS</option>
                 <option>ACT</option><option>NT</option>
@@ -901,7 +913,7 @@ document.addEventListener('click', function(ev){
             <label for="cb-notes">Anything we should know? (optional)</label>
             <input type="text" id="cb-notes" placeholder="e.g. car is still under manufacturer warranty until March">
           </div>
-          <div id="cb-price-hint" style="display:none;background:#fffbeb;border:1px solid #fde68a;border-radius:var(--r-sm);padding:10px 14px;margin:-6px 0 14px;font-size:13.5px;color:var(--gray-700)">💡 After a price? <a href="#quote" onclick="cbInstantQuote();return false;" style="color:var(--accent);font-weight:700">See it instantly on this page</a> — no waiting for a reply.</div>
+          <div id="cb-price-hint" style="display:none;background:#fffbeb;border:1px solid #fde68a;border-radius:var(--r-sm);padding:10px 14px;margin:-6px 0 14px;font-size:13.5px;color:var(--gray-700)">After a price? <a href="#quote" onclick="cbInstantQuote();return false;" style="color:var(--accent);font-weight:700">See it instantly on this page</a>, no waiting for a reply.</div>
           <!-- honeypot: bots fill this, humans never see it -->
           <div style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden" aria-hidden="true">
             <label for="cb-website">Website</label><input type="text" id="cb-website" tabindex="-1" autocomplete="off">
@@ -912,7 +924,7 @@ document.addEventListener('click', function(ev){
           </div>
           <div id="cb-message" style="display:none;color:var(--accent);font-size:14px;margin-bottom:10px"></div>
           <button type="submit" class="btn btn-primary btn-lg" id="cb-btn" style="width:100%;justify-content:center">
-            <span id="cb-btn-text">Request My Callback →</span>
+            <span id="cb-btn-text">Request my callback →</span>
           </button>
           <p style="font-size:12px;color:var(--gray-400);text-align:center;margin-top:12px">No obligation. Quotes are subject to vehicle eligibility and provider approval.</p>
         </form>
@@ -949,7 +961,7 @@ document.addEventListener('click', function(ev){
 <script>(function(){var f=document.querySelector('footer .f-legal');if(!f)return;var d=document.documentElement,r=0;function u(){r=0;var t=f.getBoundingClientRect().top;var on=t<innerHeight;d.classList.toggle('fb-in',on);if(on)d.style.setProperty('--chat-lift',Math.max(64,Math.round(innerHeight-t+8))+'px');var ft=document.querySelector('footer .f-top');d.classList.toggle('fb-hide',on&&!!ft&&(t-ft.getBoundingClientRect().bottom)<72);}addEventListener('scroll',function(){if(!r){r=1;requestAnimationFrame(u);}},{passive:true});addEventListener('resize',u);u();})();</script>
 </footer>
 
-<script src="/assets/home-app.js?v=20261202a"></script>
+<script src="/assets/home-app.js?v=20261202b"></script>
 <script>
   const hdr=document.getElementById('hdr');
   addEventListener('scroll',()=>hdr.classList.toggle('scrolled',scrollY>10));
