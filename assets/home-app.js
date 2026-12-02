@@ -170,6 +170,9 @@ const MAKE_CAT = {
   'ALPINA':4,'ELFIN':3,'FOTON':2,'FPV':2,'FUSO':2,'GEELY':2,'GMC':4,'HINO':2
 };
 // Makes sold in Australia only as EVs or plug-in hybrids. Value: models that are plug-in hybrids (Category 3); all others are electric (Category 4).
+// Mild hybrids (48-volt or 12-volt): Integrity prices every hybrid as Category 3, mild or not (Maria, 02/12/2026; Redbook decides in Aspire).
+const MILD_HYBRID = { 'MAZDA':/\bCX-?\s?(60|90)\b/i, 'VOLVO':/\bB\s?[3-6]\b/i };
+const HYBRID_WORD = /\b(hybrid|mhev|phev|hev|e-?power)\b/i;
 const EV_ONLY_MAKES = { 'BYD':/SEALION\s?6|SHARK|TANG\s?DM/i, 'POLESTAR':/(?!)/, 'ZEEKR':/(?!)/, 'XPENG':/(?!)/, 'LEAPMOTOR':/(?!)/, 'DEEPAL':/(?!)/ };
 
 // Model / fuel exceptions per Integrity Absolute booklet IABSI V3.5, Appendix A.
@@ -371,6 +374,9 @@ function recalcCategory(){
     const want = evMake.test(model) ? 'hybrid' : 'ev';
     if(fuelEl.value==='ice' || (model.length>=2 && fuelEl.value!==want && !state.fuelManual)){ fuelEl.value = want; fuel = want; }
   }
+  // A model that is always a hybrid (including mild hybrids) is priced as Category 3.
+  const mh = MILD_HYBRID[make];
+  if(fuelEl && fuel==='ice' && !state.fuelManual && model.length>=2 && ((mh && mh.test(model)) || HYBRID_WORD.test(model))){ fuelEl.value = 'hybrid'; fuel = 'hybrid'; }
   state.make = make; state.model = model; state.fuel = fuel;
   syncFuelButtons();
   syncDrive();
