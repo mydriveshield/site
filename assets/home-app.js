@@ -770,8 +770,8 @@ function updatePrices(){
       <div class="price-line"><span>${state.roadside==='star5' ? 'Unlimited call-outs · towing 50/100 km · lockout' : '4 call-outs a year · towing 20/50 km'}</span><span>Included</span></div>
       <div class="price-line total"><span>Total (incl. GST)</span><span class="amount">${fmt(rs)}</span></div>`;
     });
-    document.getElementById('rs3-price').textContent = '+'+fmt(ROADSIDE.star3[state.duration-1]);
-    document.getElementById('rs5-price').textContent = '+'+fmt(ROADSIDE.star5[state.duration-1]);
+    document.getElementById('rs3-price').textContent = '+'+fmt(ROADSIDE.star3[state.duration-1])+' for '+state.duration+(state.duration>1?' years':' year');
+    document.getElementById('rs5-price').textContent = '+'+fmt(ROADSIDE.star5[state.duration-1])+' for '+state.duration+(state.duration>1?' years':' year');
     return;
   }
   if(state.product === 'endurance'){
@@ -788,8 +788,8 @@ function updatePrices(){
       ${rs?`<div class="price-line"><span>${rsLabel} (${dur})</span><span>${fmt(rs)}</span></div>`:''}
       <div class="price-line total"><span>Total (incl. GST)</span><span class="amount">${fmt(total)}</span></div>`;
     });
-    document.getElementById('rs3-price').textContent = '+'+fmt(ROADSIDE.star3[state.duration-1]);
-    document.getElementById('rs5-price').textContent = '+'+fmt(ROADSIDE.star5[state.duration-1]);
+    document.getElementById('rs3-price').textContent = '+'+fmt(ROADSIDE.star3[state.duration-1])+' for '+state.duration+(state.duration>1?' years':' year');
+    document.getElementById('rs5-price').textContent = '+'+fmt(ROADSIDE.star5[state.duration-1])+' for '+state.duration+(state.duration>1?' years':' year');
     return;
   }
   if(state.product === 'totalcover' || state.product === 'ev'){
@@ -809,8 +809,8 @@ function updatePrices(){
       ${rs?`<div class="price-line"><span>${rsLabel} (${dur})</span><span>${fmt(rs)}</span></div>`:''}
       <div class="price-line total"><span>Total (incl. GST)</span><span class="amount">${fmt(total)}</span></div>`;
     });
-    document.getElementById('rs3-price').textContent = '+'+fmt(ROADSIDE.star3[state.duration-1]);
-    document.getElementById('rs5-price').textContent = '+'+fmt(ROADSIDE.star5[state.duration-1]);
+    document.getElementById('rs3-price').textContent = '+'+fmt(ROADSIDE.star3[state.duration-1])+' for '+state.duration+(state.duration>1?' years':' year');
+    document.getElementById('rs5-price').textContent = '+'+fmt(ROADSIDE.star5[state.duration-1])+' for '+state.duration+(state.duration>1?' years':' year');
     return;
   }
   if(state.product !== 'absolute') return;
@@ -831,8 +831,8 @@ function updatePrices(){
   lines('ps2-lines'); lines('ps3-lines'); lines('ps4-lines');
 
   // Roadside price previews
-  document.getElementById('rs3-price').textContent = '+'+fmt(ROADSIDE.star3[state.duration-1]);
-  document.getElementById('rs5-price').textContent = '+'+fmt(ROADSIDE.star5[state.duration-1]);
+  document.getElementById('rs3-price').textContent = '+'+fmt(ROADSIDE.star3[state.duration-1])+' for '+state.duration+(state.duration>1?' years':' year');
+  document.getElementById('rs5-price').textContent = '+'+fmt(ROADSIDE.star5[state.duration-1])+' for '+state.duration+(state.duration>1?' years':' year');
 }
 
 // === WIZARD NAVIGATION ===
@@ -938,7 +938,7 @@ function syncVcrNotice(){
   if(box) box.style.display = req ? 'block' : 'none';
   const head = box && box.querySelector('strong'); if(head) head.textContent = (state.product==='totalcover' && radioVal('p-from')!=='private') ? 'Total Cover needs a Vehicle Condition Report unless you are buying the car from a licensed dealer now.' : 'A vehicle condition report by a licensed motor repair shop must be completed.';
   if(tag) tag.textContent = req ? '(required for private purchases)' : '(upload if you have one)';
-  if(hint) hint.style.display = req ? 'none' : '';
+  if(hint) hint.style.display = (!req && radioVal('p-from')==='dealer') ? '' : 'none';
 }
 document.addEventListener('change', e=>{
   if(e.target && e.target.id === 'c-rs-yearonly'){
@@ -1226,7 +1226,7 @@ function showCallback(from){
   const stateSel = document.getElementById('c-state'); if(stateSel && stateSel.value) document.getElementById('cb-state').value = stateSel.value;
   const cbm = document.getElementById('cb-model'); if(cbm && !cbm.value && state.model) cbm.value = state.model;
   const intro = document.getElementById('cb-intro');
-  if(from === 'roadside') intro.textContent = 'Just want roadside assistance? Leave your details and a MyDriveShield consultant will call you within one business day to set up 3-Star or 5-Star cover — no warranty required.';
+  if(from === 'roadside') intro.textContent = 'Just want roadside assistance? Leave your details and a MyDriveShield consultant will call you within one business day to set up 3-Star or 5-Star cover. You don’t need a warranty.';
   else if(from === 'hybrid-ev') intro.textContent = 'Hybrid or electric vehicle? Leave your details and a MyDriveShield consultant will contact you within one business day with details of Integrity\'s Total Cover and EV warranty options for your vehicle.';
   else if(from === 'endurance') intro.textContent = 'Endurance Warranty pricing is customised to your vehicle and coverage option. Leave your details and a MyDriveShield consultant will contact you within one business day with a personalised quote.';
   else if(CAT_LABELS[from]) intro.textContent = 'Leave your details and a MyDriveShield consultant will call you within one business day with a quote for the Integrity ' + CAT_LABELS[from] + '. In the notes, tell us the make, model, year and hours or kilometres.';
