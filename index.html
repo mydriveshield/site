@@ -784,6 +784,18 @@ document.addEventListener('click', function(ev){
           <div class="form-group"><label for="st-email" id="st-email-label">Customer email *</label><input type="email" id="st-email" maxlength="80"></div>
           <div class="form-group"><label for="st-phone">Mobile *</label><input type="tel" id="st-phone" maxlength="20"></div>
         </div>
+        <div class="form-group" id="st-price-wrap" style="display:none;margin-bottom:14px">
+          <label for="st-price">Price to the customer, incl. GST *</label>
+          <input type="text" id="st-price" inputmode="decimal" maxlength="9" autocomplete="off" style="max-width:200px" oninput="staffPriceHint()">
+          <p id="st-price-hint" style="font-size:12.5px;color:var(--gray-500);margin-top:6px"></p>
+        </div>
+        <div class="form-group" style="margin-bottom:14px;display:none" id="st-basis-partner">
+          <label>How did this quote come about? *</label>
+          <div style="display:flex;flex-direction:column;gap:6px;margin-top:6px;font-size:14px">
+            <label style="font-weight:500"><input type="radio" name="st-basis" value="client" style="width:auto"> My client asked me to arrange this quote</label>
+          </div>
+          <p style="font-size:12.5px;color:var(--gray-500);margin-top:6px">Only send a quote your client asked for. Your client answers the six "Before you buy" questions and accepts the product terms themselves on the payment page.</p>
+        </div>
         <div class="form-group" style="margin-bottom:14px" id="st-basis-wrap">
           <label>How did this conversation start? *</label>
           <div style="display:flex;flex-direction:column;gap:6px;margin-top:6px;font-size:14px">
@@ -826,7 +838,7 @@ document.addEventListener('click', function(ev){
               <div class="form-group"><label for="st-ew">Still under a manufacturer's or dealer warranty?</label><select id="st-ew"><option value="">Not asked</option><option value="yes">Yes</option><option value="no">No, it has ended</option><option value="unsure">Not sure</option></select></div>
               <div class="form-group"><label for="st-ewend">If yes, when does it end?</label><input type="date" id="st-ewend"></div>
             </div>
-            <label style="display:flex;gap:10px;align-items:flex-start;padding:12px;background:var(--gray-100);border-radius:var(--r-sm);font-size:13.5px;font-weight:500;line-height:1.5"><input type="checkbox" id="st-qs" style="width:auto;margin-top:3px"> I read the six "Before you buy" questions to the customer in full on this call and they answered Yes to each one.</label>
+            <div id="st-qs-wrap"><label style="display:flex;gap:10px;align-items:flex-start;padding:12px;background:var(--gray-100);border-radius:var(--r-sm);font-size:13.5px;font-weight:500;line-height:1.5"><input type="checkbox" id="st-qs" style="width:auto;margin-top:3px"> I read the six "Before you buy" questions to the customer in full on this call and they answered Yes to each one.</label>
             <details style="margin-top:8px;font-size:13px;color:var(--gray-700)"><summary style="cursor:pointer">Show the six questions to read out</summary>
               <ol style="margin:8px 0 0 18px;padding:0;line-height:1.5">
                 <li>Do you understand that you need to have your vehicle serviced to maintain your warranty, within the requirements detailed in the terms and conditions?</li>
@@ -836,7 +848,7 @@ document.addEventListener('click', function(ev){
                 <li>Do you understand that you do not have to buy an extended warranty, and there may be consumer guarantees under the Australian Consumer Law that give you rights to parts and components of your vehicle being repaired or replaced?</li>
                 <li>Do you know that if you finance the cost of your vehicle and you select this extended warranty, the cost of the warranty will also be financed and will include an interest charge?</li>
               </ol>
-            </details>
+            </details></div>
           </div>
         </details>
         <div class="form-group" style="margin-bottom:14px"><label for="st-note">Internal note (not sent to the customer)</label><input type="text" id="st-note" maxlength="200" placeholder="e.g. buying from dealer Friday, wants 3 years"></div>
@@ -961,7 +973,7 @@ document.addEventListener('click', function(ev){
 <script>(function(){var f=document.querySelector('footer .f-legal');if(!f)return;var d=document.documentElement,r=0;function u(){r=0;var t=f.getBoundingClientRect().top;var on=t<innerHeight;d.classList.toggle('fb-in',on);if(on)d.style.setProperty('--chat-lift',Math.max(64,Math.round(innerHeight-t+8))+'px');var ft=document.querySelector('footer .f-top');d.classList.toggle('fb-hide',on&&!!ft&&(t-ft.getBoundingClientRect().bottom)<72);}addEventListener('scroll',function(){if(!r){r=1;requestAnimationFrame(u);}},{passive:true});addEventListener('resize',u);u();})();</script>
 </footer>
 
-<script src="/assets/home-app.js?v=20261202c"></script>
+<script src="/assets/home-app.js?v=20261202q"></script>
 <script>
   const hdr=document.getElementById('hdr');
   addEventListener('scroll',()=>hdr.classList.toggle('scrolled',scrollY>10));

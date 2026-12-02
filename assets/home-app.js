@@ -1355,8 +1355,12 @@ function staffSession(){
 const staffMode = /[?&]staff=1\b/.test(location.search) ? staffSession() : null;
 let _goStepStaff = null;
 function staffModeChanged(){
-  const partnerPays = staffMode && staffMode.type==='partner' && radioVal('st-mode')==='partner';
-  ['st-basis-wrap','st-consent-wrap'].forEach(id=>{ const e=document.getElementById(id); if(e) e.style.display = partnerPays ? 'none' : ''; });
+  const isP = !!(staffMode && staffMode.type==='partner');
+  const partnerPays = isP && state.product==='roadside' && radioVal('st-mode')==='partner';
+  // Staff choose how the conversation started; partners confirm their own client asked for the quote.
+  const bw = document.getElementById('st-basis-wrap'); if(bw) bw.style.display = isP ? 'none' : '';
+  const bp = document.getElementById('st-basis-partner'); if(bp) bp.style.display = (isP && !partnerPays) ? '' : 'none';
+  const cw = document.getElementById('st-consent-wrap'); if(cw) cw.style.display = partnerPays ? 'none' : '';
   const lab = document.getElementById('st-email-label'); if(lab) lab.textContent = partnerPays ? 'Customer email (optional)' : 'Customer email *';
   const btn = document.getElementById('st-send'); if(btn && !btn.disabled) btn.textContent = partnerPays ? 'Email the pay link to me' : 'Email the pay link';
 }
@@ -1365,6 +1369,24 @@ if(/[?&]staff=1\b/.test(location.search) && !staffMode) location.replace('/staff
 function partnerFig(){
   if(!staffMode || staffMode.type!=='partner' || !staffMode.partner || state.product!=='roadside') return null;
   const t = staffMode.partner[state.roadside==='star5' ? 'star5' : 'star3']; return t ? t[state.duration-1] : null;
+}
+// Partners: roadside at their own price; warranty quotes only if their login has warranty switched on (staffMode.warranty).
+// Warranty quotes from partners are at the list price. Their referral fee is 15% of the warranty (incl. 4WD/AWD surcharge)
+// plus, for a roadside add-on, their roadside commission at the website price (25%). n8n recalculates it; this is for display.
+const isPartnerMode = () => !!(staffMode && staffMode.type==='partner');
+const partnerWarrantyOn = () => isPartnerMode() && !!staffMode.warranty;
+const fmt2 = n => '$'+Number(n).toLocaleString('en-AU',{minimumFractionDigits: n%1 ? 2 : 0, maximumFractionDigits:2});
+function partnerWarrantyFee(p){ return Math.round((0.15*(p.base+p.awd) + p.rs/4)*100)/100; }
+// Staff and Joe may discount down to the lowest price, where MyDriveShield earns nothing (Integrity cost: 56% of the
+// warranty list price, $55 of the 4WD/AWD surcharge, half the roadside price). Never shown to partners.
+function staffFloor(p){ return Math.ceil(p.base*0.56 + (p.awd ? 55 : 0) + p.rs/2); }
+function staffPriceHint(){
+  const h = document.getElementById('st-price-hint'); if(!h) return;
+  const p = calcTotal(), floor = staffFloor(p), v = parseFloat((document.getElementById('st-price').value||'').replace(/[^\d.]/g,''));
+  let t = 'List price '+fmt(p.total)+'. Lowest '+fmt(floor)+' (MyDriveShield earns nothing at that price).';
+  if(Number.isFinite(v) && v < p.total && v >= floor) t += ' Discount '+fmt2(Math.round((p.total-v)*100)/100)+'.';
+  if(Number.isFinite(v) && (v > p.total || v < floor)) t += ' This price is outside the allowed range.';
+  h.textContent = t;
 }
 function quoteSnapshot(){
   const pf = partnerFig();
@@ -1379,7 +1401,7 @@ function quoteSummaryText(q){
 }
 
 function showStaffStep(){
-  if(staffMode.type==='partner' && state.product!=='roadside'){ selectProduct('roadside'); return _goStepStaff(1); }
+  if(isPartnerMode() && !partnerWarrantyOn() && state.product!=='roadside'){ selectProduct('roadside'); return _goStepStaff(1); }
   if(state.product==='roadside' && state.roadside==='none') selectRoadside('star3');
   for(let i=1;i<=4;i++){
     const el = document.getElementById('step-'+i); if(el) el.style.display = 'none';
@@ -1387,9 +1409,16 @@ function showStaffStep(){
   }
   const cb = document.getElementById('step-callback'); if(cb) cb.style.display = 'none';
   const pf = partnerFig();
+  const parts = calcTotal();
+  const pWarranty = isPartnerMode() && state.product!=='roadside';
   document.getElementById('st-summary').textContent = pf
     ? state.roadside.replace('star','')+' Star Roadside Assistance, '+state.duration+(state.duration===1?' year':' years')+'. Your price to the customer: '+fmt(pf.price)+' incl. GST (maximum '+fmt(pf.max)+').'
-    : quoteSummaryText(quoteSnapshot());
+    : quoteSummaryText(quoteSnapshot()) + (pWarranty ? ' Your referral fee if your client buys: '+fmt2(partnerWarrantyFee(parts))+', paid after the 30-day cooling-off period.' : '');
+  // Discount box: staff and Joe only, never partners.
+  const pw = document.getElementById('st-price-wrap');
+  if(pw){ pw.style.display = isPartnerMode() ? 'none' : ''; document.getElementById('st-price').value = parts.total; staffPriceHint(); }
+  document.getElementById('st-qs-wrap').style.display = isPartnerMode() ? 'none' : '';
+  if(isPartnerMode()){ const st = document.getElementById('st-qs'); if(st) st.checked = false; }
   const pm = document.getElementById('st-mode'); pm.style.display = pf ? 'block' : 'none';
   if(pf){ document.getElementById('st-fig-a').textContent = 'You earn '+fmt(pf.commission)+' commission, paid 14 days after the customer pays.';
           document.getElementById('st-fig-b').textContent = 'You pay MyDriveShield '+fmt(pf.buy)+' and keep the difference. We email you the schedule once paid.'; }
@@ -1413,10 +1442,15 @@ if(staffMode){
   const bar = document.createElement('div');
   bar.setAttribute('role','region'); bar.setAttribute('aria-label','Staff mode');
   bar.style.cssText = 'position:sticky;top:0;z-index:999;background:#0B2545;color:#fff;font:600 13px/1.4 system-ui,sans-serif;padding:8px 16px;display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap';
-  bar.innerHTML = '<span>'+(staffMode.type==='partner' ? 'Partner: '+String(staffMode.business||staffMode.name||'').replace(/[<>&"]/g,'')+'. Roadside assistance quotes.' : 'Staff mode: '+String(staffMode.name||'').replace(/[<>&"]/g,'')+'. Build the quote, then email the customer a pay link.')+'</span><a href="/staff/" style="color:#FDBA74">My quotes</a><a href="/staff/?signout=1" style="color:#FDBA74">Sign out</a>';
+  const who = String(staffMode.business||staffMode.name||'').replace(/[<>&"]/g,'');
+  bar.innerHTML = '<span>'+(staffMode.type==='partner'
+      ? 'Partner: '+who+'. '+(partnerWarrantyOn() ? 'Warranty and roadside quotes.' : 'Roadside assistance quotes.')
+      : 'Staff mode: '+String(staffMode.name||'').replace(/[<>&"]/g,'')+'. Build the quote, then email the customer a pay link.')+'</span>'
+    + ((staffMode.type!=='partner' || partnerWarrantyOn()) ? '<a href="#quote" onclick="startWarranty();return false;" style="color:#FDBA74">Warranty quote</a><a href="#quote" onclick="startRoadsideOnly();return false;" style="color:#FDBA74">Roadside only</a>' : '')
+    + '<a href="/staff/" style="color:#FDBA74">My quotes</a><a href="/staff/?signout=1" style="color:#FDBA74">Sign out</a>';
   document.body.prepend(bar);
   document.title = 'Staff quote | MyDriveShield';
-  setTimeout(()=>{ if(staffMode.type==='partner') startRoadsideOnly(); else startWarranty(); }, 0);
+  setTimeout(()=>{ if(staffMode.type==='partner' && !partnerWarrantyOn()) startRoadsideOnly(); else startWarranty(); }, 0);
 }
 
 async function staffSendLink(){
@@ -1424,7 +1458,7 @@ async function staffSendLink(){
   const v = id => (document.getElementById(id).value||'').trim();
   let first=v('st-first'), last=v('st-last'), email=v('st-email'), phone=v('st-phone'), note=v('st-note');
   const basis = radioVal('st-basis');
-  const mode = (staffMode.type==='partner' && radioVal('st-mode')==='partner') ? 'partner' : 'customer';
+  const mode = (staffMode.type==='partner' && state.product==='roadside' && radioVal('st-mode')==='partner') ? 'partner' : 'customer';
   const err = t => { msg.style.display='block'; msg.textContent=t; };
   msg.style.display='none';
   if(!first||!last||!phone||(mode==='customer'&&!email)) return err(mode==='customer' ? 'Please fill in the customer\'s name, email and mobile.' : 'Please fill in the customer\'s name and mobile.');
@@ -1441,11 +1475,23 @@ async function staffSendLink(){
   if(details.postcode && !/^\d{4}$/.test(details.postcode)) return err('The postcode should be 4 digits.');
   if(details.vin && !/^[A-HJ-NPR-Z0-9]{17}$/.test(details.vin)) return err('The VIN should be 17 characters, with no I, O or Q.');
   if(details.ewEnd && details.ew!=='yes') return err('A warranty end date was entered, so choose Yes for the existing warranty question.');
+  if(isPartnerMode()) delete details.qsYes; // the client answers the six questions themselves
+  // Staff and Joe: optional discount. The server checks it again against the list price and the lowest price.
+  let price = null;
+  if(!isPartnerMode()){
+    const parts = calcTotal();
+    const pv = parseFloat((document.getElementById('st-price').value||'').replace(/[^\d.]/g,''));
+    if(!Number.isFinite(pv)) return err('Please enter the price to the customer.');
+    const pc = Math.round(pv*100)/100;
+    if(pc > parts.total) return err('The price cannot be more than the list price of '+fmt(parts.total)+'.');
+    if(pc < staffFloor(parts)) return err('The price cannot be less than '+fmt(staffFloor(parts))+'.');
+    if(pc !== parts.total) price = pc;
+  }
   const s = staffSession(); if(!s){ location.href = '/staff/'; return; }
   const btn = document.getElementById('st-send'); btn.disabled = true; btn.textContent = 'Sending...';
   try{
     const res = await fetch(CONFIG.N8N_STAFF, { method:'POST', headers:{'Content-Type':'application/json'},
-      body: JSON.stringify({ action:'create', sid: s.sid, quote: quoteSnapshot(), customer:{ first, last, email, phone }, basis, note, mode, details }) });
+      body: JSON.stringify({ action:'create', sid: s.sid, quote: quoteSnapshot(), customer:{ first, last, email, phone }, basis, note, mode, details, price }) });
     const d = await res.json();
     if(!d.ok){
       btn.disabled = false; btn.textContent = 'Email the pay link';
@@ -1455,7 +1501,7 @@ async function staffSendLink(){
     btn.textContent = 'Sent';
     email = d.payTo || email;
     const done = document.getElementById('st-done');
-    done.innerHTML = '<strong>Sent to '+email.replace(/[<>&"]/g,'')+'.</strong> Quote '+d.ref+', '+fmt(d.total)+' incl. GST, valid until '+d.expires+'.'+(d.commission ? ' Commission if paid: '+fmt(d.commission)+'.' : '')+'<br>'
+    done.innerHTML = '<strong>Sent to '+email.replace(/[<>&"]/g,'')+'.</strong> Quote '+d.ref+', '+fmt(d.total)+' incl. GST, valid until '+d.expires+'.'+(d.commission ? (isPartnerMode() && state.product!=='roadside' ? ' Referral fee if paid: ' : ' Commission if paid: ')+fmt2(d.commission)+'.' : '')+'<br>'
       + 'Link: <input id="st-link" readonly value="'+d.link+'" style="width:100%;margin:6px 0;font-size:13px"> <button type="button" class="btn btn-outline" style="padding:6px 12px;font-size:13px" onclick="navigator.clipboard&&navigator.clipboard.writeText(document.getElementById(\'st-link\').value);this.textContent=\'Copied\'">Copy link</button> '
       + '<button type="button" class="btn btn-outline" style="padding:6px 12px;font-size:13px" onclick="location.href=\'/?staff=1#quote\'">New quote</button>';
     done.style.display = 'block';
@@ -1478,13 +1524,20 @@ async function staffSendLink(){
         ? 'This quote link has expired. Leave your details and we will call you to confirm the price, or call 0485 007 300.'
         : 'We could not open this quote link. Leave your details and we will call you, or call 0485 007 300.');
       const q = d.quote;
-      window.mdsPayLink = { ref: d.ref, total: d.total, override: !!d.override, plan: q.roadside, duration: q.duration };
+      window.mdsPayLink = { ref: d.ref, total: d.total, override: !!d.override, plan: q.roadside, duration: q.duration, q };
       if(d.override){
-        // Partner price: charge the quoted price for this exact plan; the payment is re-checked against the saved quote server-side.
+        // Partner price or staff discount: charge the quoted price for this exact cover only; the payment is
+        // re-checked against the saved quote server-side. Any change to the cover falls back to the list price.
         const _calcTotal = calcTotal;
-        calcTotal = function(){ const p = window.mdsPayLink;
-          if(p && p.override && state.product==='roadside' && state.roadside===p.plan && state.duration===p.duration) return { base:0, awd:0, rs:p.total, total:p.total };
-          return _calcTotal(); };
+        const same = q2 => state.product===q2.product && state.duration===q2.duration && (state.roadside||'none')===(q2.roadside||'none')
+          && (q2.product==='roadside' || (!!state.awd===!!q2.awd
+            && (q2.product!=='absolute' || state.level===q2.level) && (q2.product!=='endurance' || state.eopt===q2.eopt)
+            && (q2.product!=='totalcover' || (state.tlevel===q2.tlevel && !!state.tcPlus===!!q2.tcPlus)) && (q2.product!=='ev' || state.evplan===q2.evplan)));
+        calcTotal = function(){ const p = window.mdsPayLink, l = _calcTotal();
+          if(!(p && p.override && same(p.q))) return l;
+          if(state.product==='roadside') return { base:0, awd:0, rs:p.total, total:p.total, list:l.total };
+          // Warranty discount: shown as a lower warranty price so the price lines still add up to the total.
+          return Object.assign({}, l, { base: Math.round((l.base - (l.total - p.total))*100)/100, total:p.total, list:l.total }); };
       }
       set('v-make', q.make); onMakeChange(); set('v-model', q.model); set('v-year', q.year); set('v-odo', q.odo);
       if(q.fuel){ set('v-fuel', q.fuel); state.fuelManual = true; }
@@ -1536,6 +1589,7 @@ async function staffSendLink(){
       b.innerHTML = (d.mode==='partner' ? '<strong>Pay link '+d.ref+'</strong> for your customer '+esc2((d.customer||{}).first)+' '+esc2((d.customer||{}).last)+', valid until '+d.expires+'.<br>'
                                          : '<strong>Your quote '+d.ref+'</strong>'+(d.staffName ? ' from '+esc2(d.staffName) : '')+', valid until '+d.expires+'.<br>')
         + quoteSummaryText(quoteSnapshot()).replace(/[<>&]/g,'')
+        + (d.override && q.product!=='roadside' && calcTotal().list > d.total ? '<br>This price includes a discount of '+fmt2(Math.round((calcTotal().list - d.total)*100)/100)+' off the list price of '+fmt2(calcTotal().list)+'.' : '')
         + (Math.round(now)!==Math.round(d.total) ? '<br><strong>The price has changed since your quote was prepared</strong> (quoted '+fmt(d.total)+'). The price above is the current price. Call 0485 007 300 if you have a question.' : '')
         + (d.partner && d.mode!=='partner' ? '<br>'+esc2(d.staffName)+' receives a commission from MyDriveShield if you buy.' : '')
         + (dt ? '<br>We have filled in the details you gave us on the call. Please check them, read the terms, tick the box and pay. Call 0485 007 300 if anything needs changing.'
