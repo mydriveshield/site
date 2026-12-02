@@ -30,7 +30,7 @@ th{font-size:12px;text-transform:uppercase;letter-spacing:.03em;color:var(--g5)}
 .pill{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;font-weight:600;background:var(--g1)}
 .pill.paid{background:#DCFCE7;color:var(--ok)}.pill.opened{background:#DBEAFE;color:#1D4ED8}.pill.expired{background:#FEE2E2;color:var(--bad)}
 .rules{font-size:13.5px;margin:0;padding-left:18px}
-.hide{display:none}
+.hide{display:none!important}
 </style>
 </head>
 <body>
@@ -79,6 +79,19 @@ th{font-size:12px;text-transform:uppercase;letter-spacing:.03em;color:var(--g5)}
     <div class="tbl"><table style="min-width:520px"><thead><tr><th>Plan</th><th>Term</th><th>Your price</th><th>Maximum</th><th>Your commission</th><th>You pay us</th></tr></thead><tbody id="price-rows"></tbody></table></div>
   </section>
 
+  <section class="card hide" id="pw-card">
+    <h1 style="font-size:18px">Warranty referrals</h1>
+    <p class="sub">Build a warranty quote for your client in the normal checkout and email them the pay link. Warranty quotes are at our list price. Your client pays us, and the sale shows here under My sales.</p>
+    <ul class="rules">
+      <li>Your referral fee is 15% of the warranty price your client pays, including any 4WD/AWD surcharge. If you add roadside to the warranty, you also earn your roadside commission at our website price (25%).</li>
+      <li>The fee is payable after the 30-day cooling-off period. No fee is paid on a warranty cancelled within that period.</li>
+      <li>Send a quote only when your client asked for it. Give factual information only. Do not recommend a warranty, level or term.</li>
+      <li>Your client answers the six "Before you buy" questions, reads the PDS and accepts the terms themselves on the payment page. Do not tick them or pay for them.</li>
+      <li>Tell your client that you receive a referral fee from MyDriveShield. The quote email and the payment page say so too.</li>
+      <li>Claims, complaints and discount requests go to MyDriveShield. Call 0485 007 300.</li>
+    </ul>
+  </section>
+
   <section class="card hide" id="rules-card">
     <h1 style="font-size:18px">Rules for pay links</h1>
     <ul class="rules">
@@ -86,7 +99,8 @@ th{font-size:12px;text-transform:uppercase;letter-spacing:.03em;color:var(--g5)}
       <li>Factual information only. Do not recommend a product, level or term. If the customer asks what they should choose, explain the options and let them decide.</li>
       <li>The customer must read the PDS and accept it at checkout. Do not tick it or pay for them.</li>
       <li>Never take card details over the phone.</li>
-      <li>Complaints, claims, disputes, discounts and anything unusual go to the director.</li>
+      <li>Discounts: you can lower the price on the last screen, down to the lowest price shown. Your commission comes out of what is left after the discount, so at the lowest price there is none.</li>
+      <li>Complaints, claims, disputes and anything unusual go to the director.</li>
     </ul>
   </section>
 </main>
@@ -147,7 +161,7 @@ function clearS(){ try{ localStorage.removeItem(KEY); }catch(e){} }
 async function call(body){ const r = await fetch(API, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)}); return r.json(); }
 
 function showLogin(text, cls){
-  ['dash','list','rules-card','ledger-card','prices-card'].forEach(id=>$(id).classList.add('hide'));
+  ['dash','list','rules-card','ledger-card','prices-card','pw-card'].forEach(id=>$(id).classList.add('hide'));
   $('login').classList.remove('hide'); $('who').textContent = '';
   if(text){ $('login-msg').textContent = text; $('login-msg').className = 'msg '+(cls||''); }
 }
@@ -160,6 +174,7 @@ async function showDash(s){
     const r = []; ['star3','star5'].forEach(pl => s.partner[pl].forEach((f,i) => r.push('<tr><td>'+(pl==='star5'?'5':'3')+' Star</td><td>'+(i+1)+(i?' years':' year')+'</td><td>'+money(f.price)+'</td><td>'+money(f.max)+'</td><td>'+money(f.commission)+'</td><td>'+money(f.buy)+'</td></tr>')));
     $('price-rows').innerHTML = r.join('');
     $('rules-card').classList.add('hide');
+    if(s.warranty) $('pw-card').classList.remove('hide');
   }
   $('hello').textContent = 'Hi '+s.name;
   $('who').innerHTML = esc(s.email)+' &middot; <a href="/staff/?signout=1">Sign out</a>';
@@ -201,7 +216,7 @@ $('login-form').addEventListener('submit', async e => {
     history.replaceState(null,'','/staff/');
     try{
       const d = await call({action:'session', t});
-      if(d.ok){ const s = {sid:d.sid, name:d.name, email:d.email, exp:d.exp, type:d.type, business:d.business, partner:d.partner}; setS(s); return showDash(s); }
+      if(d.ok){ const s = {sid:d.sid, name:d.name, email:d.email, exp:d.exp, type:d.type, business:d.business, partner:d.partner, warranty:!!d.warranty}; setS(s); return showDash(s); }
       return showLogin(d.error || 'That sign-in link has expired or was already used. Request a new one.', 'bad');
     }catch(e){ return showLogin('Could not reach the server. Try again.', 'bad'); }
   }
