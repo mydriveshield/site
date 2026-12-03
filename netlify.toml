@@ -17,6 +17,13 @@
   status = 302
   force = true
 
+# Competitor page removed 03/12/2026: Integrity prefers that other companies are not named
+[[redirects]]
+  from = "/presidian-vs-integrity-warranty/*"
+  to   = "/integrity-car-care-warranty/"
+  status = 301
+  force = true
+
 # Spare domains: send every page on these addresses to the same page on the main domain (301, keeps SEO on .com.au)
 [[redirects]]
   from = "https://mydriveshield.au/*"
