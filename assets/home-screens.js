@@ -84,7 +84,7 @@
   // ---- Year: tap a year or type it ----
   const yr = document.createElement('div'); yr.id = 'yr-pick';
   const thisYear = new Date().getFullYear();
-  let chips = ''; for(let y = thisYear; y > thisYear - 12; y--) chips += '<button type="button" class="yr-opt" data-y="' + y + '">' + y + '</button>';
+  let chips = ''; for(let y = thisYear; y > thisYear - 20; y--) chips += '<button type="button" class="yr-opt" data-y="' + y + '">' + y + '</button>';
   yr.innerHTML = '<input type="text" id="yr-q" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="Older car? Type the year, e.g. 1998" autocomplete="off" aria-label="Year of manufacture"><div id="yr-list">' + chips + '</div>';
   $('v-year').insertAdjacentElement('afterend', yr);
   function yrMark(){ const v = $('v-year').value; yr.querySelectorAll('.yr-opt').forEach(b => b.classList.toggle('on', b.dataset.y === v)); }
@@ -117,18 +117,17 @@
       { k:'model', q:'What model is it?', hint:'For example Corolla, Ranger or CX-5.', els:()=>[grp('v-model')], ok:()=> val('v-model').length>=2 || need('__','Please type the model.') },
       { k:'year',  q:'What year was it made?', hint:'Tap a year, or type it for an older car. It is on your registration papers.', els:()=>[grp('v-year')], ok:()=>yearOk() },
       { k:'odo',   q:'How many kilometres has it done?', hint:'The number on the dashboard. Close enough is fine for a price.', els:()=>[grp('v-odo')], ok:()=> (val('v-odo')!=='' && parseInt(val('v-odo'),10)>=0) || need('__','Please type the kilometres.') },
-      { k:'fuel',  q:'What does it run on?', els:()=>[grp('fuel-opts')], skip:isRs, ok:()=> fuelChosen() || need('__','Please choose one.') },
-      { k:'drive', q:'Is it 2WD or 4WD?', hint:'4WD and AWD cost $110 more.', els:()=>[$('drive-group')], skip:isRs, ok:()=> state.driveSet || need('__','Please choose one.') }
+      { k:'fueldrive', q:'Fuel and drive type', hint:'Tap one in each row. 4WD and AWD cost $110 more.', els:()=>[grp('fuel-opts'), $('drive-group')], skip:isRs, ok:()=> (fuelChosen() || need('__','Please choose the fuel type.')) && (state.driveSet || need('__','Please choose 2WD or 4WD.')) }
     ],
     2: [
       { k:'product', q:'Choose your warranty', hint:'These are the warranties your car can have. Tap one.', els:()=>[$('ps-car'), quote.querySelector('#step-2 .product-sel-grid'), $('roadside-only-note')] },
       { k:'level', q:()=> levelCount() === 1 ? 'Your cover, and for how long?' : 'How much cover, and for how long?', hint:()=> levelHint(), hintHtml:true, els:()=>[$('absolute-duration'), $('totalcover-duration'), $('ev-duration'), $('endurance-duration'), $('endurance-enquiry')] }
     ],
     3: [
-      { k:'roadside', q:()=> isRs() ? 'Choose your roadside plan' : 'Add roadside assistance?', hint:'24-hour breakdown help. It starts two working days after you pay.', els:()=>[quote.querySelector('#step-3 .roadside-grid'), $('rs-duration')] }
+      { k:'roadside', q:()=> isRs() ? 'Choose your roadside plan' : 'Add roadside assistance?', hint:'24-hour breakdown help. It starts two working days after you pay.', els:()=>[quote.querySelector('#step-3 .roadside-grid'), $('rs-duration'), quote.querySelector('#step-3 .save-quote')] }
     ],
     4: [
-      { k:'you', q:'Who is the cover for?', els:()=>[grp('c-first'), grp('c-last'), grp('c-email'), grp('c-phone')],
+      { k:'you', q:'Who is the cover for?', els:()=>[grp('c-first'), grp('c-last'), grp('c-email'), grp('c-phone'), quote.querySelector('#step-4 .sq-note')],
         ok:()=> need('c-first','Please type your first name.') && need('c-last','Please type your last name.') && (/^\S+@\S+\.\S+$/.test(val('c-email')) || need('__','Please type your email address.')) && need('c-phone','Please type your phone number.') },
       { k:'addr', q:'Where is the vehicle kept?', els:()=>[grp('c-street'), grp('c-company'), grp('c-suburb'), grp('c-postcode'), grp('c-state')],
         ok:()=> streetOk() && need('c-suburb','Please type the suburb.') && (/^\d{4}$/.test(val('c-postcode')) || need('__','Please type a 4-digit postcode.')) && need('c-state','Please choose the state.') },
@@ -330,8 +329,8 @@
   const later = () => setTimeout(next, 160);
   $('v-make').addEventListener('change', () => { if(cur('make') && $('v-make').value) later(); });
   $('v-year').addEventListener('change', () => { if(cur('year') && $('v-year').value) later(); });
-  quote.querySelectorAll('.fuel-opt').forEach(b => b.addEventListener('click', () => { if(cur('fuel')) later(); }));
-  quote.querySelectorAll('.drive-btn').forEach(b => b.addEventListener('click', () => { if(cur('drive')) later(); }));
+  quote.querySelectorAll('.fuel-opt').forEach(b => b.addEventListener('click', () => { if(cur('fueldrive') && fuelChosen() && state.driveSet) later(); }));
+  quote.querySelectorAll('.drive-btn').forEach(b => b.addEventListener('click', () => { if(cur('fueldrive') && fuelChosen() && state.driveSet) later(); }));
   quote.querySelectorAll('#step-2 .product-sel').forEach(b => b.addEventListener('click', () => { if(cur('product')) later(); }));
   quote.querySelectorAll('#step-3 .roadside-opt').forEach(b => b.addEventListener('click', () => { if(cur('roadside') && !isRs()) later(); }));
   const mm = $('v-model-menu'); mm && mm.addEventListener('click', () => { if(cur('model')) setTimeout(()=>{ if(val('v-model').length>=2) next(); }, 200); });

@@ -1039,7 +1039,7 @@ html.screens #mk-pick,html.screens #yr-pick{display:block}
 .mk-opt,.yr-opt{padding:14px 10px;border:2px solid var(--gray-200);border-radius:var(--r-sm);background:#fff;font-size:17px;font-weight:700;color:var(--navy);text-align:center;cursor:pointer}
 .mk-opt.on,.yr-opt.on{border-color:var(--navy);background:#F0F5FF}
 #yr-list{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
-.yr-opt{padding:14px 4px}
+.yr-opt{padding:11px 4px}
 /* level slider: bigger, with tappable stops */
 .lvs input[type=range]{-webkit-appearance:none;appearance:none;height:40px;background:transparent;margin:14px 0 4px;--p:0%}
 .lvs input[type=range]::-webkit-slider-runnable-track{height:14px;border-radius:7px;background:linear-gradient(to right,var(--orange) var(--p),#E5E7EB var(--p))}
@@ -1087,3 +1087,27 @@ body[data-screen=level] .lvs-count{margin-top:4px}
 .app-pg{flex:1;display:flex;flex-direction:column;gap:6px;min-width:0}
 .app-pg .app-prog{flex:none}
 #app-steps{font-size:12.5px;font-weight:700;color:var(--muted);line-height:1}
+/* Save this quote (step 3) and checkout follow-up note (step 4) */
+.save-quote{margin:-8px 0 22px}
+.sq-toggle{background:none;border:0;padding:6px 0;color:var(--navy);font-weight:700;font-size:15px;text-decoration:underline;cursor:pointer}
+#sq-wrap{margin-top:12px;padding:16px;border:1px solid var(--gray-200);border-radius:var(--r-sm);background:#fff}
+.sq-tick{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.45;color:var(--gray-700);margin:4px 0 14px}
+.sq-tick input{margin-top:3px;flex:none}
+.sq-msg{font-size:14px;font-weight:600;color:#B91C1C;margin-top:10px;min-height:1em}
+.sq-msg.ok{color:#047857}
+.sq-note{font-size:13px;color:var(--gray-500);margin:-6px 0 16px;line-height:1.5}
+.sq-note label{display:inline-flex;gap:6px;align-items:center;margin-left:6px;font-weight:600;color:var(--gray-700);cursor:pointer}
+html.no-save-quote .save-quote,html.no-save-quote .sq-note{display:none!important}
+
+/* Staff, pay-link and classic pages scroll normally (03/12/2026) */
+html.no-snap{scroll-snap-type:none!important}
+html.no-snap #home,html.no-snap .hs-panel,html.no-snap footer{scroll-snap-align:none!important;scroll-snap-stop:normal!important}
+/* Fuel and drive on one screen: compact so both rows fit a phone (03/12/2026) */
+body[data-screen=fueldrive] #fuel-opts{gap:6px}
+body[data-screen=fueldrive] .fuel-opt{padding:8px 12px}
+body[data-screen=fueldrive] .fuel-opt span{font-size:12px;margin-top:1px;line-height:1.25}
+body[data-screen=fueldrive] #drive-group{margin-top:10px}
+body[data-screen=fueldrive] #drive-label,body[data-screen=fueldrive] #drive-note{display:none!important}
+body[data-screen=fueldrive] #drv-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+body[data-screen=fueldrive] .drive-btn{padding:8px 6px;font-size:14px}
+body[data-screen=fueldrive] .drive-btn small{font-size:11.5px}
