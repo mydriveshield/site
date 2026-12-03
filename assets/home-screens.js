@@ -84,7 +84,7 @@
   // ---- Year: tap a year or type it ----
   const yr = document.createElement('div'); yr.id = 'yr-pick';
   const thisYear = new Date().getFullYear();
-  let chips = ''; for(let y = thisYear; y > thisYear - 12; y--) chips += '<button type="button" class="yr-opt" data-y="' + y + '">' + y + '</button>';
+  let chips = ''; for(let y = thisYear; y > thisYear - 20; y--) chips += '<button type="button" class="yr-opt" data-y="' + y + '">' + y + '</button>';
   yr.innerHTML = '<input type="text" id="yr-q" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="Older car? Type the year, e.g. 1998" autocomplete="off" aria-label="Year of manufacture"><div id="yr-list">' + chips + '</div>';
   $('v-year').insertAdjacentElement('afterend', yr);
   function yrMark(){ const v = $('v-year').value; yr.querySelectorAll('.yr-opt').forEach(b => b.classList.toggle('on', b.dataset.y === v)); }
@@ -117,8 +117,7 @@
       { k:'model', q:'What model is it?', hint:'For example Corolla, Ranger or CX-5.', els:()=>[grp('v-model')], ok:()=> val('v-model').length>=2 || need('__','Please type the model.') },
       { k:'year',  q:'What year was it made?', hint:'Tap a year, or type it for an older car. It is on your registration papers.', els:()=>[grp('v-year')], ok:()=>yearOk() },
       { k:'odo',   q:'How many kilometres has it done?', hint:'The number on the dashboard. Close enough is fine for a price.', els:()=>[grp('v-odo')], ok:()=> (val('v-odo')!=='' && parseInt(val('v-odo'),10)>=0) || need('__','Please type the kilometres.') },
-      { k:'fuel',  q:'What does it run on?', els:()=>[grp('fuel-opts')], skip:isRs, ok:()=> fuelChosen() || need('__','Please choose one.') },
-      { k:'drive', q:'Is it 2WD or 4WD?', hint:'4WD and AWD cost $110 more.', els:()=>[$('drive-group')], skip:isRs, ok:()=> state.driveSet || need('__','Please choose one.') }
+      { k:'fueldrive', q:'Fuel and drive type', hint:'Tap one in each row. 4WD and AWD cost $110 more.', els:()=>[grp('fuel-opts'), $('drive-group')], skip:isRs, ok:()=> (fuelChosen() || need('__','Please choose the fuel type.')) && (state.driveSet || need('__','Please choose 2WD or 4WD.')) }
     ],
     2: [
       { k:'product', q:'Choose your warranty', hint:'These are the warranties your car can have. Tap one.', els:()=>[$('ps-car'), quote.querySelector('#step-2 .product-sel-grid'), $('roadside-only-note')] },
@@ -330,8 +329,8 @@
   const later = () => setTimeout(next, 160);
   $('v-make').addEventListener('change', () => { if(cur('make') && $('v-make').value) later(); });
   $('v-year').addEventListener('change', () => { if(cur('year') && $('v-year').value) later(); });
-  quote.querySelectorAll('.fuel-opt').forEach(b => b.addEventListener('click', () => { if(cur('fuel')) later(); }));
-  quote.querySelectorAll('.drive-btn').forEach(b => b.addEventListener('click', () => { if(cur('drive')) later(); }));
+  quote.querySelectorAll('.fuel-opt').forEach(b => b.addEventListener('click', () => { if(cur('fueldrive') && fuelChosen() && state.driveSet) later(); }));
+  quote.querySelectorAll('.drive-btn').forEach(b => b.addEventListener('click', () => { if(cur('fueldrive') && fuelChosen() && state.driveSet) later(); }));
   quote.querySelectorAll('#step-2 .product-sel').forEach(b => b.addEventListener('click', () => { if(cur('product')) later(); }));
   quote.querySelectorAll('#step-3 .roadside-opt').forEach(b => b.addEventListener('click', () => { if(cur('roadside') && !isRs()) later(); }));
   const mm = $('v-model-menu'); mm && mm.addEventListener('click', () => { if(cur('model')) setTimeout(()=>{ if(val('v-model').length>=2) next(); }, 200); });
