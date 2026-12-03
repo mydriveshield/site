@@ -1407,6 +1407,8 @@ function staffModeChanged(){
   const btn = document.getElementById('st-send'); if(btn && !btn.disabled) btn.textContent = partnerPays ? 'Email the pay link to me' : 'Email the pay link';
 }
 if(/[?&]staff=1\b/.test(location.search) && !staffMode) location.replace('/staff/');
+// Staff quotes, pay links and ?classic=1 are one long page: no full-screen snapping or wheel paging (it skipped the quote questions and made the page flicker).
+if(/[?&](staff=1|classic=1)\b/.test(location.search) || /[?&]q=[A-Za-z0-9_-]{16,64}/.test(location.search)) document.documentElement.classList.add('no-snap');
 
 function partnerFig(){
   if(!staffMode || staffMode.type!=='partner' || !staffMode.partner || state.product!=='roadside') return null;
@@ -1671,7 +1673,7 @@ updatePrices();
 // Desktop: one mouse-wheel or trackpad flick moves one full screen (01/12/2026).
 // CSS snapping handles the keyboard; this handles the wheel, which browsers otherwise snap back for small scrolls.
 (function(){
-  if(!matchMedia('(min-width:821px)').matches)return;
+  if(!matchMedia('(min-width:821px)').matches||document.documentElement.classList.contains('no-snap'))return;
   var hdr=document.getElementById('hdr');
   var secs=[document.getElementById('home'),document.querySelector('.hs-panel'),document.querySelector('footer')].filter(Boolean);
   if(secs.length<3)return;
