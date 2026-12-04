@@ -769,7 +769,24 @@ function calcTotal(){
 
 function fmt(n){ return '$'+n.toLocaleString('en-AU'); }
 
-function updatePrices(){
+// Klarna Pay in 4 message under each price summary, for totals up to A$2,000 (Klarna's Pay in 4 limit).
+const KLARNA_MAX = 2000;
+function klarnaMsgHtml(total){
+  if(!(total > 0 && total <= KLARNA_MAX)) return '';
+  const part = (Math.round(total * 100) / 4 / 100).toLocaleString('en-AU', { minimumFractionDigits:2, maximumFractionDigits:2 });
+  return '<span class="bnpl-badge">Klarna</span> <span>Or 4 interest-free payments of <b>$' + part + '</b>, every 2 weeks. Choose Klarna at checkout. Subject to Klarna approval; fees may apply. <a href="https://www.klarna.com/au/payments/pay-in-4/" target="_blank" rel="noopener">How it works</a></span>';
+}
+function updateBnplMsg(){
+  let total = 0; try{ total = calcTotal().total; }catch(e){}
+  const html = klarnaMsgHtml(total);
+  document.querySelectorAll('.price-summary').forEach(box=>{
+    let m = box.querySelector('.bnpl-msg');
+    if(!m){ m = document.createElement('p'); m.className = 'bnpl-msg'; box.appendChild(m); }
+    m.innerHTML = html; m.style.display = html ? '' : 'none';
+  });
+}
+function updatePrices(){ updatePricesCore(); updateBnplMsg(); }
+function updatePricesCore(){
   if(state.product === 'roadside'){
     const {rs} = calcTotal();
     const dur = state.duration===1?'1 Year':state.duration+' Years';
