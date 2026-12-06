@@ -1141,7 +1141,9 @@ function journeyPayload(){
 function quoteLeadPayload(extra){
   const t = calcTotal();
   return Object.assign({ product: productLabel(), total: t.total, page: location.pathname,
-    ...vehiclePayload(), ...journeyPayload(), at: new Date().toISOString() }, extra);
+    ...vehiclePayload(), ...journeyPayload(),
+    restore: { p: state.product, lv: state.level, eo: state.eopt, tl: state.tlevel, tp: !!state.tcPlus, ev: state.evplan },
+    at: new Date().toISOString() }, extra);
 }
 function postQuoteLead(body){
   if(!CONFIG.SAVE_QUOTE_ON) return Promise.resolve(new Response('{"ok":false}'));
@@ -1615,6 +1617,39 @@ async function staffSendLink(){
     done.style.display = 'block';
   }catch(e){ btn.disabled = false; btn.textContent = 'Email the pay link'; err('Could not reach the quote server. Check your connection and try again.'); }
 }
+
+// Customer opens the "Buy online" link from their saved-quote email: /?sq=SQ-XXXXXX
+// Takes them straight back to their own quote at the details step, so they do not start again.
+(function(){
+  const m = location.search.match(/[?&]sq=(SQ-[A-Z0-9]{6})\b/); if(!m || staffMode || /[?&]q=/.test(location.search)) return;
+  const ref = m[1];
+  const set = (id,v)=>{ const e=document.getElementById(id); if(e && v!=null && v!=='') e.value = v; };
+  fetch(CONFIG.N8N_SAVE_QUOTE, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ action:'load', ref }) })
+    .then(r=>r.json()).then(d=>{
+      if(!d || !d.ok || !d.quote) return; // unknown or expired: the normal quote opens
+      const q = d.quote, r = q.restore || {};
+      if(!q.make || !r.p) return;
+      set('v-make', q.make); onMakeChange(); set('v-model', q.model); set('v-year', q.year); set('v-odo', q.odo);
+      if(q.fuel){ set('v-fuel', q.fuel); state.fuelManual = true; }
+      recalcCategory();
+      if(r.p!=='roadside') setDrive(!!q.awd, true);
+      selectProduct(r.p);
+      goStep(2);
+      if(r.p==='absolute' && r.lv) selectLevel(r.lv);
+      if(r.p==='endurance' && r.eo) selectEndOption(r.eo);
+      if(r.p==='totalcover' && r.tl){ setTcPlus(!!r.tp); selectTcLevel(r.tl); }
+      if(r.p==='ev' && r.ev) selectEvPlan(r.ev);
+      if(q.duration) selectDuration(q.duration);
+      if(q.roadside) selectRoadside(q.roadside);
+      goStep(3);
+      set('c-first', d.first); set('c-email', d.email);
+      const s3 = document.getElementById('step-3');
+      if(s3){ const b = document.createElement('div');
+        b.style.cssText = 'margin:0 0 18px;padding:14px 16px;border-radius:var(--r-sm);background:#EEF6FF;border:1px solid #BFDBFE;font-size:14px;line-height:1.5;color:var(--gray-700)';
+        b.textContent = 'Welcome back'+(d.first ? ', '+String(d.first).replace(/[<>&"]/g,'') : '')+'. Your quote is ready. Add your details to finish. The final price is confirmed at checkout.';
+        s3.insertBefore(b, s3.firstChild); }
+    }).catch(()=>{});
+})();
 
 // Customer opens a pay link: /?q=<token>
 (function(){
