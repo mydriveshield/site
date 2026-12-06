@@ -1091,10 +1091,31 @@ function initStripe(){
 // === SAVE THIS QUOTE / UNFINISHED CHECKOUT ===
 // Price is shown first with no details needed. Customers can ask for the quote by email, and if they
 // start checkout and leave, the details they typed are kept so we can follow up (unless they opt out).
+// What the customer looked at before saving: levels tried in order and whether they changed the term.
+// Sent with the saved quote so the follow-up email can say where they stopped. Nothing here is shown to the customer.
+const journey = { levels: [], terms: [] };
+function curLevelLabel(){
+  return state.product==='absolute' ? 'Level '+state.level : state.product==='totalcover' ? 'Level '+state.tlevel
+    : state.product==='endurance' ? 'Option '+state.eopt : state.product==='ev' ? 'Plan '+state.evplan : '';
+}
+(function(){
+  const idOf = e => { for(let n = e.target; n && n !== document; n = n.parentElement){ if(n.id && (/^(lv[1-4]|tl[1-3]|eo[1-4]|ev[ACD])$/.test(n.id) || /^(d|rd|ed|td|vd)[1-5]$/.test(n.id))) return n.id; } return ''; };
+  document.addEventListener('click', e => {
+    const id = idOf(e); if(!id) return;
+    const isTerm = /^(d|rd|ed|td|vd)\d$/.test(id);
+    const arr = isTerm ? journey.terms : journey.levels;
+    const read = () => isTerm ? String(state.duration) : curLevelLabel();
+    if(!arr.length) arr.push(read());
+    setTimeout(() => { const v = read(); if(v && arr[arr.length-1] !== v) arr.push(v); }, 0);
+  }, true);
+})();
+function journeyPayload(){
+  return { viewed: journey.levels.join(' then '), termPath: journey.terms.join(' then '), termTouched: journey.terms.length ? 'changed' : 'default' };
+}
 function quoteLeadPayload(extra){
   const t = calcTotal();
   return Object.assign({ product: productLabel(), total: t.total, page: location.pathname,
-    ...vehiclePayload(), at: new Date().toISOString() }, extra);
+    ...vehiclePayload(), ...journeyPayload(), at: new Date().toISOString() }, extra);
 }
 function postQuoteLead(body){
   if(!CONFIG.SAVE_QUOTE_ON) return Promise.resolve(new Response('{"ok":false}'));
