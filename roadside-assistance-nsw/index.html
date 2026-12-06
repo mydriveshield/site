@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roadside Assistance NSW: 24/7 from $88 | MyDriveShield</title>
+<meta name="description" content="24/7 roadside assistance anywhere in New South Wales and Australia-wide. 3 Star $88 a year, 5 Star $154. No club membership needed. NRMA prices compared.">
+<link rel="canonical" href="https://mydriveshield.com.au/roadside-assistance-nsw/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Roadside Assistance NSW: 24/7 from $88 | MyDriveShield">
+<meta property="og:description" content="24/7 roadside assistance anywhere in New South Wales and Australia-wide. 3 Star $88 a year, 5 Star $154. No club membership needed. NRMA prices compared.">
+<meta property="og:url" content="https://mydriveshield.com.au/roadside-assistance-nsw/">
+<meta property="og:image" content="https://mydriveshield.com.au/img/hero/roadside-1920.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=20261201g">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HZMK5CPS6Z"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-HZMK5CPS6Z');
+gtag('config', 'AW-18308478534');
+
+// === MyDriveShield conversion tracking ===
+// LABELS: Google Ads conversion labels (Goals > Conversions > action > Tag setup > "Use Google tag" > event snippet).
+// An empty label means "GA4 event only, no Google Ads conversion" so nothing breaks before the actions exist.
+window.MDS_TRACK = {
+  ADS_ID: 'AW-18308478534',
+  LEAD_VALUE: 150, // fixed AUD value sent to Google Ads per lead (quote_request, partner_lead); not revenue
+  LABELS: {
+    purchase:         'tcI1CKDY99IcEMbslJpE',   // existing: Purchase (fires on /confirmation)
+    quote_request:    '_mIwCMPciOscEMbslJpE',                       // Request a callback / quote form submitted (PRIMARY)
+    partner_lead:     'e_flCMbciOscEMbslJpE',                       // Partner portal lead submitted (PRIMARY)
+    checkout_details: 'dGKwCMnciOscEMbslJpE',                       // Customer details entered at payment step (secondary)
+    phone_click:      'NZGqCMzciOscEMbslJpE'                        // Tap on a tel: link (secondary)
+  }
+};
+// mdsTrack(name, params): sends a GA4 event and, when a label is configured, a Google Ads conversion.
+window.mdsTrack = function(name, params){
+  try{
+    var p = Object.assign({}, params || {});
+    gtag('event', name, p);
+    if(name === 'quote_request' || name === 'partner_lead') gtag('event', 'generate_lead', p);
+    var lbl = window.MDS_TRACK.LABELS[name];
+    if(lbl){
+      var ads = Object.assign({ send_to: window.MDS_TRACK.ADS_ID + '/' + lbl }, p);
+      // Leads carry the customer's estimated quote as GA4 'value' for reporting, but that is not
+      // revenue. Google Ads gets a fixed lead value so conv. value / ROAS reflect money received.
+      if(name === 'quote_request' || name === 'partner_lead'){ ads.estimated_quote = p.value || 0; ads.value = window.MDS_TRACK.LEAD_VALUE; }
+      gtag('event', 'conversion', ads);
+    }
+  }catch(e){}
+};
+// Phone click tracking on any tel: link
+document.addEventListener('click', function(ev){
+  var a = ev.target && ev.target.closest ? ev.target.closest('a[href^="tel:"]') : null;
+  if(a) window.mdsTrack('phone_click', { phone_number: a.getAttribute('href').replace('tel:',''), page_path: location.pathname });
+}, true);
+</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://mydriveshield.com.au/"}, {"@type": "ListItem", "position": 2, "name": "Roadside assistance", "item": "https://mydriveshield.com.au/roadside-assistance/"}, {"@type": "ListItem", "position": 3, "name": "Roadside assistance NSW", "item": "https://mydriveshield.com.au/roadside-assistance-nsw/"}]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does MyDriveShield roadside assistance cover all of New South Wales?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Cover applies anywhere in New South Wales and across the rest of Australia, 24 hours a day, 7 days a week. Towing limits depend on whether you break down in a town (metro limit) or outside one (country limit)."}}, {"@type": "Question", "name": "How much is roadside assistance in NSW?", "acceptedAnswer": {"@type": "Answer", "text": "MyDriveShield 3 Star is $88 a year and 5 Star is $154 a year, the same price in every state. NRMA's own published prices for a new member start at $124 a year (taken 30/11/2026)."}}, {"@type": "Question", "name": "Do I need to be a NRMA member to get roadside assistance in NSW?", "acceptedAnswer": {"@type": "Answer", "text": "No. MyDriveShield roadside is a standalone plan with no club membership and no warranty needed. It is provided by Extended Dealer Services Pty Ltd (EDS)."}}, {"@type": "Question", "name": "Does my plan work if I drive interstate from NSW?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The same plan covers you in every state and territory, so a trip interstate needs no extra cover."}}, {"@type": "Question", "name": "When does cover start?", "acceptedAnswer": {"@type": "Answer", "text": "Two working days after payment, with a $160 emergency join-up fee if you need help before then."}}]}, {"@context": "https://schema.org", "@type": "Service", "name": "Roadside assistance NSW", "serviceType": "Roadside assistance", "areaServed": [{"@type": "State", "name": "New South Wales"}, {"@type": "Country", "name": "Australia"}], "provider": {"@type": "Organization", "name": "MyDriveShield", "url": "https://mydriveshield.com.au/", "logo": {"@type": "ImageObject", "url": "https://mydriveshield.com.au/apple-touch-icon.png"}}, "offers": [{"@type": "Offer", "name": "3 Star, 1 year", "price": "88", "priceCurrency": "AUD"}, {"@type": "Offer", "name": "5 Star, 1 year", "price": "154", "priceCurrency": "AUD"}]}]</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Roadside assistance NSW: 24/7 cover from $88 a year", "description": "24/7 roadside assistance anywhere in New South Wales and Australia-wide. 3 Star $88 a year, 5 Star $154. No club membership needed. NRMA prices compared.", "url": "https://mydriveshield.com.au/roadside-assistance-nsw/", "mainEntityOfPage": "https://mydriveshield.com.au/roadside-assistance-nsw/", "datePublished": "2026-12-06", "dateModified": "2026-12-06", "inLanguage": "en-AU", "author": {"@type": "Organization", "name": "MyDriveShield", "url": "https://mydriveshield.com.au/", "logo": {"@type": "ImageObject", "url": "https://mydriveshield.com.au/apple-touch-icon.png"}}, "publisher": {"@type": "Organization", "name": "MyDriveShield", "url": "https://mydriveshield.com.au/", "logo": {"@type": "ImageObject", "url": "https://mydriveshield.com.au/apple-touch-icon.png"}}, "image": "https://mydriveshield.com.au/img/hero/roadside-1920.jpg"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="ic-repair" viewBox="0 0 64 64">
+      <rect x="4" y="4" width="56" height="56" rx="16" fill="#EAF0FA"/>
+      <path d="M12 40v-6.5c0-1.3.8-2.4 2-2.8l5.2-1.7 5.3-7.2c.8-1.1 2-1.8 3.4-1.8h11.6c1.4 0 2.7.7 3.5 1.8l4.3 6.2 3.4 1.1c1.4.5 2.3 1.7 2.3 3.2V40" fill="#fff" stroke="#0B2545" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M10 40h44" stroke="#0B2545" stroke-width="2.6" stroke-linecap="round"/>
+      <circle cx="21" cy="41" r="4.6" fill="#fff" stroke="#0B2545" stroke-width="2.6"/>
+      <circle cx="43" cy="41" r="4.6" fill="#fff" stroke="#0B2545" stroke-width="2.6"/>
+      <path d="M26 29.5h14" stroke="#0B2545" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M44.5 11.5a6 6 0 0 0-6.8 7.9l-6.2 6.2 2.9 2.9 6.2-6.2a6 6 0 0 0 7.9-6.8l-3.4 3.4-2.6-.6-.6-2.6z" fill="#F97316" stroke="#C2410C" stroke-width="1.2" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="ic-breakdown" viewBox="0 0 64 64">
+      <rect x="4" y="4" width="56" height="56" rx="16" fill="#EAF0FA"/>
+      <path d="M8 44v-6.5c0-1.3.8-2.4 2-2.8l5.2-1.7 5.3-7.2c.8-1.1 2-1.8 3.4-1.8h9.6c1.4 0 2.7.7 3.5 1.8l4.3 6.2 3.4 1.1c1.4.5 2.3 1.7 2.3 3.2V44" fill="#fff" stroke="#0B2545" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M6 44h42" stroke="#0B2545" stroke-width="2.6" stroke-linecap="round"/>
+      <circle cx="17" cy="45" r="4.6" fill="#fff" stroke="#0B2545" stroke-width="2.6"/>
+      <circle cx="37" cy="45" r="4.6" fill="#fff" stroke="#0B2545" stroke-width="2.6"/>
+      <path d="M48.5 12.5l9 15.6c.5.9-.1 2-1.2 2H40.7c-1 0-1.7-1.1-1.2-2l9-15.6c.5-.9 1.7-.9 2 0z" fill="#F97316" stroke="#C2410C" stroke-width="1.2" stroke-linejoin="round"/>
+      <path d="M49 18v5.2" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+      <circle cx="49" cy="26.4" r="1.4" fill="#fff"/>
+    </symbol>
+    <symbol id="ic-warranty" viewBox="0 0 64 64">
+      <rect x="4" y="4" width="56" height="56" rx="16" fill="#EAF0FA"/>
+      <path d="M32 10l17 6v13.5c0 11.2-7.2 20.3-17 24.5-9.8-4.2-17-13.3-17-24.5V16z" fill="#fff" stroke="#0B2545" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M32 15.5l12 4.2v9.8c0 8-4.9 14.8-12 18.2" fill="#DCE6F5"/>
+      <circle cx="32" cy="31" r="7.2" fill="#F97316" stroke="#C2410C" stroke-width="1.2"/>
+      <circle cx="32" cy="31" r="2.8" fill="#fff"/>
+      <path d="M32 21.4v3M32 37.6v3M22.4 31h3M38.6 31h3M25.2 24.2l2.1 2.1M36.7 35.7l2.1 2.1M38.8 24.2l-2.1 2.1M27.3 35.7l-2.1 2.1" stroke="#C2410C" stroke-width="2.4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="ic-roadside" viewBox="0 0 64 64">
+      <rect x="4" y="4" width="56" height="56" rx="16" fill="#EAF0FA"/>
+      <path d="M14 54c0-8 8-9 13-13s3-9 9-12 12-3 12-11" fill="none" stroke="#0B2545" stroke-width="7" stroke-linecap="round"/>
+      <path d="M14 54c0-8 8-9 13-13s3-9 9-12 12-3 12-11" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="3 4"/>
+      <path d="M46 8.5a7 7 0 0 0-7 7c0 5.3 7 11.5 7 11.5s7-6.2 7-11.5a7 7 0 0 0-7-7z" fill="#F97316" stroke="#C2410C" stroke-width="1.2"/>
+      <path d="M46 12.3v6.4M42.8 15.5h6.4" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header id="hdr">
+  <div class="wrap">
+    <nav>
+      <a href="/" class="logo" aria-label="MyDriveShield home">
+        <svg class="mark" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="MyDriveShield"><circle cx="24" cy="24" r="21" fill="#F97316"/><circle cx="24" cy="24" r="17.5" stroke="#0B2545" stroke-width="1.3" opacity=".5"/><path d="M10 33c9-2.5 19-2.5 28 0" stroke="#0B2545" stroke-width="2" stroke-linecap="round" opacity=".8"/><path d="M19 33c1.2-7.5 3-13.5 5-19 2 5.5 3.8 11.5 5 19" stroke="#0B2545" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 20v2.6M24 27v2.6" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <b>MyDrive<span class="o">Shield</span><span class="tm" aria-hidden="true" style="font-family:Arial,Helvetica,sans-serif;font-size:.45em;font-weight:500;line-height:1;vertical-align:top;margin-left:2px;letter-spacing:0">™</span></b>
+      </a>
+      <div class="menu" id="menu">
+        <a href="/extended-car-warranty/">Warranty</a>
+        <a href="/roadside-assistance/">Roadside</a>
+        <a href="/private-sale-car-warranty/">Private sale</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/documents/">Documents</a>
+        <a href="/partners">Partners</a>
+        <a href="/#contact">Contact</a>
+        <div class="mm" onclick="if(event.target.closest('a'))this.parentNode.classList.remove('open')"><a class="mm-cta" href="/?start=warranty#quote">Get my instant price</a><div class="mm-sec"><p class="mm-st"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Warranties</p><div class="mm-grid"><a href="/extended-car-warranty/">Car, ute or 4WD</a><a href="/caravan-warranty/">Caravan</a><a href="/motorhome-warranty/">Motorhome</a><a href="/motorbike-warranty/">Motorbike</a><a href="/boat-warranty/">Boat</a><a href="/jet-ski-warranty/">Jet ski</a><a href="/truck-warranty/">Truck</a><a href="/machinery-warranty/">Machinery</a><a class="mm-wide" href="/roadside-assistance/">Roadside assistance</a></div></div><div class="mm-sec"><p class="mm-st"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M5.6 5.6l3.9 3.9M14.5 14.5l3.9 3.9M18.4 5.6l-3.9 3.9M9.5 14.5l-3.9 3.9"/></svg>Help and claims</p><div class="mm-list"><a class="mm-row" href="tel:1800357227"><i><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></i><span><b>Make a claim</b><small>Call 1800 357 227</small></span><span class="mm-go" aria-hidden="true">&rsaquo;</span></a><a class="mm-row" href="tel:1800422772"><i><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17V9h9l3 4h5v4"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg></i><span><b>Broken down? Roadside</b><small>Call 1800 422 772</small></span><span class="mm-go" aria-hidden="true">&rsaquo;</span></a><a class="mm-row" href="/faq/"><i><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6"/><path d="M12 17h.01"/></svg></i><span><b>Common questions</b></span><span class="mm-go" aria-hidden="true">&rsaquo;</span></a><a class="mm-row" href="/documents/"><i><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></i><span><b>Product terms and forms</b></span><span class="mm-go" aria-hidden="true">&rsaquo;</span></a><a class="mm-row" href="/docs/vehicle-condition-report.pdf" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></i><span><b>Condition report form</b><small>For your mechanic (PDF)</small></span><span class="mm-go" aria-hidden="true">&rsaquo;</span></a><a class="mm-row" href="/private-sale-car-warranty/"><i><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg></i><span><b>Bought a car privately?</b></span><span class="mm-go" aria-hidden="true">&rsaquo;</span></a></div></div><div class="mm-sec"><p class="mm-st"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Talk to us</p><div class="mm-btns"><a class="mm-mail" href="mailto:quotes@mydriveshield.com.au"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6 8.5-6"/></svg>Email us</a><a class="mm-call" href="tel:0485007300"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>Call us</a></div></div><p class="mm-foot"><a href="/search/">Search the site</a><a href="/partners">Partner login</a></p></div>
+      </div>
+      <div class="nav-cta">
+        <a href="/search/" class="nav-search" aria-label="Search this site" title="Search"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></a>
+        <a href="/?start=warranty#quote" class="btn btn-primary btn-pill">Get my price</a>
+        <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+      </div>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/roadside-assistance/">Roadside assistance</a> / <span aria-current="page">NSW</span></nav>
+    <h1>Roadside assistance NSW: 24/7 cover from $88 a year</h1>
+    <p>Roadside help anywhere in New South Wales, and the rest of Australia, 24 hours a day, 7 days a week. 3 Star is $88 a year and 5 Star is $154 a year. No club membership or warranty needed.</p>
+    <div class="hx-actions"><a href="/?start=roadside#quote" class="btn btn-primary btn-lg">Buy roadside from $88</a></div>
+  </div>
+</section>
+<div class="doc">
+<p><b>Short answer:</b> MyDriveShield roadside assistance costs the same in NSW as everywhere else: <b>$88 a year</b> for 3 Star and <b>$154 a year</b> for 5 Star, or less a year on multi-year plans. Breakdowns anywhere in New South Wales are covered. The call-out line, 1800 422 772, is open 24/7.</p>
+<div class="toc"><b>On this page</b><ul><li><a href="#plans">Plans and prices</a></li><li><a href="#club">Compared with NRMA</a></li><li><a href="#towing">Towing in NSW</a></li><li><a href="#interstate">Driving interstate</a></li><li><a href="#call">How to call</a></li><li><a href="#faq">Common questions</a></li></ul></div>
+<details class="more" open><summary><h2 id="plans">Roadside assistance plans and prices in NSW</h2></summary>
+<div class="ptable-wrap"><table class="ptable"><thead><tr><th scope="col">Plan</th><th scope="col">1 year</th><th scope="col">2 years</th><th scope="col">3 years</th><th scope="col">4 years</th><th scope="col">5 years</th></tr></thead><tbody><tr><td>3 Star</td><td>$88</td><td>$176</td><td>$264</td><td>$352</td><td>$440</td></tr><tr><td>5 Star</td><td>$154</td><td>$300</td><td>$398</td><td>$510</td><td>$610</td></tr></tbody></table></div>
+<p>Prices include GST. 3 Star includes 4 call-outs a year, towing up to 20 km in a town or 50 km in the country, jumpstarts, a flat tyre change with your roadworthy spare and up to 10 litres of emergency fuel (fuel at your cost). 5 Star adds unlimited call-outs, towing up to 50 km in a town or 100 km in the country, lockout help, and car hire and accommodation if you break down more than 100 km from home. <a href="/roadside-assistance/">Full plan details</a>.</p>
+</details>
+<details class="more"><summary><h2 id="club">NSW roadside assistance prices: MyDriveShield and NRMA</h2></summary>
+<p>NRMA's plans as published on NRMA's own website, for one vehicle, new member, paid yearly, next to ours.</p>
+<div class="ptable-wrap"><table class="ptable"><thead><tr><th scope="col">Plan</th><th scope="col">Price a year</th><th scope="col">Town towing</th><th scope="col">Country towing</th><th scope="col">Notes</th></tr></thead><tbody><tr><td><b>MyDriveShield 3 Star</b></td><td><b>$88</b></td><td>20 km</td><td>50 km</td><td>4 call-outs a year</td></tr><tr><td><b>MyDriveShield 5 Star</b></td><td><b>$154</b></td><td>50 km</td><td>100 km</td><td>Unlimited call-outs, lockout, car hire and accommodation more than 100 km from home</td></tr><tr><td>NRMA Basic Care</td><td>$124</td><td>Not on price page</td><td>Not on price page</td><td></td></tr><tr><td>NRMA Complete Care</td><td>$249</td><td>Not on price page</td><td>Not on price page</td><td></td></tr><tr><td>NRMA Ultimate Care</td><td>$309</td><td>Not on price page</td><td>Not on price page</td><td></td></tr></tbody></table></div>
+<p>Source: <a href="https://www.mynrma.com.au/roadside-assistance/price-change-2026" rel="nofollow noopener" target="_blank">NRMA 2026 price change</a>, taken 30/11/2026. Standard tier prices from 17/09/2026. NRMA's price page does not list towing distances or call-out limits. Club roadside comes with club membership and member benefits; ours is a standalone plan. Club prices change, usually once a year, so check the club's site before you buy. MyDriveShield is not affiliated with NRMA. All clubs: <a href="/roadside-assistance-cost/">roadside assistance cost compared</a>.</p>
+</details>
+<details class="more"><summary><h2 id="towing">Towing in NSW: town and country limits</h2></summary>
+<p>If you break down in Sydney, Newcastle, Wollongong, the Central Coast or any regional town such as Dubbo, Tamworth or Wagga Wagga, the town (metro) towing limit applies: 20 km on 3 Star and 50 km on 5 Star, to the nearest repairer or place of safety.</p>
+<p>On long country runs such as the Newell or New England highways, the country limit is the one that matters: 50 km on 3 Star and 100 km on 5 Star.</p>
+<p>Towing further, or to a repairer of your choice, can be arranged. The tow operator quotes it and you pay them at the time.</p>
+</details>
+<details class="more"><summary><h2 id="interstate">Driving interstate from NSW</h2></summary>
+<p>Cover is Australia-wide, so the same plan works in every state and territory. You don't need extra cover for a holiday drive or a move interstate. Towing covers vehicles up to 3.5 tonnes and 5.5 metres.</p>
+</details>
+<details class="more"><summary><h2 id="call">24/7 roadside assistance in NSW: how to call</h2></summary>
+<p>Call <a href="tel:1800422772">1800 422 772</a>, open 24 hours a day, 7 days a week. Have your registration number ready. Our sales line, 0485 007 300, is for buying and order questions, not breakdowns.</p>
+</details>
+<details class="more"><summary><h2 id="faq">Roadside assistance NSW: common questions</h2></summary>
+<div class="faq" style="margin:0"><div class="qa"><button aria-expanded="false">Does MyDriveShield roadside assistance cover all of New South Wales?<span class="plus">+</span></button><div class="ans"><p>Yes. Cover applies anywhere in New South Wales and across the rest of Australia, 24 hours a day, 7 days a week. Towing limits depend on whether you break down in a town (metro limit) or outside one (country limit).</p></div></div><div class="qa"><button aria-expanded="false">How much is roadside assistance in NSW?<span class="plus">+</span></button><div class="ans"><p>MyDriveShield 3 Star is $88 a year and 5 Star is $154 a year, the same price in every state. NRMA&#x27;s own published prices for a new member start at $124 a year (taken 30/11/2026).</p></div></div><div class="qa"><button aria-expanded="false">Do I need to be a NRMA member to get roadside assistance in NSW?<span class="plus">+</span></button><div class="ans"><p>No. MyDriveShield roadside is a standalone plan with no club membership and no warranty needed. It is provided by Extended Dealer Services Pty Ltd (EDS).</p></div></div><div class="qa"><button aria-expanded="false">Does my plan work if I drive interstate from NSW?<span class="plus">+</span></button><div class="ans"><p>Yes. The same plan covers you in every state and territory, so a trip interstate needs no extra cover.</p></div></div><div class="qa"><button aria-expanded="false">When does cover start?<span class="plus">+</span></button><div class="ans"><p>Two working days after payment, with a $160 emergency join-up fee if you need help before then.</p></div></div></div>
+</details>
+<p>This is a summary. Benefits, limits and conditions are set out in the EDS roadside membership terms, sent with your membership confirmation. Membership fees are non-refundable.</p>
+<div class="cta-row"><a href="/?start=roadside#quote" class="btn btn-primary btn-lg">Buy roadside assistance</a></div>
+<p>Related: <a href="/roadside-assistance/">roadside assistance plans in full</a>, <a href="/roadside-assistance-cost/">roadside assistance cost compared</a>, <a href="/used-car-warranty-nsw/">Used car warranty rules in NSW</a>.</p>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="f-top">
+      <div>
+        <a href="/" class="logo" aria-label="MyDriveShield home"><svg class="mark" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="MyDriveShield"><circle cx="24" cy="24" r="21" fill="#F97316"/><circle cx="24" cy="24" r="17.5" stroke="#0B2545" stroke-width="1.3" opacity=".5"/><path d="M10 33c9-2.5 19-2.5 28 0" stroke="#0B2545" stroke-width="2" stroke-linecap="round" opacity=".8"/><path d="M19 33c1.2-7.5 3-13.5 5-19 2 5.5 3.8 11.5 5 19" stroke="#0B2545" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 20v2.6M24 27v2.6" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg><b>MyDrive<span class="o">Shield</span><span class="tm" aria-hidden="true" style="font-family:Arial,Helvetica,sans-serif;font-size:.45em;font-weight:500;line-height:1;vertical-align:top;margin-left:2px;letter-spacing:0">™</span></b></a>
+        <p class="f-about">Extended warranties for cars, caravans, motorhomes, motorbikes, boats, jet skis, trucks and machinery, plus roadside assistance, across Australia. Warranties issued by Integrity Car Care Pty Ltd.</p>
+      </div>
+      <div class="f-col"><h4>Warranties</h4><a href="/extended-car-warranty/">Extended car warranty (car, ute, 4WD)</a><a href="/caravan-warranty/">Caravan</a><a href="/motorhome-warranty/">Motorhome</a><a href="/motorbike-warranty/">Motorbike</a><a href="/boat-warranty/">Boat</a><a href="/jet-ski-warranty/">Jet ski</a><a href="/truck-warranty/">Truck</a><a href="/machinery-warranty/">Machinery</a><a href="/roadside-assistance/">Roadside assistance</a></div>
+        <div class="f-col"><h4>Car guides</h4><a href="/what-extended-car-warranty-covers/">What a warranty covers</a><a href="/private-sale-car-warranty/">Bought privately?</a><a href="/high-kilometre-car-warranty/">Older or high-km cars</a><a href="/hybrid-electric-car-warranty/">Hybrid and electric cars</a><a href="/ute-4wd-extended-warranty/">Ute and 4WD warranty</a><a href="/car-warranty-claim-process/">How to claim</a><a href="/integrity-car-care-warranty/">Integrity Car Care warranty prices</a><a href="/extended-warranty-vs-consumer-rights/">Your rights vs a warranty</a><a href="/statutory-warranty-used-car/">Dealer warranty by state</a><a href="/used-car-warranty-nsw/">NSW</a><a href="/used-car-warranty-vic/">Victoria</a><a href="/used-car-warranty-wa/">WA</a><a href="/roadside-assistance-cost/">Roadside assistance cost compared</a></div>
+        <div class="f-col"><h4>Car brands</h4><a href="/hyundai-extended-warranty/">Hyundai</a><a href="/kia-extended-warranty/">Kia</a><a href="/mazda-extended-warranty/">Mazda</a><a href="/mitsubishi-extended-warranty/">Mitsubishi</a><a href="/nissan-extended-warranty/">Nissan</a><a href="/subaru-extended-warranty/">Subaru</a><a href="/ford-extended-warranty/">Ford</a><a href="/gwm-haval-extended-warranty/">GWM and Haval</a><a href="/honda-extended-warranty/">Honda</a><a href="/isuzu-extended-warranty/">Isuzu</a><a href="/mg-extended-warranty/">MG</a><a href="/suzuki-extended-warranty/">Suzuki</a><a href="/jeep-extended-warranty/">Jeep</a><a href="/lexus-extended-warranty/">Lexus</a><a href="/porsche-extended-warranty/">Porsche</a><a href="/skoda-extended-warranty/">Skoda</a><a href="/volvo-extended-warranty/">Volvo</a><a href="/toyota-extended-warranty/">Toyota</a><a href="/bmw-extended-warranty/">BMW</a><a href="/mercedes-extended-warranty/">Mercedes-Benz</a><a href="/audi-extended-warranty/">Audi</a><a href="/volkswagen-extended-warranty/">Volkswagen</a><a href="/land-rover-extended-warranty/">Land Rover</a></div>
+        <div class="f-col"><h4>Documents and forms</h4><a href="/documents/">Product terms (PDS)</a><a href="/docs/vehicle-condition-report.pdf" target="_blank" rel="noopener">Condition report form (PDF)</a><a href="/faq/#forms">Transfer and cancel forms</a><a href="/faq/">All questions</a><a href="/search/">Search the site</a></div>
+        <div class="f-col f-contact" id="contact"><h4>Get in touch</h4><p class="f-c-txt">Australian team, Sydney office.</p><div class="f-btns"><a class="f-btn" href="mailto:quotes@mydriveshield.com.au">Email us</a><a class="f-btn f-btn-call" href="tel:0485007300"><svg class="ph-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>Call us</a></div><a href="/?callback=contact#quote">Request a callback</a><a href="/contact/">All contact details</a><span class="f-claim">To make a claim, call <a href="tel:1800357227">1800 357 227</a></span></div>
+      </div>
+      <p class="f-legal">MyDriveShield (ABN 36 667 087 685) is Authorised Representative No. 001323971 of Integrity Car Care Pty Ltd (ABN 58 056 621 893, AFSL 247069), which issues the warranties. We give factual information only, not financial product advice. A warranty is not insurance. Cover depends on eligibility and the product terms. Please read the <a href="/documents/">Product Disclosure Statement</a> before you buy. © 2026 MyDriveShield. All rights reserved.</p>
+    <div class="f-bottom"><span><a href="/privacy.html">Privacy Policy</a> · <a href="/terms/">Terms of Use</a> · <a href="/complaints/">Complaints</a> · <a href="/partners">Partner login</a></span></div>
+  </div>
+<script>(function(){if(!matchMedia('(max-width:640px)').matches)return;document.querySelectorAll('footer .f-col').forEach(function(c){var h=c.querySelector('h4');if(!h||c.classList.contains('fc'))return;c.classList.add('fc');h.setAttribute('role','button');h.setAttribute('tabindex','0');h.setAttribute('aria-expanded','false');if(c.classList.contains('f-contact')&&innerHeight>=760){c.classList.add('op');h.setAttribute('aria-expanded','true');}function t(){var o=c.classList.toggle('op');h.setAttribute('aria-expanded',o?'true':'false');}h.addEventListener('click',t);h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();t();}});});})();</script>
+<script>(function(){var f=document.querySelector('footer .f-legal');if(!f)return;var d=document.documentElement,r=0;function u(){r=0;var t=f.getBoundingClientRect().top;var on=t<innerHeight;d.classList.toggle('fb-in',on);if(on)d.style.setProperty('--chat-lift',Math.max(64,Math.round(innerHeight-t+8))+'px');var ft=document.querySelector('footer .f-top');d.classList.toggle('fb-hide',on&&!!ft&&(t-ft.getBoundingClientRect().bottom)<72);}addEventListener('scroll',function(){if(!r){r=1;requestAnimationFrame(u);}},{passive:true});addEventListener('resize',u);u();})();</script>
+</footer>
+<script>
+  const hdr=document.getElementById('hdr');
+  addEventListener('scroll',()=>hdr.classList.toggle('scrolled',scrollY>10));
+  const burger=document.getElementById('burger'),menu=document.getElementById('menu');
+  burger.addEventListener('click',()=>menu.classList.toggle('open'));
+  document.querySelectorAll('.qa button').forEach(b=>b.addEventListener('click',()=>{
+    const qa=b.parentElement, open=qa.classList.contains('open');
+    document.querySelectorAll('.qa').forEach(x=>{x.classList.remove('open'); const bb=x.querySelector('button'); if(bb) bb.setAttribute('aria-expanded','false');});
+    if(!open){qa.classList.add('open'); b.setAttribute('aria-expanded','true');}
+  }));
+</script>
+<script>(function(){function o(){var id=location.hash.slice(1);if(!id)return;var e=document.getElementById(id);if(!e)return;var d=e.closest("details");if(d&&!d.open)d.open=true;e.scrollIntoView();}window.addEventListener("hashchange",o);o();})();</script>
+<script src="/assets/chat.js?v=20261028" defer></script>
+</body>
+</html>
