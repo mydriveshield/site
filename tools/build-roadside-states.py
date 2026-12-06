@@ -11,6 +11,7 @@ OURS = [("MyDriveShield 3 Star", "$88", "20 km", "50 km", "4 call-outs a year"),
 STATES = {
  "nsw": dict(name="New South Wales", short="NSW", club="NRMA",
    rows=[("NRMA Basic Care","$124","Not on price page","Not on price page",""),
+         ("NRMA Everyday Care","$139","Not on price page","Not on price page",""),
          ("NRMA Complete Care","$249","Not on price page","Not on price page",""),
          ("NRMA Ultimate Care","$309","Not on price page","Not on price page","")],
    source=("https://www.mynrma.com.au/roadside-assistance/price-change-2026","NRMA 2026 price change","Standard tier prices from 17/09/2026. NRMA's price page does not list towing distances or call-out limits."),
@@ -56,6 +57,33 @@ STATES = {
    country="Distances in Western Australia are long. Outside a town the country limit applies: 50 km on 3 Star and 100 km on 5 Star. RAC WA's plans tow further in the country (80 km to 300 km), so if you drive remote roads often, compare towing distance before price.",
    start="Two working days after payment, with a $160 emergency join-up fee if you need help before then.",
    used="/used-car-warranty-wa/", used_label="Used car warranty rules in WA"),
+ "tas": dict(name="Tasmania", short="TAS", club="RACT", taken="07/12/2026",
+   rows=[("RACT Roadside Advantage","$144","15 km","32 km","6 call-outs a year"),
+         ("RACT Roadside Ultimate","$264","Unlimited (conditions apply)","Unlimited (conditions apply)","Up to $5,000 in benefits a year")],
+   source=("https://www.ract.com.au/cars-and-driving/roadside-assistance","RACT roadside assistance","No price date given. RACT also offers family, group and business plans."),
+   towns="Hobart, Launceston, Devonport, Burnie or any regional town such as Ulverstone, Kingston or Queenstown",
+   country="On country roads such as the Midland, Lyell or Murchison highways, the country limit applies: 50 km on 3 Star and 100 km on 5 Star. RACT Roadside Ultimate advertises unlimited towing (conditions apply), so if you drive the west coast or the highlands often, compare towing before price.",
+   start="Two working days after payment, with a $160 emergency join-up fee if you need help before then.",
+   used="/statutory-warranty-used-car/", used_label="Statutory warranty on used cars by state"),
+ "nt": dict(name="the Northern Territory", descname="the NT", short="NT", club="AANT", taken="07/12/2026",
+   rows=[("AANT Standard","$133","8 km","32 km","8 call-outs a year"),
+         ("AANT Plus","$207","20 km","100 km",""),
+         ("AANT Premium","$272","50 km","200 km","Unlimited call-outs")],
+   source=("https://www.aant.com.au/Join","AANT membership","No price date given. AANT's Plus plan adds a second tow to a nominated repairer of up to 20 km."),
+   towns="Darwin, Palmerston, Alice Springs, Katherine or Tennant Creek",
+   country="Distances in the Territory are long. Outside a town the country limit applies: 50 km on 3 Star and 100 km on 5 Star. AANT Premium tows up to 200 km in regional areas, so if you drive the Stuart Highway or other remote roads often, compare towing distance before price.",
+   start="Two working days after payment, with a $160 emergency join-up fee if you need help before then.",
+   used="/statutory-warranty-used-car/", used_label="Statutory warranty on used cars by state"),
+ "act": dict(name="the ACT", short="ACT", club="NRMA", taken="07/12/2026",
+   rows=[("NRMA Basic Care","$124","Not on price page","Not on price page",""),
+         ("NRMA Everyday Care","$139","Not on price page","Not on price page",""),
+         ("NRMA Complete Care","$249","Not on price page","Not on price page",""),
+         ("NRMA Ultimate Care","$309","Not on price page","Not on price page","")],
+   source=("https://www.mynrma.com.au/roadside-assistance/price-change-2026","NRMA 2026 price change","Standard tier prices from 17/09/2026. NRMA's price page does not list separate ACT prices, towing distances or call-out limits."),
+   towns="Canberra, including Belconnen, Tuggeranong, Gungahlin and Woden",
+   country="Trips out of Canberra on the Barton, Federal or Monaro highways take you into country New South Wales, where the country limit applies outside a town: 50 km on 3 Star and 100 km on 5 Star.",
+   start="Two working days after payment, with a $160 emergency join-up fee if you need help before then.",
+   used="/statutory-warranty-used-car/", used_label="Statutory warranty on used cars by state"),
 }
 
 def table(rows, headers):
@@ -72,14 +100,14 @@ def build(shell, key, s, published, modified):
     S, N, C = s["short"], s["name"], s["club"]
     title = f"Roadside Assistance {S}: 24/7 from $88 | MyDriveShield"
     h1 = f"Roadside assistance {S}: 24/7 cover from $88 a year"
-    desc = f"24/7 roadside assistance anywhere in {N} and Australia-wide. 3 Star $88 a year, 5 Star $154. No club membership needed. {C} prices compared."
+    desc = f"24/7 roadside assistance anywhere in {s.get('descname', N)} and Australia-wide. 3 Star $88 a year, 5 Star $154. No club membership needed. {C} prices compared."
     assert len(desc) <= 158, (key, len(desc))
     faqs = [
       (f"Does MyDriveShield roadside assistance cover all of {N}?",
        f"Yes. Cover applies anywhere in {N} and across the rest of Australia, 24 hours a day, 7 days a week. Towing limits depend on whether you break down in a town (metro limit) or outside one (country limit)."),
       (f"How much is roadside assistance in {S}?",
-       f"MyDriveShield 3 Star is $88 a year and 5 Star is $154 a year, the same price in every state. {C}'s own published prices for a new member start at {s['rows'][0][1]} a year (taken 30/11/2026)."),
-      (f"Do I need to be a {C} member to get roadside assistance in {S}?",
+       f"MyDriveShield 3 Star is $88 a year and 5 Star is $154 a year, the same price in every state. {C}'s own published prices for a new member start at {s['rows'][0][1]} a year (taken {s.get('taken','30/11/2026')})."),
+      (f"Do I need to be an {C} member to get roadside assistance in {S}?",
        "No. MyDriveShield roadside is a standalone plan with no club membership and no warranty needed. It is provided by Extended Dealer Services Pty Ltd (EDS)."),
       (f"Does my plan work if I drive interstate from {S}?",
        "Yes. The same plan covers you in every state and territory, so a trip interstate needs no extra cover."),
@@ -107,7 +135,7 @@ def build(shell, key, s, published, modified):
 <details class="more"><summary><h2 id="club">{S} roadside assistance prices: MyDriveShield and {C}</h2></summary>
 <p>{C}'s plans as published on {C}'s own website, for one vehicle, new member, paid yearly, next to ours.</p>
 {table(comp_rows,["Plan","Price a year","Town towing","Country towing","Notes"])}
-<p>Source: <a href="{src_url}" rel="nofollow noopener" target="_blank">{src_label}</a>, taken 30/11/2026. {src_note} Club roadside comes with club membership and member benefits; ours is a standalone plan. Club prices change, usually once a year, so check the club's site before you buy. MyDriveShield is not affiliated with {C}. All clubs: <a href="/roadside-assistance-cost/">roadside assistance cost compared</a>.</p>
+<p>Source: <a href="{src_url}" rel="nofollow noopener" target="_blank">{src_label}</a>, taken {s.get('taken','30/11/2026')}. {src_note} Club roadside comes with club membership and member benefits; ours is a standalone plan. Club prices change, usually once a year, so check the club's site before you buy. MyDriveShield is not affiliated with {C}. All clubs: <a href="/roadside-assistance-cost/">roadside assistance cost compared</a>.</p>
 </details>
 <details class="more"><summary><h2 id="towing">Towing in {S}: town and country limits</h2></summary>
 <p>If you break down in {s['towns']}, the town (metro) towing limit applies: 20 km on 3 Star and 50 km on 5 Star, to the nearest repairer or place of safety.</p>

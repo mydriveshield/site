@@ -1094,23 +1094,49 @@ function initStripe(){
 // What the customer looked at before saving: levels tried in order and whether they changed the term.
 // Sent with the saved quote so the follow-up email can say where they stopped. Nothing here is shown to the customer.
 const journey = { levels: [], terms: [] };
+const PRODUCT_NAME = { absolute:'Absolute', totalcover:'Total Cover', endurance:'Endurance', ev:'EV Warranty', roadside:'Roadside' };
 function curLevelLabel(){
   return state.product==='absolute' ? 'Level '+state.level : state.product==='totalcover' ? 'Level '+state.tlevel
     : state.product==='endurance' ? 'Option '+state.eopt : state.product==='ev' ? 'Plan '+state.evplan : '';
 }
+// Product name plus level, so "Endurance Option 2" is never mistaken for "Absolute Level 2"
+function fullLevelLabel(){ const l = curLevelLabel(); return l ? (PRODUCT_NAME[state.product]||'') + ' ' + l : ''; }
 (function(){
-  const idOf = e => { for(let n = e.target; n && n !== document; n = n.parentElement){ if(n.id && (/^(lv[1-4]|tl[1-3]|eo[1-4]|ev[ACD])$/.test(n.id) || /^(d|rd|ed|td|vd)[1-5]$/.test(n.id))) return n.id; } return ''; };
+  const idOf = e => { for(let n = e.target; n && n !== document; n = n.parentElement){ if(n.id && (/^(lv[1-4]|tl[1-3]|eo[1-4]|ev[ACD])$/.test(n.id) || /^(d|rd|ed|td|vd)[1-5]$/.test(n.id))) return n.id; if(n.classList && n.classList.contains('product-sel')) return 'product'; } return ''; };
   document.addEventListener('click', e => {
     const id = idOf(e); if(!id) return;
     const isTerm = /^(d|rd|ed|td|vd)\d$/.test(id);
     const arr = isTerm ? journey.terms : journey.levels;
-    const read = () => isTerm ? String(state.duration) : curLevelLabel();
+    const read = () => isTerm ? String(state.duration) : fullLevelLabel();
     if(!arr.length) arr.push(read());
-    setTimeout(() => { const v = read(); if(v && arr[arr.length-1] !== v) arr.push(v); }, 0);
+    setTimeout(() => { const v = read(); if(v) arr.push(v); }, 0);
   }, true);
 })();
+const uniq = a => a.filter((v, i) => v && a.indexOf(v) === i);
+function limitWords(){
+  const b = document.getElementById(state.product==='absolute' ? 'lv'+state.level : state.product==='totalcover' ? 'tl'+state.tlevel : state.product==='endurance' ? 'eo'+state.eopt : state.product==='ev' ? 'ev'+state.evplan : '');
+  const lim = b && b.querySelector('.lv-limit') ? b.querySelector('.lv-limit').textContent.replace(/\s+/g,' ').trim() : '';
+  if(!lim) return '';
+  if(/market/i.test(lim)) return 'the most it pays for one claim is the market value of your vehicle';
+  const two = lim.match(/^\$([\d,]+) \/ \$([\d,]+)$/);
+  if(two) return 'the most it pays for one claim is $' + two[1] + ' for ' + (state.product==='endurance' ? 'engine, gearbox, differential and turbo parts' : 'the battery, electric motor and major engine and drivetrain parts') + ' and $' + two[2] + ' for all other listed components';
+  const one = lim.match(/^\$([\d,]+)\/claim$/);
+  return one ? 'the most it pays for one claim is $' + one[1] : '';
+}
+// Plain-English line for the customer's quote email, built from the same limits the customer sees on screen.
+function coverDescription(){
+  if(state.product==='roadside' || !state.product) return '';
+  const yrs = state.duration + (state.duration===1 ? ' year' : ' years');
+  const lw = limitWords();
+  const lv = curLevelLabel();
+  if(state.product==='absolute') return 'Absolute Warranty. Category ' + state.cat + ' is the price group for your make and model, not a level of cover. ' + lv + ': ' + lw + '. Term: ' + yrs + '.';
+  if(state.product==='totalcover') return 'Total Cover ' + (state.tcPlus ? 'Plus' : 'Standard') + '. Category ' + state.cat + ' is the price group for your make and model, not a level of cover. ' + lv + ': ' + lw + '. Term: ' + yrs + '.';
+  if(state.product==='endurance') return 'Endurance Warranty ' + lv + ': ' + lw + '. Term: ' + yrs + '.';
+  if(state.product==='ev') return 'EV Warranty ' + (state.fuel==='ev' ? 'Electric' : 'Hybrid') + ' ' + lv + ': ' + lw + '. Term: ' + yrs + '.';
+  return '';
+}
 function journeyPayload(){
-  return { viewed: journey.levels.join(' then '), termPath: journey.terms.join(' then '), termTouched: journey.terms.length ? 'changed' : 'default' };
+  return { viewed: uniq(journey.levels).slice(0,6).join(', '), finalChoice: fullLevelLabel(), termPath: uniq(journey.terms).slice(0,5).join(', '), termTouched: journey.terms.length ? 'changed' : 'default', coverDesc: coverDescription() };
 }
 function quoteLeadPayload(extra){
   const t = calcTotal();
