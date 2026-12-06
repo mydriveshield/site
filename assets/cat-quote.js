@@ -19,6 +19,12 @@ var stripe = null, elements = null, payEl = null, payReady = false;
 
 function startText(iso, add){ var d = new Date(iso + 'T00:00:00'); d.setDate(d.getDate() + add); return ('0' + d.getDate()).slice(-2) + '/' + ('0' + (d.getMonth() + 1)).slice(-2) + '/' + d.getFullYear(); }
 function money(n){ return '$' + n.toLocaleString('en-AU'); }
+/* Klarna Pay in 4 message for prices up to A$2,000 (Klarna's Pay in 4 limit). */
+function klarnaMsg(total){
+  if(!(total > 0 && total <= 2000)) return '';
+  var part = (Math.round(total * 100) / 4 / 100).toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  return '<p class="bnpl-msg"><span class="bnpl-badge">Klarna</span> <span>Or 4 interest-free payments of <b>$' + part + '</b>, every 2 weeks. Choose Klarna at checkout. Subject to Klarna approval; fees may apply. <a href="https://www.klarna.com/au/payments/pay-in-4/" target="_blank" rel="noopener">How it works</a></span></p>';
+}
 function track(ev, p){ if(window.gtag) try{ gtag('event', ev, p || {}); }catch(e){} }
 function esc(t){ var d = document.createElement('div'); d.textContent = t == null ? '' : String(t); return d.innerHTML; }
 
@@ -207,6 +213,7 @@ R.price = function(){
     bandRow() +
     '<div class="row"><span>' + esc(cap1(D.noun)) + '</span><span>' + S.year + (S.km !== null ? ' · ' + S.km.toLocaleString('en-AU') + ' ' + D.kmUnit : '') + '</span></div>' +
     '<div class="row tot"><span>Total, incl. GST</span><span>' + money(p) + '</span></div></div>' +
+    klarnaMsg(p) +
     '<p class="cq-svc"><b>Servicing:</b> ' + esc(serviceText()) + ' Keep every invoice. A late service can make the warranty inactive, and servicing is at your cost.</p>' +
     '<button class="cq-next" id="cq-paygo">Buy now, pay by card →</button>' +
     '<button class="cq-alt" id="cq-leadgo">Or lock this price in and we’ll call you back</button>' +
