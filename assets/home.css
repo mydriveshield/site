@@ -1141,3 +1141,28 @@ body[data-screen=fueldrive] .drive-btn small{font-size:11.5px}
 .hm-sheet-in svg{width:34px;height:34px;stroke:var(--navy);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .hm-sheet-in button{background:none;border:0;color:var(--muted);font-weight:600;font-size:15px;padding:8px;cursor:pointer}
 @media(max-width:760px){.hm-rs b{font-size:16px}.hm-rs-ico{width:46px;height:46px}.hm-rs-ico svg{width:30px;height:30px}}
+
+/* Illustrated tiles v3 (09/12/2026): Recraft and in-house vehicle illustrations, 2 across on phones; slim roadside strip; small help lines */
+.hm-grid .hm-ill{background:#fff;border:0;padding:6px 6px 10px;min-height:0;gap:6px;justify-content:flex-start;border-radius:16px;box-shadow:0 1px 2px rgba(2,8,23,.2),0 6px 16px rgba(2,8,23,.18)}
+.hm-grid .hm-ill .pic{width:100%;aspect-ratio:2/1;background:linear-gradient(180deg,#EEF3FA,#E3EBF6);border-radius:11px;padding:6px;box-sizing:border-box;display:grid;place-items:center}
+.hm-grid .hm-ill .pic svg,.hm-grid .hm-ill .pic img{width:100%;height:100%;object-fit:contain;display:block}
+.hm-grid .hm-ill b{color:#0B2545;font-size:15px;font-weight:700}
+.hm-grid .hm-ill:hover{transform:translateY(-2px)}
+@media(max-width:760px){.hm-grid{grid-template-columns:repeat(2,1fr)}.hm-grid .hm-ill b{font-size:16px}}
+.hm-car .hm-art{width:112px!important;height:62px!important;background:linear-gradient(180deg,#EEF3FA,#E3EBF6)!important;box-shadow:none!important;border-radius:12px!important;padding:4px;box-sizing:border-box}
+.hm-car .hm-art img{width:100%;height:100%;object-fit:contain;display:block}
+.hm-rs{border:0;background:#FACC15;box-shadow:0 8px 22px rgba(2,8,23,.35);padding:8px 12px 8px 8px;gap:12px;margin-top:4px}
+.hm-rs:hover,.hm-rs:focus-visible{background:#FDE047;border:0}
+.hm-rs .hm-rs-ico{width:120px;height:58px;background:rgba(255,255,255,.55);border-radius:10px;padding:3px;box-sizing:border-box}
+.hm-rs .hm-rs-ico img{width:100%;height:100%;object-fit:contain}
+.hm-rs b{color:#0B2545;font-size:16px}
+.hm-rs small{color:#3B4A5E;font-size:12.5px}
+.hm-rs .go{background:#0B2545;border:0;color:#FACC15;width:34px;height:34px}
+@media(max-width:760px){.hm-rs .hm-rs-ico{width:104px;height:52px}.hm-rs b{font-size:15px}}
+.hx-help{gap:6px 16px!important;margin-top:10px!important;display:flex!important;flex-wrap:wrap}
+.hx-help a{background:none!important;box-shadow:none!important;padding:2px 0!important;justify-content:flex-start!important;gap:6px!important;color:#CBD5E1!important;flex:0 0 auto}
+.hx-help a span{display:flex;align-items:baseline;gap:6px}
+.hx-help small{color:#94A3B8!important;font-size:12.5px!important;font-weight:600}
+.hx-help b{color:#fff!important;font-size:13.5px!important;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(255,255,255,.35)}
+.hx-help .hx-call{order:-1;width:22px!important;height:22px!important;box-shadow:none!important}
+.hx-help .hx-call .ph-ico{width:12px!important;height:12px!important}
