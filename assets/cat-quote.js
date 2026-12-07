@@ -333,20 +333,32 @@ function money2(n){ return '$' + Number(n).toLocaleString('en-AU', { minimumFrac
 function renderStaff(){
   var p = price(), isP = STAFF.type === 'partner', floor = Math.ceil(p * 0.56);
   var fee = Math.round((STAFF.rate || 0.15) * p * 100) / 100;
+  var buyDisc = (isP && STAFF.buyDisc > 0 && STAFF.buyDisc <= 0.35) ? STAFF.buyDisc : 0, buy = Math.ceil(p * (1 - buyDisc));
   q('Email the pay link', isP ? 'Your client gets the quote by email and pays MyDriveShield by card. The link expires after 7 days.' : 'The customer gets the quote by email with a secure pay link. The link expires after 7 days. The price is checked again when they pay.');
   h(sumHtml() +
     (isP
       ? (STAFF.warranty
-          ? '<p class="cq-note">Your referral fee if your client buys: <b>' + money2(fee) + '</b>, payable 31 days after payment (after the 30-day cooling-off period).</p>' +
+          ? (buyDisc
+              ? '<div class="cq-field"><label>Who pays MyDriveShield?</label><div class="cq-radios" style="flex-direction:column;align-items:flex-start">' +
+                  '<label style="align-items:flex-start;font-weight:500"><input type="radio" name="cq-st-mode" value="customer" checked style="margin-top:4px"> <span>My customer pays MyDriveShield by pay link. You earn <b>' + money2(fee) + '</b>, paid 31 days after payment.</span></label>' +
+                  '<label style="align-items:flex-start;font-weight:500"><input type="radio" name="cq-st-mode" value="partner" style="margin-top:4px"> <span>I collect from my customer and pay MyDriveShield <b>' + money(buy) + '</b>. The pay link comes to me.</span></label></div></div>'
+              : '<p class="cq-note">Your referral fee if your client buys: <b>' + money2(fee) + '</b>, payable 31 days after payment (after the 30-day cooling-off period).</p>') +
             '<label class="cq-tick"><input type="checkbox" id="cq-st-client"> My client asked me for this quote.</label>'
           : '<p class="cq-note">Your login is set up for roadside assistance only. Contact MyDriveShield to add warranty quotes.</p>')
       : '<div class="cq-field"><label for="cq-st-price">Price to send <small>(optional discount)</small></label><input id="cq-st-price" inputmode="decimal" placeholder="' + p + '">' +
           '<p class="cq-note" style="margin-top:6px">List price ' + money(p) + '. Lowest ' + money(floor) + ' (MyDriveShield earns nothing at that price).</p></div>' +
         '<div class="cq-field"><label for="cq-st-basis">How did the conversation start?</label><select id="cq-st-basis"><option value="">Choose</option>' +
           '<option value="inbound">Customer called or emailed us</option><option value="callback">Customer asked for a callback</option><option value="existing">Existing customer or referral</option></select></div>') +
-    '<label class="cq-tick"><input type="checkbox" id="cq-st-ok"> The customer agreed to receive this quote by email.</label>' +
+    '<label class="cq-tick"><input type="checkbox" id="cq-st-ok"> <span id="cq-st-ok-t">The customer agreed to receive this quote by email.</span></label>' +
     '<div class="cq-field"><label for="cq-st-note">Note for MyDriveShield <small>(optional)</small></label><input id="cq-st-note" maxlength="200"></div>' +
     '<div class="cq-err"></div><button class="cq-next" id="cq-st-send">Email the pay link →</button>');
+  var modeOf = function(){ var r = document.querySelector('input[name="cq-st-mode"]:checked'); return r ? r.value : 'customer'; };
+  var mr = document.querySelectorAll('input[name="cq-st-mode"]');
+  for(var mi = 0; mi < mr.length; mi++) mr[mi].addEventListener('change', function(){
+    var b = modeOf() === 'partner';
+    document.getElementById('cq-st-ok-t').textContent = b ? 'The customer agreed to MyDriveShield issuing the warranty in their name with these details.' : 'The customer agreed to receive this quote by email.';
+    document.getElementById('cq-st-send').textContent = b ? 'Email the pay link to me →' : 'Email the pay link →';
+  });
   document.getElementById('cq-st-send').addEventListener('click', function(){
     var btn = this, v = function(id){ var e = document.getElementById(id); return e ? (e.value || '').trim() : ''; };
     var basis = isP ? 'client' : v('cq-st-basis'), priceIn = v('cq-st-price').replace(/[^\d.]/g, '');
@@ -357,7 +369,8 @@ function renderStaff(){
     if(!document.getElementById('cq-st-ok').checked){ err('Please confirm the customer agreed to receive this quote by email.'); return; }
     btn.disabled = true; btn.innerHTML = '<span class="cq-spin"></span> Sending…';
     var a = S.asset;
-    var payload = { action: 'create', sid: STAFF.sid, mode: 'customer', basis: basis, note: v('cq-st-note'), price: isP ? '' : priceIn,
+    var mode = isP ? modeOf() : 'customer';
+    var payload = { action: 'create', sid: STAFF.sid, mode: mode, basis: basis, note: v('cq-st-note'), price: isP ? '' : priceIn,
       quote: { category: D.key, band: S.band, level: D.levels[S.level].n, termMonths: D.months[S.term], year: S.year, odo: S.km === null ? 0 : S.km,
         make: a.make, model: a.model, total: p, label: productLabel() },
       customer: { first: S.who.first, last: S.who.last, email: S.who.email, phone: S.who.phone },
@@ -372,8 +385,9 @@ function renderStaff(){
         track('staff_pay_link', { category: D.key, value: d.total, currency: 'AUD' });
         body.innerHTML = ''; bar.classList.remove('on');
         h('<div class="cq-ok"><div class="big">✅</div><h3>Pay link sent: ' + esc(d.ref) + '</h3>' +
-          '<p>Emailed to ' + esc(S.who.email) + ' for ' + money2(d.total) + ' incl. GST. It expires on ' + esc(d.expires) + '.</p>' +
-          '<p>' + (isP ? 'Your referral fee if paid: ' : 'Your commission if paid: ') + '<b>' + money2(d.commission) + '</b>.</p>' +
+          '<p>Emailed to ' + esc(d.payTo || S.who.email) + ' for ' + money2(d.total) + ' incl. GST. It expires on ' + esc(d.expires) + '.</p>' +
+          (d.mode === 'partner' ? '<p>You pay MyDriveShield ' + money2(d.total) + '. The warranty is issued in ' + esc(S.who.first + ' ' + S.who.last) + '’s name once paid, and we email you a copy of the schedule.</p>' :
+          '<p>' + (isP ? 'Your referral fee if paid: ' : 'Your commission if paid: ') + '<b>' + money2(d.commission) + '</b>.</p>') +
           '<p class="cq-note" style="word-break:break-all">Link: <a href="' + esc(d.link) + '">' + esc(d.link) + '</a></p>' +
           '<p><a class="cq-next" style="display:block;text-align:center;text-decoration:none" href="/staff/">Back to my quotes</a></p></div>');
       })

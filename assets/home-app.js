@@ -1464,12 +1464,13 @@ const staffMode = /[?&]staff=1\b/.test(location.search) ? staffSession() : null;
 let _goStepStaff = null;
 function staffModeChanged(){
   const isP = !!(staffMode && staffMode.type==='partner');
-  const partnerPays = isP && state.product==='roadside' && radioVal('st-mode')==='partner';
+  const partnerPays = isP && (state.product==='roadside' || partnerBuyDisc()) && radioVal('st-mode')==='partner';
+  const emailOptional = partnerPays && state.product==='roadside';
   // Staff choose how the conversation started; partners confirm their own client asked for the quote.
   const bw = document.getElementById('st-basis-wrap'); if(bw) bw.style.display = isP ? 'none' : '';
   const bp = document.getElementById('st-basis-partner'); if(bp) bp.style.display = (isP && !partnerPays) ? '' : 'none';
   const cw = document.getElementById('st-consent-wrap'); if(cw) cw.style.display = partnerPays ? 'none' : '';
-  const lab = document.getElementById('st-email-label'); if(lab) lab.textContent = partnerPays ? 'Customer email (optional)' : 'Customer email *';
+  const lab = document.getElementById('st-email-label'); if(lab) lab.textContent = emailOptional ? 'Customer email (optional)' : (partnerPays ? 'Customer email * (the warranty is issued in their name)' : 'Customer email *');
   const btn = document.getElementById('st-send'); if(btn && !btn.disabled) btn.textContent = partnerPays ? 'Email the pay link to me' : 'Email the pay link';
 }
 if(/[?&]staff=1\b/.test(location.search) && !staffMode) location.replace('/staff/');
@@ -1486,6 +1487,10 @@ function partnerFig(){
 const isPartnerMode = () => !!(staffMode && staffMode.type==='partner');
 const partnerWarrantyOn = () => isPartnerMode() && !!staffMode.warranty;
 const fmt2 = n => '$'+Number(n).toLocaleString('en-AU',{minimumFractionDigits: n%1 ? 2 : 0, maximumFractionDigits:2});
+// Dealer model B (v5, 07/12/2026): a partner with buyDisc collects from their customer and pays MyDriveShield the list price less buyDisc
+// on the warranty (incl. 4WD/AWD), plus 75% of any roadside add-on. n8n recalculates it; this is for display.
+const partnerBuyDisc = () => (isPartnerMode() && staffMode.warranty && staffMode.buyDisc > 0 && staffMode.buyDisc <= 0.35) ? staffMode.buyDisc : 0;
+function partnerWarrantyBuy(p){ return Math.ceil((p.base+p.awd)*(1-partnerBuyDisc()) + p.rs*0.75); }
 function partnerWarrantyFee(p){ const r = (staffMode && staffMode.rate > 0 && staffMode.rate <= 0.35) ? staffMode.rate : 0.15; return Math.round((r*(p.base+p.awd) + p.rs/4)*100)/100; }
 // Staff and Joe may discount down to the lowest price, where MyDriveShield earns nothing (Integrity cost: 56% of the
 // warranty list price, $55 of the 4WD/AWD surcharge, half the roadside price). Never shown to partners.
@@ -1529,7 +1534,10 @@ function showStaffStep(){
   if(pw){ pw.style.display = isPartnerMode() ? 'none' : ''; document.getElementById('st-price').value = parts.total; staffPriceHint(); }
   document.getElementById('st-qs-wrap').style.display = isPartnerMode() ? 'none' : '';
   if(isPartnerMode()){ const st = document.getElementById('st-qs'); if(st) st.checked = false; }
-  const pm = document.getElementById('st-mode'); pm.style.display = pf ? 'block' : 'none';
+  const pm = document.getElementById('st-mode'); pm.style.display = (pf || (pWarranty && partnerBuyDisc())) ? 'block' : 'none';
+  if(!pf && pWarranty && partnerBuyDisc()){
+    document.getElementById('st-fig-a').textContent = 'You earn a referral fee of '+fmt2(partnerWarrantyFee(parts))+', paid after the 30-day cooling-off period.';
+    document.getElementById('st-fig-b').textContent = 'You pay MyDriveShield '+fmt(partnerWarrantyBuy(parts))+' and collect from your customer (list price '+fmt(parts.total)+'). The warranty is issued in your customer\'s name and we email you a copy of the schedule.'; }
   if(pf){ document.getElementById('st-fig-a').textContent = 'You earn '+fmt(pf.commission)+' commission, paid 14 days after the customer pays.';
           document.getElementById('st-fig-b').textContent = 'You pay MyDriveShield '+fmt(pf.buy)+' and keep the difference. We email you the schedule once paid.'; }
   staffModeChanged();
@@ -1568,10 +1576,11 @@ async function staffSendLink(){
   const v = id => (document.getElementById(id).value||'').trim();
   let first=v('st-first'), last=v('st-last'), email=v('st-email'), phone=v('st-phone'), note=v('st-note');
   const basis = radioVal('st-basis');
-  const mode = (staffMode.type==='partner' && state.product==='roadside' && radioVal('st-mode')==='partner') ? 'partner' : 'customer';
+  const mode = (staffMode.type==='partner' && (state.product==='roadside' || partnerBuyDisc()) && radioVal('st-mode')==='partner') ? 'partner' : 'customer';
+  const emailNeeded = !(mode==='partner' && state.product==='roadside');
   const err = t => { msg.style.display='block'; msg.textContent=t; };
   msg.style.display='none';
-  if(!first||!last||!phone||(mode==='customer'&&!email)) return err(mode==='customer' ? 'Please fill in the customer\'s name, email and mobile.' : 'Please fill in the customer\'s name and mobile.');
+  if(!first||!last||!phone||(emailNeeded&&!email)) return err(emailNeeded ? 'Please fill in the customer\'s name, email and mobile.' : 'Please fill in the customer\'s name and mobile.');
   if(email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return err('Please check the email address.');
   if(!/^(\+?61|0)[2-9]\d{8}$/.test(phone.replace(/[\s\-()]/g,''))) return err('Please enter a valid Australian phone number.');
   if(mode==='customer' && !basis) return err('Please say how the conversation started.');

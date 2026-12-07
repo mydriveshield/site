@@ -87,6 +87,8 @@ th{font-size:12px;text-transform:uppercase;letter-spacing:.03em;color:var(--g5)}
     <p class="sub">Build a warranty quote for your client in the normal checkout and email them the pay link. Warranty quotes are at our list price. Your client pays us, and the sale shows here under My sales.</p>
     <ul class="rules">
       <li>Your referral fee is <span id="pw-rate">15%</span> of the warranty price your client pays, including any 4WD/AWD surcharge. This applies to car, truck, caravan, motorhome, motorbike, boat, jet ski and machinery warranties. If you add roadside to the warranty, you also earn your roadside commission at our website price (25%).</li>
+      <li id="pw-b" style="display:none">Or collect from your customer yourself: you pay MyDriveShield the list price less <span id="pw-disc"></span>, and the pay link comes to you. The warranty is always issued in your customer's name with their email, and we send you a copy of the schedule.</li>
+      <li>If a customer you quoted buys from MyDriveShield directly within 90 days, you still receive your referral fee.</li>
       <li>The fee is payable after the 30-day cooling-off period. No fee is paid on a warranty cancelled within that period.</li>
       <li>Send a quote only when your client asked for it. Give factual information only. Do not recommend a warranty, level or term.</li>
       <li>Your client answers the six "Before you buy" questions, reads the PDS and accepts the terms themselves on the payment page. Do not tick them or pay for them.</li>
@@ -177,7 +179,7 @@ async function showDash(s){
     const r = []; ['star3','star5'].forEach(pl => s.partner[pl].forEach((f,i) => r.push('<tr><td>'+(pl==='star5'?'5':'3')+' Star</td><td>'+(i+1)+(i?' years':' year')+'</td><td>'+money(f.price)+'</td><td>'+money(f.max)+'</td><td>'+money(f.commission)+'</td><td>'+money(f.buy)+'</td></tr>')));
     $('price-rows').innerHTML = r.join('');
     $('rules-card').classList.add('hide');
-    if(s.warranty){ $('pw-card').classList.remove('hide'); if(s.rate) $('pw-rate').textContent = Math.round(s.rate*100)+'%'; }
+    if(s.warranty){ $('pw-card').classList.remove('hide'); if(s.rate) $('pw-rate').textContent = Math.round(s.rate*100)+'%'; if(s.buyDisc){ $('pw-b').style.display=''; $('pw-disc').textContent = Math.round(s.buyDisc*100)+'%'; } }
     else { $('newq-cats').style.display = 'none'; $('newq-note').style.display = 'none'; }
   }
   $('hello').textContent = 'Hi '+s.name;
@@ -220,7 +222,7 @@ $('login-form').addEventListener('submit', async e => {
     history.replaceState(null,'','/staff/');
     try{
       const d = await call({action:'session', t});
-      if(d.ok){ const s = {sid:d.sid, name:d.name, email:d.email, exp:d.exp, type:d.type, business:d.business, partner:d.partner, warranty:!!d.warranty, rate:d.rate||null}; setS(s); return showDash(s); }
+      if(d.ok){ const s = {sid:d.sid, name:d.name, email:d.email, exp:d.exp, type:d.type, business:d.business, partner:d.partner, warranty:!!d.warranty, rate:d.rate||null, buyDisc:d.buyDisc||null}; setS(s); return showDash(s); }
       return showLogin(d.error || 'That sign-in link has expired or was already used. Request a new one.', 'bad');
     }catch(e){ return showLogin('Could not reach the server. Try again.', 'bad'); }
   }
