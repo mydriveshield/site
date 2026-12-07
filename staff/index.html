@@ -31,6 +31,7 @@ th{font-size:12px;text-transform:uppercase;letter-spacing:.03em;color:var(--g5)}
 .pill.paid{background:#DCFCE7;color:var(--ok)}.pill.opened{background:#DBEAFE;color:#1D4ED8}.pill.expired{background:#FEE2E2;color:var(--bad)}
 .rules{font-size:13.5px;margin:0;padding-left:18px}
 .hide{display:none!important}
+.newq{display:flex;flex-wrap:wrap;gap:8px}.newq span{display:contents}.btn-alt{background:#fff;color:#0B2545;border:1.5px solid #0B2545}
 </style>
 </head>
 <body>
@@ -50,7 +51,9 @@ th{font-size:12px;text-transform:uppercase;letter-spacing:.03em;color:var(--g5)}
   <section class="card hide" id="dash">
     <h1 id="hello">Quotes</h1>
     <p class="sub">Build the quote in the normal checkout, then email the customer a pay link. Links expire after 7 days. The price is checked again when the customer pays.</p>
-    <a class="btn" href="/?staff=1#quote">New quote</a>
+    <p class="sub" style="margin:4px 0 8px"><strong>New quote</strong></p>
+    <div class="newq"><a class="btn" href="/?staff=1#quote">Car or roadside</a><span id="newq-cats"><a class="btn btn-alt" href="/truck-warranty/?staff=1">Truck</a><a class="btn btn-alt" href="/caravan-warranty/?staff=1">Caravan</a><a class="btn btn-alt" href="/motorhome-warranty/?staff=1">Motorhome</a><a class="btn btn-alt" href="/motorbike-warranty/?staff=1">Motorbike</a><a class="btn btn-alt" href="/boat-warranty/?staff=1">Boat</a><a class="btn btn-alt" href="/jet-ski-warranty/?staff=1">Jet ski</a><a class="btn btn-alt" href="/machinery-warranty/?staff=1">Machinery</a></span></div>
+    <p class="sub" id="newq-note" style="margin-top:10px;font-size:13px">Truck, caravan, motorhome, motorbike, boat, jet ski and machinery quotes use the same steps: answer the questions, enter the customer and vehicle details, then email the pay link.</p>
   </section>
 
   <section class="card hide" id="list">
@@ -83,7 +86,7 @@ th{font-size:12px;text-transform:uppercase;letter-spacing:.03em;color:var(--g5)}
     <h1 style="font-size:18px">Warranty referrals</h1>
     <p class="sub">Build a warranty quote for your client in the normal checkout and email them the pay link. Warranty quotes are at our list price. Your client pays us, and the sale shows here under My sales.</p>
     <ul class="rules">
-      <li>Your referral fee is 15% of the warranty price your client pays, including any 4WD/AWD surcharge. If you add roadside to the warranty, you also earn your roadside commission at our website price (25%).</li>
+      <li>Your referral fee is <span id="pw-rate">15%</span> of the warranty price your client pays, including any 4WD/AWD surcharge. This applies to car, truck, caravan, motorhome, motorbike, boat, jet ski and machinery warranties. If you add roadside to the warranty, you also earn your roadside commission at our website price (25%).</li>
       <li>The fee is payable after the 30-day cooling-off period. No fee is paid on a warranty cancelled within that period.</li>
       <li>Send a quote only when your client asked for it. Give factual information only. Do not recommend a warranty, level or term.</li>
       <li>Your client answers the six "Before you buy" questions, reads the PDS and accepts the terms themselves on the payment page. Do not tick them or pay for them.</li>
@@ -174,7 +177,8 @@ async function showDash(s){
     const r = []; ['star3','star5'].forEach(pl => s.partner[pl].forEach((f,i) => r.push('<tr><td>'+(pl==='star5'?'5':'3')+' Star</td><td>'+(i+1)+(i?' years':' year')+'</td><td>'+money(f.price)+'</td><td>'+money(f.max)+'</td><td>'+money(f.commission)+'</td><td>'+money(f.buy)+'</td></tr>')));
     $('price-rows').innerHTML = r.join('');
     $('rules-card').classList.add('hide');
-    if(s.warranty) $('pw-card').classList.remove('hide');
+    if(s.warranty){ $('pw-card').classList.remove('hide'); if(s.rate) $('pw-rate').textContent = Math.round(s.rate*100)+'%'; }
+    else { $('newq-cats').style.display = 'none'; $('newq-note').style.display = 'none'; }
   }
   $('hello').textContent = 'Hi '+s.name;
   $('who').innerHTML = esc(s.email)+' &middot; <a href="/staff/?signout=1">Sign out</a>';
@@ -216,7 +220,7 @@ $('login-form').addEventListener('submit', async e => {
     history.replaceState(null,'','/staff/');
     try{
       const d = await call({action:'session', t});
-      if(d.ok){ const s = {sid:d.sid, name:d.name, email:d.email, exp:d.exp, type:d.type, business:d.business, partner:d.partner, warranty:!!d.warranty}; setS(s); return showDash(s); }
+      if(d.ok){ const s = {sid:d.sid, name:d.name, email:d.email, exp:d.exp, type:d.type, business:d.business, partner:d.partner, warranty:!!d.warranty, rate:d.rate||null}; setS(s); return showDash(s); }
       return showLogin(d.error || 'That sign-in link has expired or was already used. Request a new one.', 'bad');
     }catch(e){ return showLogin('Could not reach the server. Try again.', 'bad'); }
   }

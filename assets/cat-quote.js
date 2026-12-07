@@ -17,6 +17,18 @@ var S = { band: D.bands ? null : 'one', year: null, km: null, level: null, term:
           who: {}, asset: {}, hist: [] };
 var stripe = null, elements = null, payEl = null, payReady = false;
 
+/* Staff and partner portal (?staff=1, signed in at /staff/): build the quote here, then email the customer a pay link.
+   Pay links (?q=...) reopen this checkout at the payment step with the saved quote and price (n8n checks both). */
+var STAFF_API = 'https://layden.app.n8n.cloud/webhook/driveshield-staff';
+var STAFF = (function(){
+  if(!/[?&]staff=1\b/.test(location.search)) return null;
+  try{ var s = JSON.parse(localStorage.getItem('mds_staff') || 'null'); if(s && s.sid && s.exp > Date.now()) return s; }catch(e){}
+  return null;
+})();
+if(/[?&]staff=1\b/.test(location.search) && !STAFF){ location.replace('/staff/'); return; }
+var LINKQ = (location.search.match(/[?&]q=([A-Za-z0-9_-]{16,64})/) || [])[1] || '';
+S.link = null;
+
 function startText(iso, add){ var d = new Date(iso + 'T00:00:00'); d.setDate(d.getDate() + add); return ('0' + d.getDate()).slice(-2) + '/' + ('0' + (d.getMonth() + 1)).slice(-2) + '/' + d.getFullYear(); }
 function money(n){ return '$' + n.toLocaleString('en-AU'); }
 /* Klarna Pay in 4 message for prices up to A$2,000 (Klarna's Pay in 4 limit). */
@@ -48,6 +60,7 @@ function levelOk(i){
 }
 function anyLevelOk(){ for(var i = 0; i < D.levels.length; i++) if(levelOk(i)) return true; return false; }
 function price(){
+  if(S.link) return S.link.total;
   if(S.level === null || S.band === null) return null;
   return D.price[S.band][S.level][S.term];
 }
@@ -63,7 +76,7 @@ function build(){
   ov.className = 'cq-overlay'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-label', D.name + ' quote');
   ov.innerHTML =
     '<div class="cq-top"><button type="button" id="cq-back" aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
-    '<span class="cq-title">' + esc(D.name) + '</span>' +
+    '<span class="cq-title">' + esc((STAFF ? (STAFF.type === 'partner' ? 'Partner' : 'Staff') + ' quote: ' : '') + D.name) + '</span>' +
     '<button type="button" id="cq-close" aria-label="Close"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div>' +
     '<div class="cq-prog"><i id="cq-progi"></i></div>' +
     '<div class="cq-body" id="cq-body"><div class="cq-wrap" id="cq-wrap"></div></div>' +
@@ -215,9 +228,11 @@ R.price = function(){
     '<div class="row tot"><span>Total, incl. GST</span><span>' + money(p) + '</span></div></div>' +
     klarnaMsg(p) +
     '<p class="cq-svc"><b>Servicing:</b> ' + esc(serviceText()) + ' Keep every invoice. A late service can make the warranty inactive, and servicing is at your cost.</p>' +
+    (STAFF ? '<button class="cq-next" id="cq-staffgo">Continue: customer details →</button>' :
     '<button class="cq-next" id="cq-paygo">Buy now, pay by card →</button>' +
-    '<button class="cq-alt" id="cq-leadgo">Or lock this price in and we’ll call you back</button>' +
+    '<button class="cq-alt" id="cq-leadgo">Or lock this price in and we’ll call you back</button>') +
     '<p class="cq-note">This is not insurance. It is a discretionary risk product issued by Integrity Car Care (AFSL 247069); Integrity must decide each claim fairly and on its merits, and AFCA can review a decision you disagree with. Cover starts when Integrity issues your warranty schedule, or the day after any manufacturer\'s or dealer warranty ends. If your ' + esc(D.noun) + ' can’t be accepted, you get a full refund. 30-day cooling off. Read the <a href="' + D.pds + '" target="_blank" rel="noopener">' + esc(D.pdsName) + '</a> before you buy.</p>');
+  if(STAFF){ document.getElementById('cq-staffgo').addEventListener('click', function(){ S.mode = 'staff'; go('who'); }); return; }
   document.getElementById('cq-paygo').addEventListener('click', function(){ S.mode = 'pay'; go('who'); });
   document.getElementById('cq-leadgo').addEventListener('click', function(){ S.mode = 'lead'; go('who'); });
 };
@@ -242,7 +257,7 @@ function serviceText(){
 function cap1(s){ return s.charAt(0).toUpperCase() + s.slice(1); }
 
 R.who = function(){
-  q('Where do we send the warranty?', S.mode === 'pay' ? 'Your schedule and certificate are emailed after payment.' : 'We’ll call you back within one business day.');
+  if(STAFF) q('Customer details', 'The quote and secure pay link are emailed to the customer.'); else q('Where do we send the warranty?', S.mode === 'pay' ? 'Your schedule and certificate are emailed after payment.' : 'We’ll call you back within one business day.');
   h('<div class="cq-2col"><div class="cq-field"><label for="cq-first">First name</label><input id="cq-first" autocomplete="given-name" value="' + esc(S.who.first || '') + '"></div>' +
     '<div class="cq-field"><label for="cq-last">Last name</label><input id="cq-last" autocomplete="family-name" value="' + esc(S.who.last || '') + '"></div></div>' +
     '<div class="cq-field"><label for="cq-email">Email</label><input id="cq-email" type="email" autocomplete="email" inputmode="email" value="' + esc(S.who.email || '') + '"></div>' +
@@ -280,7 +295,7 @@ R.asset = function(){
       [['yes','Yes'],['no','No, it has ended'],['unsure','Not sure']].map(function(o){ return '<label><input type="radio" name="cq-ew" value="' + o[0] + '"' + (S.asset.ew === o[0] ? ' checked' : '') + '> ' + o[1] + '</label>'; }).join('') + '</div>' +
       '<div id="cq-ew-wrap" style="margin-top:10px;' + (S.asset.ew === 'yes' ? '' : 'display:none') + '"><label for="cq-ew-end">When does that warranty end?</label><input type="date" id="cq-ew-end" value="' + esc(S.asset.ewEnd || '') + '"></div>' +
       '<p class="cq-note" id="cq-ew-note" style="margin-top:6px;' + (S.asset.ew === 'yes' ? '' : 'display:none') + '">Two warranties can\'t run at the same time, so your Integrity cover starts the day after it ends. The term counts from that day.</p></div>' +
-    (D.seaworthy ? '<label class="cq-tick"><input type="checkbox" id="cq-sea"> The ' + esc(D.noun) + ' is seaworthy and in working order (a PDS condition of cover).</label>' : '') +
+    (D.seaworthy && !STAFF ? '<label class="cq-tick"><input type="checkbox" id="cq-sea"> The ' + esc(D.noun) + ' is seaworthy and in working order (a PDS condition of cover).</label>' : '') +
     '<div class="cq-err"></div><button class="cq-next" id="cq-asset-go">Continue →</button>');
   if(S.asset.state) document.getElementById('cq-state').value = S.asset.state;
   var ewr = document.querySelectorAll('input[name="cq-ew"]');
@@ -299,14 +314,99 @@ R.asset = function(){
     if(!a.ew){ err('Please tell us whether the ' + D.noun + ' is still covered by a manufacturer\'s or dealer warranty.'); return; }
     if(a.ew === 'yes' && !/^\d{4}-\d{2}-\d{2}$/.test(a.ewEnd)){ err('Please enter the date that warranty ends, so your cover can start the day after.'); return; }
     if(a.ew === 'yes' && a.ewEnd < new Date().toISOString().slice(0,10)){ err('That end date is in the past. If the warranty has already ended, choose "No, it has ended".'); return; }
-    if(D.seaworthy && !document.getElementById('cq-sea').checked){ err('Cover is only available if the ' + D.noun + ' is seaworthy. Please tick the box to confirm, or request a callback instead.'); return; }
+    if(D.seaworthy && !STAFF && !document.getElementById('cq-sea').checked){ err('Cover is only available if the ' + D.noun + ' is seaworthy. Please tick the box to confirm, or request a callback instead.'); return; }
     S.asset = a; go('finish');
   });
 };
 
 R.finish = function(){
+  if(STAFF){ renderStaff(); return; }
   if(S.mode === 'lead' || S.level === null){ renderLead(); } else { renderPay(); }
 };
+R.msg = function(){
+  q(esc(S.msg.t), esc(S.msg.h));
+  h('<p class="cq-note">Questions? Call <a href="tel:0485007300">0485 007 300</a> or email <a href="mailto:info@mydriveshield.com.au">info@mydriveshield.com.au</a>.</p>');
+};
+
+/* ---- staff and partner portal: email a pay link ---- */
+function money2(n){ return '$' + Number(n).toLocaleString('en-AU', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }); }
+function renderStaff(){
+  var p = price(), isP = STAFF.type === 'partner', floor = Math.ceil(p * 0.56);
+  var fee = Math.round((STAFF.rate || 0.15) * p * 100) / 100;
+  q('Email the pay link', isP ? 'Your client gets the quote by email and pays MyDriveShield by card. The link expires after 7 days.' : 'The customer gets the quote by email with a secure pay link. The link expires after 7 days. The price is checked again when they pay.');
+  h(sumHtml() +
+    (isP
+      ? (STAFF.warranty
+          ? '<p class="cq-note">Your referral fee if your client buys: <b>' + money2(fee) + '</b>, payable 31 days after payment (after the 30-day cooling-off period).</p>' +
+            '<label class="cq-tick"><input type="checkbox" id="cq-st-client"> My client asked me for this quote.</label>'
+          : '<p class="cq-note">Your login is set up for roadside assistance only. Contact MyDriveShield to add warranty quotes.</p>')
+      : '<div class="cq-field"><label for="cq-st-price">Price to send <small>(optional discount)</small></label><input id="cq-st-price" inputmode="decimal" placeholder="' + p + '">' +
+          '<p class="cq-note" style="margin-top:6px">List price ' + money(p) + '. Lowest ' + money(floor) + ' (MyDriveShield earns nothing at that price).</p></div>' +
+        '<div class="cq-field"><label for="cq-st-basis">How did the conversation start?</label><select id="cq-st-basis"><option value="">Choose</option>' +
+          '<option value="inbound">Customer called or emailed us</option><option value="callback">Customer asked for a callback</option><option value="existing">Existing customer or referral</option></select></div>') +
+    '<label class="cq-tick"><input type="checkbox" id="cq-st-ok"> The customer agreed to receive this quote by email.</label>' +
+    '<div class="cq-field"><label for="cq-st-note">Note for MyDriveShield <small>(optional)</small></label><input id="cq-st-note" maxlength="200"></div>' +
+    '<div class="cq-err"></div><button class="cq-next" id="cq-st-send">Email the pay link →</button>');
+  document.getElementById('cq-st-send').addEventListener('click', function(){
+    var btn = this, v = function(id){ var e = document.getElementById(id); return e ? (e.value || '').trim() : ''; };
+    var basis = isP ? 'client' : v('cq-st-basis'), priceIn = v('cq-st-price').replace(/[^\d.]/g, '');
+    if(isP && !STAFF.warranty){ err('Your login is set up for roadside assistance only.'); return; }
+    if(isP && !document.getElementById('cq-st-client').checked){ err('Please confirm your client asked you for this quote.'); return; }
+    if(!isP && !basis){ err('Choose how the conversation started.'); return; }
+    if(priceIn && (+priceIn > p || +priceIn < floor)){ err('The price must be between ' + money(floor) + ' and ' + money(p) + '.'); return; }
+    if(!document.getElementById('cq-st-ok').checked){ err('Please confirm the customer agreed to receive this quote by email.'); return; }
+    btn.disabled = true; btn.innerHTML = '<span class="cq-spin"></span> Sending…';
+    var a = S.asset;
+    var payload = { action: 'create', sid: STAFF.sid, mode: 'customer', basis: basis, note: v('cq-st-note'), price: isP ? '' : priceIn,
+      quote: { category: D.key, band: S.band, level: D.levels[S.level].n, termMonths: D.months[S.term], year: S.year, odo: S.km === null ? 0 : S.km,
+        make: a.make, model: a.model, total: p, label: productLabel() },
+      customer: { first: S.who.first, last: S.who.last, email: S.who.email, phone: S.who.phone },
+      details: { ident: a.ident, company: a.company, abn: a.abn, street: a.street, suburb: a.suburb, state: a.state, postcode: a.postcode, ew: a.ew, ewEnd: a.ewEnd } };
+    fetch(STAFF_API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        if(!d.ok){
+          if(d.code === 'session'){ try{ localStorage.removeItem('mds_staff'); }catch(e){} location.href = '/staff/'; return; }
+          throw new Error(d.error || 'The pay link could not be created.');
+        }
+        track('staff_pay_link', { category: D.key, value: d.total, currency: 'AUD' });
+        body.innerHTML = ''; bar.classList.remove('on');
+        h('<div class="cq-ok"><div class="big">✅</div><h3>Pay link sent: ' + esc(d.ref) + '</h3>' +
+          '<p>Emailed to ' + esc(S.who.email) + ' for ' + money2(d.total) + ' incl. GST. It expires on ' + esc(d.expires) + '.</p>' +
+          '<p>' + (isP ? 'Your referral fee if paid: ' : 'Your commission if paid: ') + '<b>' + money2(d.commission) + '</b>.</p>' +
+          '<p class="cq-note" style="word-break:break-all">Link: <a href="' + esc(d.link) + '">' + esc(d.link) + '</a></p>' +
+          '<p><a class="cq-next" style="display:block;text-align:center;text-decoration:none" href="/staff/">Back to my quotes</a></p></div>');
+      })
+      .catch(function(e){ btn.disabled = false; btn.textContent = 'Try again →'; err(e && e.message ? e.message : 'Could not reach the server. Try again.'); });
+  });
+}
+
+/* ---- pay link (?q=...): load the saved quote and go straight to payment ---- */
+function openLink(){
+  var fail = function(t, hlp){ S.msg = { t: t, h: hlp }; S.hist = ['msg']; open(); };
+  fetch(STAFF_API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'quote', q: LINKQ }) })
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      if(!d.ok){
+        if(d.code === 'paid') return fail('This quote has been paid', 'Thank you. Your warranty schedule is emailed once Integrity issues it.');
+        if(d.code === 'expired') return fail('This quote has expired', 'Quotes are valid for 7 days. Call us and we’ll send you a new one.');
+        return fail('We couldn’t find this quote', 'Check you opened the full link from the email, or call us.');
+      }
+      var qq = d.quote || {}, det = d.details || {}, c = d.customer || {};
+      var lv = -1; D.levels.forEach(function(L, i){ if(L.n === +qq.level) lv = i; });
+      var ti = D.months.indexOf(+qq.termMonths);
+      var bandOk = D.bands ? D.bands.some(function(b){ return b.k === qq.band; }) : qq.band === 'one';
+      if(qq.category !== D.key || lv < 0 || ti < 0 || !bandOk) return fail('This quote is for a different product', 'Open the link exactly as it was emailed, or call us.');
+      S.band = qq.band; S.level = lv; S.term = ti; S.year = +qq.year; S.km = D.km ? +qq.odo : null;
+      S.who = { first: c.first || '', last: c.last || '', email: c.email || '', phone: c.phone || '' };
+      S.asset = { make: qq.make || '', model: qq.model || '', ident: det.ident || det.rego || det.vin || '', street: det.street || '', suburb: det.suburb || '', state: det.state || '',
+        postcode: det.postcode || '', company: det.company || '', abn: det.abn || '', ew: det.ew || '', ewEnd: det.ewEnd || '' };
+      S.link = { ref: d.ref, total: d.total, by: d.staffName || '', expires: d.expires || '' };
+      S.mode = 'pay'; S.hist = ['finish']; open();
+      track('cat_quote_paylink_open', { category: D.key });
+    })
+    .catch(function(){ fail('We couldn’t load your quote', 'Please try the link again in a minute, or call us.'); });
+}
 
 /* ---- lead (locked price / over limits / payment fallback) ---- */
 function leadPayload(extraNote){
@@ -371,7 +471,8 @@ function sumHtml(){
 function renderPay(){
   var p = price();
   q('Check and pay', 'Secure card payment by Stripe. Your warranty is lodged with Integrity after payment; cover starts ' + (S.asset.ew === 'yes' ? 'on ' + startText(S.asset.ewEnd, 1) + ', the day after your current warranty ends.' : 'when Integrity issues your schedule.'));
-  h(sumHtml() +
+  h((S.link ? '<p class="cq-note">Quote ' + esc(S.link.ref) + (S.link.by ? ' from ' + esc(S.link.by) : '') + (S.link.expires ? ', valid until ' + esc(S.link.expires) : '') + '. Check the details below before you pay.</p>' : '') + sumHtml() +
+    (S.link && D.seaworthy ? '<label class="cq-tick"><input type="checkbox" id="cq-sea"> The ' + esc(D.noun) + ' is seaworthy and in working order (a PDS condition of cover).</label>' : '') +
     '<label class="cq-tick"><input type="checkbox" id="cq-pds"> I’ve had the chance to read the <a href="' + D.pds + '" target="_blank" rel="noopener">' + esc(D.pdsName) + '</a> and the details I’ve given are true.</label>' +
     '<div id="cq-payel"></div><div class="cq-err"></div>' +
     '<button class="cq-next" id="cq-pay"><span id="cq-pay-t">Pay ' + money(p) + ' securely →</span></button>' +
@@ -401,7 +502,8 @@ function intentPayload(){
     company: S.asset.company || '', abn: S.asset.abn || '',
     existingWarranty: S.asset.ew || '', existingWarrantyEnd: S.asset.ewEnd || '',
     roadside: 'none', awd: false,
-    termsAccepted: true, termsAcceptedAt: new Date().toISOString(), pdsVersion: D.pdsName
+    termsAccepted: true, termsAcceptedAt: new Date().toISOString(), pdsVersion: D.pdsName,
+    quoteRef: S.link ? S.link.ref : ''
   };
 }
 function startStripe(){
@@ -434,6 +536,8 @@ function startStripe(){
   });
 }
 function submitPay(){
+  var sea = document.getElementById('cq-sea');
+  if(sea && !sea.checked){ err('Cover is only available if the ' + D.noun + ' is seaworthy. Please tick the box to confirm, or call us.'); return; }
   if(!document.getElementById('cq-pds').checked){ err('Please tick the box to confirm you’ve had the chance to read the PDS.'); return; }
   if(S.who.hp) return;
   if(!payReady || !elements){ err('The payment form is still loading. Give it a second and try again.'); return; }
@@ -504,6 +608,6 @@ function wire(){
     a.addEventListener('click', function(e){ e.preventDefault(); open(); });
   })(ctas[i]);
 }
-function boot(){ wire(); try{ liveBox(); }catch(e){} }
+function boot(){ wire(); try{ liveBox(); }catch(e){} if(LINKQ) openLink(); else if(STAFF) open(); }
 if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();

@@ -1486,7 +1486,7 @@ function partnerFig(){
 const isPartnerMode = () => !!(staffMode && staffMode.type==='partner');
 const partnerWarrantyOn = () => isPartnerMode() && !!staffMode.warranty;
 const fmt2 = n => '$'+Number(n).toLocaleString('en-AU',{minimumFractionDigits: n%1 ? 2 : 0, maximumFractionDigits:2});
-function partnerWarrantyFee(p){ return Math.round((0.15*(p.base+p.awd) + p.rs/4)*100)/100; }
+function partnerWarrantyFee(p){ const r = (staffMode && staffMode.rate > 0 && staffMode.rate <= 0.35) ? staffMode.rate : 0.15; return Math.round((r*(p.base+p.awd) + p.rs/4)*100)/100; }
 // Staff and Joe may discount down to the lowest price, where MyDriveShield earns nothing (Integrity cost: 56% of the
 // warranty list price, $55 of the 4WD/AWD surcharge, half the roadside price). Never shown to partners.
 function staffFloor(p){ return Math.ceil(p.base*0.56 + (p.awd ? 55 : 0) + p.rs/2); }
