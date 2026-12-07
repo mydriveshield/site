@@ -1117,3 +1117,27 @@ body[data-screen=fueldrive] .drive-btn small{font-size:11.5px}
 .bnpl-msg b{color:#0F172A}
 .bnpl-msg a{color:inherit;text-decoration:underline}
 .bnpl-badge{flex:none;font-size:11px;font-weight:800;background:#FFB3C7;color:#000;padding:3px 8px;border-radius:5px;letter-spacing:.3px}
+
+/* Tiles v2 (08/12/2026): 6 warranty tiles in 3 columns, boat and jet ski share a tile, roadside-only gets its own card */
+.hm-lab{margin:0 0 8px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#FDBA74}
+.hm-grid{grid-template-columns:repeat(3,1fr)}
+.hm-two{display:flex;gap:2px;align-items:center}
+.hm-two svg{width:32px!important;height:32px!important}
+.hm-rs{grid-column:1/-1;display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:14px;background:rgba(255,255,255,.06);border:2px dashed rgba(253,186,116,.75);color:#fff;text-decoration:none;margin-top:6px;transition:background .15s}
+.hm-rs:hover,.hm-rs:focus-visible{background:rgba(255,255,255,.12);border-style:solid}
+.hm-rs-ico{flex:none;width:52px;height:52px;border-radius:14px;background:rgba(253,186,116,.16);display:grid;place-items:center}
+.hm-rs-ico svg{width:34px;height:34px;stroke:#FDBA74;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.hm-rs .hm-t{display:flex;flex-direction:column;gap:2px}
+.hm-rs b{font-size:17px;line-height:1.2}
+.hm-rs small{font-size:12.5px;color:#CBD5E1;line-height:1.35}
+.hm-rs .go{margin-left:auto;background:transparent;border:2px solid #FDBA74;color:#FDBA74;border-radius:50%;width:40px;height:40px;display:grid;place-items:center;flex:none}
+.hm-sheet{position:fixed;inset:0;z-index:1000;background:rgba(2,8,23,.55);display:flex;align-items:flex-end;justify-content:center}
+.hm-sheet[hidden]{display:none}
+.hm-sheet-in{background:#fff;color:var(--navy);width:100%;max-width:480px;border-radius:18px 18px 0 0;padding:18px 18px 22px;display:grid;gap:10px}
+@media(min-width:761px){.hm-sheet{align-items:center}.hm-sheet-in{border-radius:18px}}
+.hm-sheet-in p{margin:0 0 4px;font-size:18px;font-weight:800}
+.hm-sheet-in a{display:flex;align-items:center;gap:12px;padding:14px 16px;border:2px solid #E2E8F0;border-radius:12px;font-weight:700;font-size:17px;color:var(--navy);text-decoration:none}
+.hm-sheet-in a:hover,.hm-sheet-in a:focus-visible{border-color:var(--orange)}
+.hm-sheet-in svg{width:34px;height:34px;stroke:var(--navy);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.hm-sheet-in button{background:none;border:0;color:var(--muted);font-weight:600;font-size:15px;padding:8px;cursor:pointer}
+@media(max-width:760px){.hm-rs b{font-size:16px}.hm-rs-ico{width:46px;height:46px}.hm-rs-ico svg{width:30px;height:30px}}

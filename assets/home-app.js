@@ -799,8 +799,8 @@ function updatePricesCore(){
       <div class="price-line"><span>${state.roadside==='star5' ? 'Unlimited call-outs · towing 50/100 km · lockout' : '4 call-outs a year · towing 20/50 km'}</span><span>Included</span></div>
       <div class="price-line total"><span>Total (incl. GST)</span><span class="amount">${fmt(rs)}</span></div>`;
     });
-    document.getElementById('rs3-price').textContent = '+'+fmt(ROADSIDE.star3[state.duration-1])+' for '+state.duration+(state.duration>1?' years':' year');
-    document.getElementById('rs5-price').textContent = '+'+fmt(ROADSIDE.star5[state.duration-1])+' for '+state.duration+(state.duration>1?' years':' year');
+    document.getElementById('rs3-price').textContent = (state.product==='roadside'?'':'+')+fmt(ROADSIDE.star3[state.duration-1])+' for '+state.duration+(state.duration>1?' years':' year');
+    document.getElementById('rs5-price').textContent = (state.product==='roadside'?'':'+')+fmt(ROADSIDE.star5[state.duration-1])+' for '+state.duration+(state.duration>1?' years':' year');
     return;
   }
   if(state.product === 'endurance'){
@@ -817,8 +817,8 @@ function updatePricesCore(){
       ${rs?`<div class="price-line"><span>${rsLabel} (${dur})</span><span>${fmt(rs)}</span></div>`:''}
       <div class="price-line total"><span>Total (incl. GST)</span><span class="amount">${fmt(total)}</span></div>`;
     });
-    document.getElementById('rs3-price').textContent = '+'+fmt(ROADSIDE.star3[state.duration-1])+' for '+state.duration+(state.duration>1?' years':' year');
-    document.getElementById('rs5-price').textContent = '+'+fmt(ROADSIDE.star5[state.duration-1])+' for '+state.duration+(state.duration>1?' years':' year');
+    document.getElementById('rs3-price').textContent = (state.product==='roadside'?'':'+')+fmt(ROADSIDE.star3[state.duration-1])+' for '+state.duration+(state.duration>1?' years':' year');
+    document.getElementById('rs5-price').textContent = (state.product==='roadside'?'':'+')+fmt(ROADSIDE.star5[state.duration-1])+' for '+state.duration+(state.duration>1?' years':' year');
     return;
   }
   if(state.product === 'totalcover' || state.product === 'ev'){
@@ -838,8 +838,8 @@ function updatePricesCore(){
       ${rs?`<div class="price-line"><span>${rsLabel} (${dur})</span><span>${fmt(rs)}</span></div>`:''}
       <div class="price-line total"><span>Total (incl. GST)</span><span class="amount">${fmt(total)}</span></div>`;
     });
-    document.getElementById('rs3-price').textContent = '+'+fmt(ROADSIDE.star3[state.duration-1])+' for '+state.duration+(state.duration>1?' years':' year');
-    document.getElementById('rs5-price').textContent = '+'+fmt(ROADSIDE.star5[state.duration-1])+' for '+state.duration+(state.duration>1?' years':' year');
+    document.getElementById('rs3-price').textContent = (state.product==='roadside'?'':'+')+fmt(ROADSIDE.star3[state.duration-1])+' for '+state.duration+(state.duration>1?' years':' year');
+    document.getElementById('rs5-price').textContent = (state.product==='roadside'?'':'+')+fmt(ROADSIDE.star5[state.duration-1])+' for '+state.duration+(state.duration>1?' years':' year');
     return;
   }
   if(state.product !== 'absolute') return;
@@ -860,17 +860,23 @@ function updatePricesCore(){
   lines('ps2-lines'); lines('ps3-lines'); lines('ps4-lines');
 
   // Roadside price previews
-  document.getElementById('rs3-price').textContent = '+'+fmt(ROADSIDE.star3[state.duration-1])+' for '+state.duration+(state.duration>1?' years':' year');
-  document.getElementById('rs5-price').textContent = '+'+fmt(ROADSIDE.star5[state.duration-1])+' for '+state.duration+(state.duration>1?' years':' year');
+  document.getElementById('rs3-price').textContent = (state.product==='roadside'?'':'+')+fmt(ROADSIDE.star3[state.duration-1])+' for '+state.duration+(state.duration>1?' years':' year');
+  document.getElementById('rs5-price').textContent = (state.product==='roadside'?'':'+')+fmt(ROADSIDE.star5[state.duration-1])+' for '+state.duration+(state.duration>1?' years':' year');
 }
 
 // === WIZARD NAVIGATION ===
 let curStep = 1;
+// True once the vehicle questions have answers (a pay link fills them in, so it goes straight to payment).
+function vehicleEntered(){ const v = id => (document.getElementById(id)||{}).value || ''; return !!(v('v-make') && v('v-model').trim() && v('v-year') && v('v-odo') !== ''); }
 function goStep(n){
-  // Roadside-only: no warranty product step. Forward from 1 goes to 3, back from 3 goes to 1.
-  if(n===2 && state.product==='roadside') n = (curStep===3) ? 1 : 3;
-  // Validate step 1
-  if(n>1 && !validateStep1()) return;
+  // Roadside only (08/12/2026): the plan and price come first, then the vehicle, then details and payment (3, 1, 4).
+  if(state.product==='roadside'){
+    if(n===2) n = (curStep===1) ? 4 : 3;
+    else if(n===4 && curStep===3 && !vehicleEntered()) n = 1;
+    else if(n===3 && curStep===4) n = 1;
+  }
+  // Validate step 1 (not needed to see the roadside plans)
+  if(n>1 && !(state.product==='roadside' && n===3) && !validateStep1()) return;
   // Refresh level eligibility from vehicle details
   if(n===2){ const fwd = n > curStep; syncHevProducts(); updateLevelAvail(fwd); updateEndAvail(fwd); updateTcAvail(fwd); updateEvAvail(fwd); refreshProductChoice(); if(state.product==='absolute'||state.product==='endurance'||state.product==='totalcover'||state.product==='ev') selectProduct(state.product); }
   // Init Stripe when hitting step 4
@@ -964,7 +970,7 @@ function syncVcrNotice(){
   const req = vcrRequired();
   const box = document.getElementById('vcr-required'), tag = document.getElementById('c-vcr-tag'), hint = document.getElementById('c-vcr-hint');
   if(box) box.style.display = req ? 'block' : 'none';
-  const head = box && box.querySelector('strong'); if(head) head.textContent = (state.product==='totalcover' && radioVal('p-from')!=='private') ? 'Total Cover needs a Vehicle Condition Report unless you are buying the car from a licensed dealer now.' : 'A vehicle condition report by a licensed motor repair shop must be completed.';
+  const head = box && box.querySelector('strong'); if(head) head.textContent = (state.product==='totalcover' && radioVal('p-from')!=='private') ? 'Total Cover needs a Vehicle Condition Report unless you are buying the car from a licensed dealer now.' : 'Because the car was bought privately, Integrity needs a vehicle condition report.';
   if(tag) tag.textContent = req ? '(required for private purchases)' : '(upload if you have one)';
   if(hint) hint.style.display = (!req && radioVal('p-from')==='dealer') ? '' : 'none';
 }
@@ -1317,7 +1323,7 @@ function startWarranty(){
 }
 function startRoadsideOnly(){
   selectProduct('roadside');
-  goStep(1);
+  goStep(3);
   window.mdsTrack && window.mdsTrack('roadside_only_start', {});
 }
 
@@ -1554,6 +1560,7 @@ if(staffMode){
   _goStepStaff = goStep;
   goStep = function(n){
     const sc = document.getElementById('step-staff'); if(sc) sc.style.display = 'none';
+    if(state.product==='roadside'){ if(n===4 && curStep===3 && !vehicleEntered()) return _goStepStaff(1); if(n===2 && curStep===1) n = 4; }
     if(n===4){ if(!validateStep1()) return; return showStaffStep(); }
     return _goStepStaff(n);
   };
