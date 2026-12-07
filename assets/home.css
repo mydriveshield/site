@@ -1141,3 +1141,17 @@ body[data-screen=fueldrive] .drive-btn small{font-size:11.5px}
 .hm-sheet-in svg{width:34px;height:34px;stroke:var(--navy);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .hm-sheet-in button{background:none;border:0;color:var(--muted);font-weight:600;font-size:15px;padding:8px;cursor:pointer}
 @media(max-width:760px){.hm-rs b{font-size:16px}.hm-rs-ico{width:46px;height:46px}.hm-rs-ico svg{width:30px;height:30px}}
+
+/* Photo tiles (08/12/2026): category photos with the name over a dark fade */
+.hm-grid .hm-photo{position:relative;overflow:hidden;padding:0;min-height:112px;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;background:#0B2545;border:0;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.hm-grid .hm-photo .hm-ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .3s ease}
+.hm-grid .hm-photo:hover .hm-ph,.hm-grid .hm-photo:focus-visible .hm-ph{transform:scale(1.06)}
+.hm-grid .hm-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(2,8,23,0) 38%,rgba(2,8,23,.88) 100%)}
+.hm-grid .hm-photo b{position:relative;z-index:1;color:#fff;text-align:left;padding:0 10px 9px;font-size:15px;line-height:1.15;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.hm-grid .hm-photo:focus-visible{outline:3px solid #FDBA74;outline-offset:2px}
+.hm-rs-ico{overflow:hidden;background:none}
+.hm-rs-ico img{width:100%;height:100%;object-fit:cover;display:block}
+@media(min-width:761px){.hm-grid .hm-photo{min-height:132px}.hm-grid .hm-photo b{font-size:16px}}
+.hm-car .hm-car-ph{overflow:hidden;background:none;box-shadow:none}
+.hm-car .hm-car-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.hm-grid .hm-marine .hm-ph{object-position:72% center}

@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/home.css?v=20261208a">
+<link rel="stylesheet" href="/assets/home.css?v=20261208b">
 <!-- Google tag (gtag.js): GA4 + Google Ads. Single loader, placed in <head> on every page. -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-HZMK5CPS6Z"></script>
 <script>
@@ -171,14 +171,14 @@ document.addEventListener('click', function(ev){
       <p id="hx-title" class="hm-q">What do you want to cover?</p>
       <p class="hm-lab">Warranties</p>
       <div class="hm-grid">
-        <a class="hm-tile hm-car" href="#quote" onclick="startWarranty();return false;"><span class="hm-car-ico"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#t-car2"/></svg></span><span class="hm-t"><b>Car, ute or 4WD</b><small>See your price in 2 minutes</small></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span></a>
-        <a class="hm-tile" href="/caravan-warranty/"><svg aria-hidden="true"><use href="#t-caravan"/></svg><b>Caravan</b></a>
-        <a class="hm-tile" href="/motorhome-warranty/"><svg aria-hidden="true"><use href="#t-motorhome"/></svg><b>Motorhome</b></a>
-        <a class="hm-tile" href="/motorbike-warranty/"><svg aria-hidden="true"><use href="#t-bike"/></svg><b>Motorbike</b></a>
-        <a class="hm-tile hm-marine" href="/boat-warranty/" onclick="mdsMarine(event)" aria-haspopup="dialog"><span class="hm-two" aria-hidden="true"><svg><use href="#t-boat"/></svg><svg><use href="#t-jetski"/></svg></span><b>Boat or jet ski</b></a>
-        <a class="hm-tile" href="/truck-warranty/"><svg aria-hidden="true"><use href="#t-truck"/></svg><b>Truck</b></a>
-        <a class="hm-tile" href="/machinery-warranty/"><svg aria-hidden="true"><use href="#t-machine"/></svg><b>Machinery</b></a>
-        <a class="hm-rs" href="#quote" onclick="startRoadsideOnly();return false;"><span class="hm-rs-ico" aria-hidden="true"><svg><use href="#t-road"/></svg></span><span class="hm-t"><b>Roadside assistance only</b><small>No warranty needed. Choose 3 Star or 5 Star and see the price first.</small></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span></a>
+        <a class="hm-tile hm-car" href="#quote" onclick="startWarranty();return false;"><span class="hm-car-ico hm-car-ph" aria-hidden="true"><img src="/img/tiles/car.webp" alt="" width="144" height="144" decoding="async"></span><span class="hm-t"><b>Car, ute or 4WD</b><small>See your price in 2 minutes</small></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span></a>
+        <a class="hm-tile hm-photo" href="/caravan-warranty/"><img class="hm-ph" src="/img/tiles/caravan.webp" alt="" width="360" height="300" decoding="async"><b>Caravan</b></a>
+        <a class="hm-tile hm-photo" href="/motorhome-warranty/"><img class="hm-ph" src="/img/tiles/motorhome.webp" alt="" width="360" height="300" decoding="async"><b>Motorhome</b></a>
+        <a class="hm-tile hm-photo" href="/motorbike-warranty/"><img class="hm-ph" src="/img/tiles/motorbike.webp" alt="" width="360" height="300" decoding="async"><b>Motorbike</b></a>
+        <a class="hm-tile hm-photo hm-marine" href="/boat-warranty/" onclick="mdsMarine(event)" aria-haspopup="dialog"><img class="hm-ph" src="/img/tiles/boatjetski.webp" alt="" width="360" height="300" decoding="async"><b>Boat or jet ski</b></a>
+        <a class="hm-tile hm-photo" href="/truck-warranty/"><img class="hm-ph" src="/img/tiles/truck.webp" alt="" width="360" height="300" decoding="async"><b>Truck</b></a>
+        <a class="hm-tile hm-photo" href="/machinery-warranty/"><img class="hm-ph" src="/img/tiles/machinery.webp" alt="" width="360" height="300" decoding="async"><b>Machinery</b></a>
+        <a class="hm-rs" href="#quote" onclick="startRoadsideOnly();return false;"><span class="hm-rs-ico" aria-hidden="true"><img src="/img/tiles/roadside.webp" alt="" width="144" height="144" decoding="async"></span><span class="hm-t"><b>Roadside assistance only</b><small>No warranty needed. Choose 3 Star or 5 Star and see the price first.</small></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span></a>
       </div>
       <div class="hm-sheet" id="marine-pick" hidden role="dialog" aria-modal="true" aria-labelledby="mp-t"><div class="hm-sheet-in"><p id="mp-t">Which one?</p><a href="/boat-warranty/"><svg aria-hidden="true"><use href="#t-boat"/></svg>Boat</a><a href="/jet-ski-warranty/"><svg aria-hidden="true"><use href="#t-jetski"/></svg>Jet ski</a><button type="button" onclick="document.getElementById('marine-pick').hidden=true">Cancel</button></div></div>
       <script>function mdsMarine(e){e.preventDefault();var m=document.getElementById('marine-pick');m.hidden=false;m.querySelector('a').focus();m.onclick=function(ev){if(ev.target===m)m.hidden=true;};document.addEventListener('keydown',function k(ev){if(ev.key==='Escape'){m.hidden=true;document.removeEventListener('keydown',k);}});}</script>
