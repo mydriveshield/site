@@ -35,7 +35,7 @@ th{font-size:12px;text-transform:uppercase;letter-spacing:.03em;color:var(--g5)}
 </style>
 </head>
 <body>
-<header><div class="in"><b>MyDriveShield staff</b><span id="who"></span></div></header>
+<header><div class="in"><b id="portal-title">MyDriveShield staff</b><span id="who"></span></div></header>
 <main>
   <section class="card hide" id="login">
     <h1>Sign in</h1>
@@ -183,6 +183,7 @@ async function showDash(s){
     else { $('newq-cats').style.display = 'none'; $('newq-note').style.display = 'none'; }
   }
   $('hello').textContent = 'Hi '+s.name;
+  if(s.type==='partner') $('portal-title').textContent = 'MyDriveShield partner portal';
   $('who').innerHTML = esc(s.email)+' &middot; <a href="/staff/?signout=1">Sign out</a>';
   $('rows').innerHTML = '<tr><td colspan="6">Loading...</td></tr>';
   try{
