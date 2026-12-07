@@ -189,6 +189,8 @@
   });
 
   let pos = 0, dir = 1;
+  // The first screen of the path: roadside only starts at the plan (step 3), everything else at step 1.
+  const atStart = () => pos === 0 && curStep === (isRs() ? 3 : 1);
   const list = () => (SUBS[curStep] || []).filter(s => !s.skip || !s.skip());
   const cbOpen = () => { const c = $('step-callback'); return !!c && c.style.display === 'block'; };
   const isOpen = () => document.body.classList.contains('app-on');
@@ -196,7 +198,7 @@
 
   function refreshBar(){
     const price = $('app-price'); if(!price) return;
-    let show = !cbOpen() && (curStep > 2 || (curStep === 2 && (list()[pos]||{}).k === 'level') || (curStep === 3));
+    let show = !cbOpen() && (isRs() || curStep > 2 || (curStep === 2 && (list()[pos]||{}).k === 'level') || (curStep === 3));
     let total = 0; try{ total = calcTotal().total; }catch(e){}
     price.innerHTML = (show && total > 0) ? '<b>$' + Number(total).toLocaleString('en-AU') + '</b>Total, including GST' : '';
     sliders.forEach(x => x.sync());
@@ -223,7 +225,8 @@
     }
     // progress across the whole path
     let done = 0, all = 0;
-    [1,2,3,4].forEach(n => { if(n === 2 && isRs()) return; const c = SUBS[n].filter(x => !x.skip || !x.skip()).length; all += c; if(n < curStep) done += c; else if(n === curStep) done += pos; });
+    const order = isRs() ? [3,1,4] : [1,2,3,4], ci = order.indexOf(curStep);
+    order.forEach((n, i) => { const c = SUBS[n].filter(x => !x.skip || !x.skip()).length; all += c; if(i < ci) done += c; else if(i === ci) done += pos; });
     const pct = cb ? 100 : Math.round(100 * (done + 1) / Math.max(1, all));
     $('app-steps').textContent = cb ? '' : 'Question ' + Math.min(done + 1, all) + ' of ' + all;
     $('app-prog-i').style.width = pct + '%'; top.querySelector('.app-prog').setAttribute('aria-valuenow', pct);
@@ -250,12 +253,12 @@
     if(curStep === before) firstError();
   }
   function back(){
-    if(cbOpen() || (curStep === 1 && pos === 0)) return closeApp();
+    if(cbOpen() || atStart()) return closeApp();
     say(''); stepBack();
   }
   function stepBack(){
     if(pos > 0){ pos--; render(); return; }
-    dir = -1; goStep(curStep - 1);
+    dir = -1; goStep(isRs() && curStep === 1 ? 3 : curStep - 1);
   }
   // The phone's own Back button steps back one screen instead of leaving the site (and losing the quote).
   let sentinel = false;
@@ -263,7 +266,7 @@
   window.addEventListener('popstate', () => {
     if(!sentinel) return; sentinel = false;
     if(!isOpen()) return;
-    if(cbOpen() || (curStep === 1 && pos === 0)){ closeApp(true); return; }
+    if(cbOpen() || atStart()){ closeApp(true); return; }
     stepBack(); pushSentinel();
   });
   const hasProgress = () => !!(val('v-make') || curStep > 1);
