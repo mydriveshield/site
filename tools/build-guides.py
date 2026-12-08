@@ -1,0 +1,282 @@
+#!/usr/bin/env python3
+"""Builds the guides hub and the article pages from data in this file.
+Shell: dealer-warranty-expiring/index.html (header, footer, styles, scripts).
+Run from the repo root:  python3 tools/build-guides.py 2026-12-09
+Each page keeps its first publish date on a rebuild. Then run tools/build-pages.py for the search index."""
+import re, sys, json, html, os
+
+BASE = "https://mydriveshield.com.au"
+CHECKED = "09/12/2026"
+ORG = {"@type": "Organization", "@id": BASE + "/#organization", "name": "MyDriveShield", "url": BASE + "/",
+       "logo": {"@type": "ImageObject", "url": BASE + "/logo-512.png"}}
+DISCLAIMER = ('<p style="font-size:13.5px;color:var(--muted)">MyDriveShield gives factual information and arranges cover as '
+              "Integrity Car Care's Authorised Representative. We don't give general or personal advice. Read the PDS before you buy.</p>")
+e = html.escape
+
+def faq_html(faqs):
+    return '<div class="faq" style="margin:0">' + "".join(
+        f'<div class="qa"><button aria-expanded="false">{e(q)}<span class="plus">+</span></button><div class="ans"><p>{e(a)}</p></div></div>'
+        for q, a in faqs) + "</div>"
+
+def section(id_, h2, body, open_=False):
+    return f'<details class="more"{" open" if open_ else ""}><summary><h2 id="{id_}">{h2}</h2></summary>\n{body}\n</details>\n'
+
+def toc(items):
+    return '<div class="toc"><b>On this page</b><ul>' + "".join(f'<li><a href="#{i}">{t}</a></li>' for i, t in items) + "</ul></div>\n"
+
+# ---------------------------------------------------------------- new car warranty by brand
+# brand, standard term, longer term and its condition, our page, source label, source url
+SRC_CX = ("CarExpert, 25/01/2026", "https://www.carexpert.com.au/car-news/australias-best-new-car-warranties-in-2026")
+BRANDS = [
+ ("Audi", "5 years, unlimited km", "", "/audi-extended-warranty/", "Audi Australia", "https://www.audi.com.au/en/owners/warranty/"),
+ ("BMW", "5 years, unlimited km", "", "/bmw-extended-warranty/", *SRC_CX),
+ ("BYD", "6 years or 150,000 km", "", "/hybrid-electric-car-warranty/", "BYD Australia", "https://www.byd.com/au/support/service.html"),
+ ("Chery", "7 years, unlimited km", "", "/extended-car-warranty/", *SRC_CX),
+ ("Ford", "5 years, unlimited km", "7 years, unlimited km on new Fords from 1/9/2026, if serviced in Ford's dealer network", "/ford-extended-warranty/", "CarExpert, 09/09/2026", "https://www.carexpert.com.au/car-news/ford-australia-extends-new-car-warranty-to-seven-years"),
+ ("GWM and Haval", "7 years, unlimited km", "", "/gwm-haval-extended-warranty/", "GWM Australia", "https://www.gwmanz.com/au/ownership/warranty"),
+ ("Honda", "5 years, unlimited km", "Up to 3 more years with Honda Extend, if serviced at a Honda Service Centre", "/honda-extended-warranty/", "Honda Australia; Honda Extend: CarExpert, 25/01/2026", "https://www.honda.com.au/owners/warranty/5-year-warranty-terms-and-conditions"),
+ ("Hyundai", "5 years, unlimited km", "Up to 7 years on passenger cars first registered from 1/6/2025, if every scheduled service is done at a Hyundai dealer", "/hyundai-extended-warranty/", "Hyundai Australia", "https://www.hyundai.com/au/en/owning/myhyundaicare/warranty"),
+ ("Isuzu UTE", "6 years or 150,000 km", "", "/isuzu-extended-warranty/", "Isuzu UTE Australia", "https://www.isuzuute.com.au/owners/warranty"),
+ ("Jeep", "5 years or 100,000 km", "", "/jeep-extended-warranty/", *SRC_CX),
+ ("Kia", "7 years, unlimited km", "", "/kia-extended-warranty/", "Kia Australia", "https://www.kia.com/au/owners/warranty.html"),
+ ("Land Rover", "5 years, unlimited km", "", "/land-rover-extended-warranty/", "Land Rover Australia", "https://www.landrover.com.au/ownership/warranty/index.html"),
+ ("Lexus", "5 years, unlimited km", "", "/lexus-extended-warranty/", "Lexus Australia", "https://www.lexus.com.au/smallprint/warranty"),
+ ("Mazda", "5 years, unlimited km", "", "/mazda-extended-warranty/", "Mazda Australia", "https://www.mazda.com.au/owners/warranty/new-vehicle-warranty-terms-and-conditions/"),
+ ("Mercedes-Benz", "5 years, unlimited km", "", "/mercedes-extended-warranty/", "Mercedes-Benz Australia", "https://www.mercedes-benz.com.au/passengercars/services/warranty.html"),
+ ("MG", "7 years, unlimited km", "Up to 10 years or 250,000 km on eligible private cars, if every service is done at an MG dealer", "/mg-extended-warranty/", "MG Motor Australia", "https://mgmotor.com.au/pages/warranty"),
+ ("Mitsubishi", "5 years or 100,000 km", "Up to 10 years or 200,000 km, if every scheduled service is done at a Mitsubishi dealer", "/mitsubishi-extended-warranty/", "Mitsubishi Motors Australia", "https://www.mitsubishi-motors.com.au/owners/diamond-advantage/warranty.html"),
+ ("Nissan", "5 years, unlimited km", "Each Nissan dealer service after year 5 adds a year, up to 10 years or 300,000 km", "/nissan-extended-warranty/", "Nissan Australia", "https://nissan.com.au/owners/warranty.html"),
+ ("Porsche", "3 years, unlimited km", "", "/porsche-extended-warranty/", "Porsche Australia", "https://www.porsche.com/australia/accessoriesandservice/porscheservice/vehicleinformation/porsche-warranty-for-new-vehicles/"),
+ ("Skoda", "7 years, unlimited km", "", "/skoda-extended-warranty/", "Skoda Australia", "https://www.skoda.com.au/own/warranty"),
+ ("Subaru", "5 years, unlimited km", "7 years, unlimited km on Crosstrek, Forester and Outback delivered by 31/12/2026 (offer)", "/subaru-extended-warranty/", "Subaru Australia; offer: CarExpert, 03/12/2026", "https://www.subaru.com.au/new-vehicle-warranty"),
+ ("Suzuki", "5 years, unlimited km", "", "/suzuki-extended-warranty/", "Suzuki Australia", "https://www.suzuki.com.au/warranty-terms-postsep2019/"),
+ ("Tesla", "5 years, unlimited km", "", "/hybrid-electric-car-warranty/", "Tesla Australia", "https://www.tesla.com/en_AU/support/Vehicle-warranty"),
+ ("Toyota", "5 years, unlimited km", "Engine and driveline (including the hybrid system) up to 7 years, if serviced as the Warranty and Service Book sets out", "/toyota-extended-warranty/", "Toyota Australia", "https://www.toyota.com.au/discover/toyota-feeling/more-peace-of-mind-from-toyota-warranty-advantage"),
+ ("Volkswagen", "5 years, unlimited km", "", "/volkswagen-extended-warranty/", "Volkswagen Australia", "https://volkswagen.com.au/en/owners/warranty.html"),
+ ("Volvo", "5 years, unlimited km", "", "/volvo-extended-warranty/", "Volvo Car Australia", "https://volvocars.com/au/l/warranty"),
+]
+
+def brand_page():
+    rows = "".join(
+        f'<tr><td><a href="{page}"><strong>{e(b)}</strong></a></td><td>{e(std)}</td><td>{e(cond) if cond else "None"}</td>'
+        f'<td><a href="{url}" target="_blank" rel="noopener">{e(src)}</a></td></tr>'
+        for b, std, cond, page, src, url in BRANDS)
+    table = ('<div class="ptable-wrap"><table class="ptable"><thead><tr><th scope="col">Brand</th><th scope="col">Standard factory warranty</th>'
+             '<th scope="col">Longer warranty and what it needs</th><th scope="col">Source</th></tr></thead><tbody>' + rows + "</tbody></table></div>")
+    faqs = [
+      ("Which car brands have a 7-year warranty in Australia?",
+       "As at 09/12/2026, Kia, MG, GWM and Haval, Skoda and Chery have a 7-year, unlimited-kilometre warranty as standard. Ford gives 7 years on new cars from 1 September 2026 if they are serviced in Ford's dealer network, and Hyundai gives up to 7 years on passenger cars first registered from 1 June 2025 if every scheduled service is done at a Hyundai dealer."),
+      ("Which brands go up to 10 years?",
+       "Mitsubishi (up to 10 years or 200,000 km), MG (up to 10 years or 250,000 km on eligible private cars) and Nissan (up to 10 years or 300,000 km). Each needs the car serviced at the brand's dealers, on schedule."),
+      ("Does the factory warranty carry over when I buy a used car?",
+       "It stays with the car until its end date, as long as the car still meets the maker's terms. Check the start date in the service book and, for a conditional warranty, that every service was done where the maker requires."),
+      ("What happens if a car was serviced outside the dealer network?",
+       "For the conditional warranties in the table, the longer term no longer applies. Hyundai, for example, says eligibility ends from the date a condition is missed. The standard factory warranty still runs to its own end date."),
+      ("Can I buy an extended warranty before the factory warranty ends?",
+       "Yes. Integrity cover starts the day after the factory warranty ends, because two warranties can't run at the same time. The price and the levels you can choose are set by the car's age and kilometres on the day you buy."),
+      ("Is the EV or hybrid battery covered for longer?",
+       "Usually, yes. Most brands cover the high-voltage battery for 8 years or 160,000 km, separate from the main warranty, and the terms differ by brand and model. Check the maker's own warranty page for your car."),
+    ]
+    main = f'''<section class="page-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/guides/">Guides</a> / <span aria-current="page">New car warranty by brand</span></nav>
+    <h1>New car warranty by brand: how long each lasts in Australia</h1>
+    <p>Every major brand's factory warranty in one table, taken from each maker's own warranty page on {CHECKED}. Includes the longer warranties that only apply if the car is serviced at the brand's dealers.</p>
+    <div class="hx-actions"><a href="/?start=warranty#quote" class="btn btn-primary btn-lg">See what cover costs after the factory warranty</a></div>
+  </div>
+</section>
+<div class="doc">
+<p><b>Short answer:</b> most brands give <b>5 years with unlimited kilometres</b>. Kia, MG, GWM and Haval, Skoda and Chery give 7 years. Porsche gives 3. Ford, Hyundai, MG, Mitsubishi and Nissan give longer cover, up to 10 years, but only while every service is done at their dealers.</p>
+{toc([("table","Every brand's warranty"),("conditional","Warranties that depend on dealer servicing"),("used","Buying a used car still under warranty"),("after","When the factory warranty ends"),("faq","Common questions")])}
+{section("table", "New car warranty by brand, checked " + CHECKED, table + '<p style="font-size:13.5px;color:var(--muted)">Private use. Commercial, rideshare, rental and taxi use often has a kilometre limit. Electric and hybrid battery warranties are separate and usually longer. Makers change their terms, so check the source link for your car before you rely on it.</p>', True)}
+{section("conditional", "Warranties that depend on dealer servicing", '''<p>Some of the longest warranties come with a condition. Ford, Hyundai, MG, Mitsubishi and Nissan give their longer term only if the car is serviced in their dealer network, on schedule. Toyota's 7-year engine and driveline cover asks for servicing as the Warranty and Service Book sets out.</p>
+<p>If a service is missed, late or done elsewhere, the longer term no longer applies. The standard warranty still runs to its own end date. Hyundai's terms say eligibility ends from the date a condition is missed, and MG's say the car loses the extended period but may keep standard cover.</p>
+<p>That matters when you buy a used car advertised with "10-year warranty". Ask for the service history and check every stamp is from the brand's dealer, on time.</p>''')}
+{section("used", "Buying a used car still under warranty", '''<p>The factory warranty runs from the date the car was first registered or delivered, not from the day you buy it. A 2022 car with a 5-year warranty has until 2027, whoever owns it. Check the start date in the service book, or ask a dealer of that brand to look up the car's warranty end date.</p>
+<p>Buying from a dealer also gives you the <a href="/statutory-warranty-used-car/">consumer guarantees and any statutory warranty in your state</a>. Buying privately gives you neither, but any factory warranty left still applies. See <a href="/private-sale-car-warranty/">cover after a private sale</a>.</p>''')}
+{section("after", "When the factory warranty ends", '''<p>After the factory warranty ends, repairs are paid by you unless the car has another warranty. An Integrity extended warranty can be bought while the factory warranty is still running. Cover then starts the day after it ends, with no gap.</p>
+<p>The levels you can choose depend on the car's age and kilometres on the day you buy, so buying before the car passes a level's limit keeps more choice. Prices start at $746 for a year. Every price is on the <a href="/extended-car-warranty/">extended car warranty page</a>, and each brand's page in the table shows its own prices.</p>''')}
+{section("faq", "New car warranty by brand: common questions", faq_html(faqs))}
+<div class="cta-row"><a href="/?start=warranty#quote" class="btn btn-primary btn-lg">See my price, no phone number needed</a></div>
+<p>Related guides: <a href="/dealer-warranty-expiring/">dealer warranty about to expire</a>, <a href="/used-car-buying-checklist/">used car buying checklist</a>, <a href="/what-extended-car-warranty-covers/">what an extended warranty covers</a>, <a href="/hybrid-electric-car-warranty/">hybrid and EV battery cover</a>, <a href="/guides/">all guides</a>.</p>
+{DISCLAIMER}
+</div>'''
+    return dict(path="/new-car-warranty-by-brand/",
+                title="New Car Warranty by Brand in Australia (2026) | MyDriveShield",
+                desc="Factory warranty for 26 car brands in Australia, from each maker's own site: years, kilometres and the dealer-servicing conditions on 7 and 10-year cover.",
+                h1="New car warranty by brand: how long each lasts in Australia", crumb="New car warranty by brand",
+                image=BASE + "/img/hero/hatchback-1920.jpg", main=main, faqs=faqs)
+
+# ---------------------------------------------------------------- used car buying checklist
+CHECK = [
+ ("before", "Before you go", [
+   "Run a PPSR search on the VIN at ppsr.gov.au. It costs $2 online and shows money owing, stolen and written-off records.",
+   "Compare the asking price with similar cars for sale and a price guide.",
+   "Get an insurance quote for the exact car, so the running cost holds no surprise.",
+   "Ask the seller for the VIN, rego number and odometer reading before you travel.",
+   "Look up the factory warranty end date if the car is under 10 years old; most brands give 5 to 7 years.",
+ ]),
+ ("papers", "Paperwork to see", [
+   "Registration papers in the seller's name, matching their ID and address.",
+   "Service history: stamps or invoices with dates and odometer readings, roughly every 12 months or 10,000 to 15,000 km.",
+   "VIN on the car matches the rego papers and the PPSR result (check the plate and the windscreen).",
+   "Roadworthy or safety certificate where your state requires one, such as a Roadworthy Certificate in Victoria or a Safety Certificate in Queensland.",
+   "Receipts for any recent major work, such as a timing belt, clutch or gearbox.",
+ ]),
+ ("outside", "Outside the car", [
+   "Panel gaps even and paint colour matching on every panel (uneven gaps can mean crash repairs).",
+   "No rust bubbles around wheel arches, door bottoms, the boot floor and under the car.",
+   "Tyres worn evenly across the tread; uneven wear can mean alignment or suspension problems.",
+   "Windscreen free of cracks and chips in the driver's view.",
+   "All lights, indicators and the brake lights work.",
+ ]),
+ ("bonnet", "Under the bonnet (engine cold)", [
+   "Ask the seller not to start the car before you arrive, so you can hear a cold start.",
+   "Oil on the dipstick at the right level and not milky or gritty.",
+   "Coolant at the right level, not rusty or oily.",
+   "No oil or coolant leaks on the engine or on the ground under it.",
+   "Belts and hoses not cracked or perished.",
+   "Cold start: no rattle, knocking or blue or white smoke from the exhaust.",
+ ]),
+ ("inside", "Inside the car", [
+   "No warning lights stay on after the engine starts.",
+   "Odometer reading matches the service history and the wear on the seats, wheel and pedals.",
+   "Air conditioning blows cold, and the heater works.",
+   "Windows, locks, mirrors, seat belts, infotainment and reversing camera all work.",
+   "No damp carpet or musty smell (signs of a leak or flood damage).",
+ ]),
+ ("drive", "Test drive (at least 20 minutes)", [
+   "Drive at low speed, in traffic and at highway speed.",
+   "Gear changes smooth, with no slipping, jerking or delay (manual: clutch bites without slipping).",
+   "Car tracks straight; no pull under braking.",
+   "Brakes firm, no grinding or shudder.",
+   "No knocks over bumps, and no whine or hum that changes with speed.",
+   "After the drive, check again for leaks and warning lights.",
+ ]),
+ ("mechanic", "Before you pay", [
+   "Get a pre-purchase inspection from a licensed mechanic or a mobile inspection service.",
+   "On a private sale, ask the mechanic to complete a vehicle condition report at the same time if you want an Integrity warranty.",
+   "Pay by a traceable method, and get a written receipt with the VIN, price, date and both parties' details.",
+   "Transfer the registration within the time your state sets (often 14 days).",
+ ]),
+]
+
+def checklist_page():
+    blocks = []
+    for id_, h, items in CHECK:
+        lis = "".join(f'<li><label><input type="checkbox"> {e(t)}</label></li>' for t in items)
+        blocks.append(section(id_, h, f'<ul class="chk">{lis}</ul>', True))
+    faqs = [
+      ("What should I check first when buying a used car?",
+       "Run a PPSR search on the VIN before you travel. For $2 it shows whether money is owing on the car and whether it is recorded as stolen or written off. A car with finance owing can be repossessed even after you pay for it."),
+      ("Is a PPSR check enough?",
+       "No. It does not show the amount owing, past owners, the odometer reading or unpaid fines, and the PPSR says its stolen and written-off data is not always up to date. Check the paperwork and the car too, and have a mechanic inspect it."),
+      ("Do I get a warranty when I buy a used car privately?",
+       "No statutory warranty or consumer guarantees apply to a private sale. Any factory warranty left still applies. You can buy an Integrity warranty on a privately bought car once a licensed mechanic completes a vehicle condition report."),
+      ("Should I get a pre-purchase inspection?",
+       "A mechanic sees what a test drive misses: leaks under the car, worn suspension parts, fault codes and crash repairs. It costs far less than most of the faults it finds. The choice is yours."),
+      ("What service history should a used car have?",
+       "Stamps or invoices with dates and odometer readings, about every 12 months or 10,000 to 15,000 km, or as the maker's schedule says. Gaps or a missing book are worth asking about before you agree a price."),
+    ]
+    main = f'''<section class="page-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/guides/">Guides</a> / <span aria-current="page">Used car buying checklist</span></nav>
+    <h1>Used car buying checklist: what to check before you pay</h1>
+    <p>A step-by-step checklist for buying a used car in Australia, from a dealer or privately. Tick it off on your phone at the inspection, or print it.</p>
+    <div class="hx-actions"><button type="button" class="btn btn-primary btn-lg" onclick="document.querySelectorAll('details.more').forEach(function(d){{d.open=true}});window.print()">Print the checklist</button></div>
+  </div>
+</section>
+<div class="doc">
+<style>.chk{{list-style:none;padding-left:0}}.chk li{{margin:8px 0}}.chk label{{display:flex;gap:10px;align-items:flex-start;cursor:pointer}}.chk input{{margin-top:5px;width:18px;height:18px;flex:none;accent-color:var(--orange,#F97316)}}@media print{{header,footer,.hx-actions,.cta-row,.toc,#chat,.chat{{display:none!important}}details.more>summary{{list-style:none}}}}</style>
+<p><b>Short answer:</b> run a $2 PPSR search on the VIN, check the paperwork matches the car, inspect it cold, test drive it for at least 20 minutes, and have a mechanic look at it before you pay. The full list is below.</p>
+{toc([(b[0], b[1]) for b in CHECK] + [("warranty","Warranty after you buy"),("faq","Common questions")])}
+{"".join(blocks)}
+{section("warranty", "Warranty after you buy", '''<p>From a dealer, the car comes with consumer guarantees, and in some states a statutory warranty. See <a href="/statutory-warranty-used-car/">statutory warranty by state</a>. From a private seller, there is neither.</p>
+<p>Any factory warranty left on the car still applies; see <a href="/new-car-warranty-by-brand/">new car warranty by brand</a>. After it, an Integrity extended warranty can cover repairs. On a private purchase you'll need a <a href="/vehicle-condition-report/">vehicle condition report</a> from a licensed mechanic, which can be done at the same visit as the pre-purchase inspection. Prices start at $746 for a year.</p>''', True)}
+{section("faq", "Buying a used car: common questions", faq_html(faqs))}
+<div class="cta-row"><a href="/?start=warranty#quote" class="btn btn-primary btn-lg">See warranty prices for the car</a></div>
+<p>Related guides: <a href="/private-sale-car-warranty/">cover after a private sale</a>, <a href="/statutory-warranty-used-car/">statutory warranty by state</a>, <a href="/extended-warranty-vs-consumer-rights/">a warranty and your consumer rights</a>, <a href="/high-kilometre-car-warranty/">older and high-kilometre cars</a>, <a href="/guides/">all guides</a>.</p>
+<p style="font-size:13.5px;color:var(--muted)">PPSR fee and search details from ppsr.gov.au, checked {CHECKED}.</p>
+{DISCLAIMER}
+</div>'''
+    return dict(path="/used-car-buying-checklist/",
+                title="Used Car Buying Checklist Australia (Printable) | MyDriveShield",
+                desc="Printable used car checklist for Australia: $2 PPSR check, paperwork, inspection, test drive and mechanic check, for dealer and private sales.",
+                h1="Used car buying checklist: what to check before you pay", crumb="Used car buying checklist",
+                image=BASE + "/img/hero/hatchback-1920.jpg", main=main, faqs=faqs)
+
+# ---------------------------------------------------------------- guides hub
+HUB = [
+ ("Buying a used car", [("/used-car-buying-checklist/","Used car buying checklist"),("/private-sale-car-warranty/","Warranty after a private sale"),("/vehicle-condition-report/","Vehicle condition report"),("/statutory-warranty-used-car/","Statutory warranty by state"),("/used-car-warranty-nsw/","Used car warranty NSW"),("/used-car-warranty-vic/","Used car warranty VIC"),("/used-car-warranty-wa/","Used car warranty WA"),("/extended-warranty-vs-consumer-rights/","A warranty and your consumer rights")]),
+ ("Car warranties explained", [("/extended-car-warranty/","Extended car warranty: every price"),("/new-car-warranty-by-brand/","New car warranty by brand"),("/what-extended-car-warranty-covers/","What a warranty covers"),("/dealer-warranty-expiring/","Dealer warranty about to expire"),("/high-kilometre-car-warranty/","Older and high-kilometre cars"),("/hybrid-electric-car-warranty/","Hybrid and EV warranty"),("/ute-4wd-extended-warranty/","Ute and 4WD warranty"),("/integrity-car-care-warranty/","Integrity Car Care warranty"),("/endurance-warranty/","Endurance Warranty"),("/car-warranty-claim-process/","How to make a claim")]),
+ ("Warranty by car brand", None),
+ ("Caravans, boats and more", [("/caravan-warranty/","Caravan"),("/motorhome-warranty/","Motorhome"),("/motorbike-warranty/","Motorbike"),("/boat-warranty/","Boat"),("/jet-ski-warranty/","Jet ski"),("/truck-warranty/","Truck"),("/machinery-warranty/","Machinery")]),
+ ("Roadside assistance", [("/roadside-assistance/","Roadside assistance plans"),("/roadside-assistance-cost/","Roadside assistance cost compared")] + [(f"/roadside-assistance-{k}/", f"Roadside assistance {k.upper()}") for k in ["nsw","vic","qld","sa","wa","tas","nt","act"]]),
+]
+
+def hub_page():
+    makes = sorted({(page, b) for b, _, _, page, _, _ in BRANDS if page.endswith("-extended-warranty/")}, key=lambda x: x[1])
+    out = []
+    for h, links in HUB:
+        links = links or [(p, b) for p, b in makes]
+        missing = [p for p, _ in links if not os.path.exists(p.strip("/") + "/index.html")]
+        assert not missing, missing
+        out.append(f'<h2>{e(h)}</h2><ul>' + "".join(f'<li><a href="{p}">{e(t)}</a></li>' for p, t in links) + "</ul>")
+    main = f'''<section class="page-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span aria-current="page">Guides</span></nav>
+    <h1>Guides: buying a used car, warranties and roadside assistance</h1>
+    <p>Plain-English guides with real prices and the rules that matter, for buyers and owners across Australia.</p>
+  </div>
+</section>
+<div class="doc">
+{"".join(out)}
+{DISCLAIMER}
+</div>'''
+    return dict(path="/guides/", title="Car Warranty and Used Car Guides | MyDriveShield",
+                desc="Every MyDriveShield guide in one place: used car buying, factory and extended warranties by brand, caravans and boats, and roadside assistance by state.",
+                h1="Guides: buying a used car, warranties and roadside assistance", crumb="Guides",
+                image=BASE + "/img/hero/hatchback-1920.jpg", main=main, faqs=[], article=False)
+
+# ---------------------------------------------------------------- render
+def render(shell, p, published, modified):
+    url = BASE + p["path"]
+    t = re.sub(r'<main id="main">.*?</main>', lambda m: '<main id="main">\n' + p["main"] + "\n</main>", shell, count=1, flags=re.S)
+    t = re.sub(r"<title>[^<]*</title>", lambda m: "<title>" + e(p["title"], quote=False) + "</title>", t, count=1)
+    for pat, val in [(r'(<meta name="description" content=")[^"]*', p["desc"]), (r'(<meta property="og:description" content=")[^"]*', p["desc"]),
+                     (r'(<meta property="og:title" content=")[^"]*', p["title"]), (r'(<link rel="canonical" href=")[^"]*', url),
+                     (r'(<meta property="og:url" content=")[^"]*', url), (r'(<meta property="og:image" content=")[^"]*', p["image"])]:
+        t = re.sub(pat, lambda m: m.group(1) + e(val, quote=True), t, count=1)
+    t = re.sub(r'<script type="application/ld\+json">.*?</script>\n?', "", t, flags=re.S)
+    crumbs = [{"@type": "ListItem", "position": 1, "name": "Home", "item": BASE + "/"}]
+    if p["path"] != "/guides/":
+        crumbs.append({"@type": "ListItem", "position": 2, "name": "Guides", "item": BASE + "/guides/"})
+    crumbs.append({"@type": "ListItem", "position": len(crumbs) + 1, "name": p["crumb"], "item": url})
+    ld = [{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": crumbs}]
+    if p["faqs"]:
+        ld.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in p["faqs"]]})
+    blocks = '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>\n"
+    if p.get("article", True):
+        art = {"@context": "https://schema.org", "@type": "Article", "headline": p["h1"], "description": p["desc"], "url": url,
+               "mainEntityOfPage": url, "datePublished": published, "dateModified": modified, "inLanguage": "en-AU",
+               "author": ORG, "publisher": ORG, "image": p["image"]}
+        blocks += '<script type="application/ld+json">' + json.dumps(art, ensure_ascii=False) + "</script>\n"
+    else:
+        blocks += '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "CollectionPage", "name": p["h1"], "url": url, "inLanguage": "en-AU", "publisher": {"@id": BASE + "/#organization"}}, ensure_ascii=False) + "</script>\n"
+    return t.replace("</head>", blocks + "</head>", 1)
+
+if __name__ == "__main__":
+    today = sys.argv[1]
+    shell = open("dealer-warranty-expiring/index.html", encoding="utf-8").read()
+    for make in (brand_page, checklist_page, hub_page):
+        p = make()
+        assert len(p["desc"]) <= 160, (p["path"], len(p["desc"]))
+        path = p["path"].strip("/") + "/index.html"
+        published = today
+        if os.path.exists(path):
+            m = re.search(r'"datePublished": "([0-9-]+)"', open(path, encoding="utf-8").read())
+            if m: published = m.group(1)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        open(path, "w", encoding="utf-8").write(render(shell, p, published, today))
+        print("built", p["path"])
