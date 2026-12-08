@@ -5,6 +5,20 @@
    Prices are the retail prices from the Integrity PDS documents (incl. GST). */
 (function(){
 'use strict';
+
+/* Phones: size the page photo so hero + photo fill the first screen exactly (08/12/2026) */
+(function(){
+  function fit(){
+    var h=document.querySelector('.page-hero'), img=document.querySelector('.doc>picture img');
+    if(!h||!img) return;
+    if(innerWidth>820){ img.style.height=''; img.style.display=''; return; }
+    var hd=document.querySelector('header'), top=hd?hd.offsetHeight:64;
+    var room=innerHeight-top-h.offsetHeight-52;
+    if(room<90){ img.style.display='none'; return; }
+    img.style.display=''; img.style.height=Math.min(room,260)+'px';
+  }
+  fit(); addEventListener('resize',fit); addEventListener('load',fit);
+})();
 var D = window.CATQ; if(!D) return;
 
 var CFG = {
