@@ -89,7 +89,7 @@ def build_documents():
 <h2>Roadside assistance</h2>
 <p>Roadside assistance is a membership, not a warranty, so it has no PDS. The key terms for the 3 Star and 5 Star plans are on the <a href="/roadside-assistance/">roadside assistance page</a> and are shown again before you pay.</p>
 <h2>Our own policies</h2>
-<p><a href="/privacy.html">Privacy Policy</a> · <a href="/terms/">Terms of Use</a> · <a href="/complaints/">Complaints</a></p>
+<p><a href="/privacy">Privacy Policy</a> · <a href="/terms/">Terms of Use</a> · <a href="/complaints/">Complaints</a></p>
 </div>'''
     head = '''<style>
 .dl{border:1px solid var(--line,#E5E7EB);border-radius:16px;padding:22px;background:#fff;margin:8px 0 22px}
@@ -170,7 +170,7 @@ def build_index():
         if f in SKIP: continue
         s = open(f, encoding='utf-8').read()
         if re.search(r'<meta name="robots" content="[^"]*noindex', s): continue
-        url = '/' + f.replace('index.html', '') if f.endswith('index.html') else '/' + (f[:-5] if f == 'partners.html' else f)
+        url = '/' + f.replace('index.html', '') if f.endswith('index.html') else '/' + (f[:-5] if f in ('partners.html', 'privacy.html') else f)
         title = text_of(re.search(r'<title>(.*?)</title>', s, re.S).group(1)).split(' | ')[0]
         m = re.search(r'<main\b.*?</main>', s, re.S)
         body = m.group(0) if m else s
