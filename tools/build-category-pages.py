@@ -407,7 +407,7 @@ def page(p):
               {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]},
           {"@context": "https://schema.org", "@type": "Service", "name": "%s (Integrity %s)" % (EXTRA[p["key"]]["term"][0].upper() + EXTRA[p["key"]]["term"][1:], p["pds_name"].replace(" PDS", "")),
            "serviceType": EXTRA[p["key"]]["term"][0].upper() + EXTRA[p["key"]]["term"][1:], "url": url, "areaServed": {"@type": "Country", "name": "Australia"},
-           "provider": {"@type": "Organization", "name": "MyDriveShield", "url": "https://mydriveshield.com.au/"},
+           "provider": {"@type": "Organization", "@id": "https://mydriveshield.com.au/#organization", "name": "MyDriveShield", "url": "https://mydriveshield.com.au/"},
            "brand": {"@type": "Organization", "name": "Integrity Car Care Pty Ltd"},
            "offers": {"@type": "AggregateOffer", "priceCurrency": "AUD", "lowPrice": str(min(all_prices(p))), "highPrice": str(max(all_prices(p))),
                       "offerCount": str(len(all_prices(p))), "url": url}}]
