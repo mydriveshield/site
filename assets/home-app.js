@@ -597,7 +597,7 @@ function selectProduct(p){
   document.getElementById('no-level-note').style.display = p==='absolute' ? document.getElementById('no-level-note').style.display : 'none';
   document.getElementById('next2').style.display = 'inline-flex';
   document.getElementById('next2').textContent = p==='roadside' ? 'Next: Choose Plan →' : 'Next: Roadside →';
-  if(p==='roadside'){ if(state.roadside==='none') state.roadside='star3'; }
+  if(p==='roadside'){ if(state.roadside==='none') selectRoadside('star3'); }
   if(p==='absolute') updateLevelAvail();
   if(p==='endurance'){ if(![1,3,5].includes(state.duration)) selectDuration(3); updateEndAvail(true); }
   if(p==='ev'){ if(![1,3,5].includes(state.duration)) selectDuration(3); updateEvAvail(true); }
@@ -610,6 +610,7 @@ function applyRoadsideOnlyUI(){
   const ro = state.product==='roadside';
   const h = document.querySelector('#step-3 h2'); if(h) h.textContent = ro ? 'Choose your roadside plan' : 'Add Roadside Assistance?';
   const noneCard = document.getElementById('rs-none'); if(noneCard) noneCard.style.display = ro ? 'none' : '';
+  const rsHelp = document.getElementById('rs-help'); if(rsHelp) rsHelp.style.display = ro ? 'block' : 'none';
   const durRow = document.getElementById('rs-duration'); if(durRow) durRow.style.display = ro ? 'block' : 'none';
   if(ro){ for(let i=1;i<=5;i++){ const rd=document.getElementById('rd'+i); if(rd) rd.classList.toggle('selected', i===state.duration); } }
   if(ro && state.roadside==='none') selectRoadside('star3');

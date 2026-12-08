@@ -124,7 +124,7 @@
       { k:'level', q:()=> levelCount() === 1 ? 'Your cover, and for how long?' : 'How much cover, and for how long?', hint:()=> levelHint(), hintHtml:true, els:()=>[$('absolute-duration'), $('totalcover-duration'), $('ev-duration'), $('endurance-duration'), $('endurance-enquiry')] }
     ],
     3: [
-      { k:'roadside', q:()=> isRs() ? 'Choose your roadside plan' : 'Add roadside assistance?', hint:'24-hour breakdown help. It starts two working days after you pay.', els:()=>[quote.querySelector('#step-3 .roadside-grid'), $('rs-duration'), quote.querySelector('#step-3 .save-quote')] }
+      { k:'roadside', q:()=> isRs() ? 'Choose your roadside plan' : 'Add roadside assistance?', hint:()=> isRs() ? 'Tap a plan, then a term. Cover starts two working days after you pay.' : '24-hour breakdown help. It starts two working days after you pay.', els:()=>[quote.querySelector('#step-3 .roadside-grid'), $('rs-duration'), $('rs-help'), quote.querySelector('#step-3 .save-quote')] }
     ],
     4: [
       { k:'you', q:'Who is the cover for?', els:()=>[grp('c-first'), grp('c-last'), grp('c-email'), grp('c-phone'), quote.querySelector('#step-4 .sq-note')],
