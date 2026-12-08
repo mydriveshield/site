@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Used Car Buying Checklist Australia (Printable) | MyDriveShield</title>
+<meta name="description" content="Printable used car checklist for Australia: $2 PPSR check, paperwork, inspection, test drive and mechanic check, for dealer and private sales.">
+<link rel="canonical" href="https://mydriveshield.com.au/used-car-buying-checklist/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Used Car Buying Checklist Australia (Printable) | MyDriveShield">
+<meta property="og:description" content="Printable used car checklist for Australia: $2 PPSR check, paperwork, inspection, test drive and mechanic check, for dealer and private sales.">
+<meta property="og:url" content="https://mydriveshield.com.au/used-car-buying-checklist/">
+<meta property="og:image" content="https://mydriveshield.com.au/img/hero/hatchback-1920.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=20261201g">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HZMK5CPS6Z"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-HZMK5CPS6Z');
+gtag('config', 'AW-18308478534');
+
+// === MyDriveShield conversion tracking ===
+// LABELS: Google Ads conversion labels (Goals > Conversions > action > Tag setup > "Use Google tag" > event snippet).
+// An empty label means "GA4 event only, no Google Ads conversion" so nothing breaks before the actions exist.
+window.MDS_TRACK = {
+  ADS_ID: 'AW-18308478534',
+  LEAD_VALUE: 150, // fixed AUD value sent to Google Ads per lead (quote_request, partner_lead); not revenue
+  LABELS: {
+    purchase:         'tcI1CKDY99IcEMbslJpE',   // existing: Purchase (fires on /confirmation)
+    quote_request:    '_mIwCMPciOscEMbslJpE',                       // Request a callback / quote form submitted (PRIMARY)
+    partner_lead:     'e_flCMbciOscEMbslJpE',                       // Partner portal lead submitted (PRIMARY)
+    checkout_details: 'dGKwCMnciOscEMbslJpE',                       // Customer details entered at payment step (secondary)
+    phone_click:      'NZGqCMzciOscEMbslJpE'                        // Tap on a tel: link (secondary)
+  }
+};
+// mdsTrack(name, params): sends a GA4 event and, when a label is configured, a Google Ads conversion.
+window.mdsTrack = function(name, params){
+  try{
+    var p = Object.assign({}, params || {});
+    gtag('event', name, p);
+    if(name === 'quote_request' || name === 'partner_lead') gtag('event', 'generate_lead', p);
+    var lbl = window.MDS_TRACK.LABELS[name];
+    if(lbl){
+      var ads = Object.assign({ send_to: window.MDS_TRACK.ADS_ID + '/' + lbl }, p);
+      // Leads carry the customer's estimated quote as GA4 'value' for reporting, but that is not
+      // revenue. Google Ads gets a fixed lead value so conv. value / ROAS reflect money received.
+      if(name === 'quote_request' || name === 'partner_lead'){ ads.estimated_quote = p.value || 0; ads.value = window.MDS_TRACK.LEAD_VALUE; }
+      gtag('event', 'conversion', ads);
+    }
+  }catch(e){}
+};
+// Phone click tracking on any tel: link
+document.addEventListener('click', function(ev){
+  var a = ev.target && ev.target.closest ? ev.target.closest('a[href^="tel:"]') : null;
+  if(a) window.mdsTrack('phone_click', { phone_number: a.getAttribute('href').replace('tel:',''), page_path: location.pathname });
+}, true);
+</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://mydriveshield.com.au/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://mydriveshield.com.au/guides/"}, {"@type": "ListItem", "position": 3, "name": "Used car buying checklist", "item": "https://mydriveshield.com.au/used-car-buying-checklist/"}]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What should I check first when buying a used car?", "acceptedAnswer": {"@type": "Answer", "text": "Run a PPSR search on the VIN before you travel. For $2 it shows whether money is owing on the car and whether it is recorded as stolen or written off. A car with finance owing can be repossessed even after you pay for it."}}, {"@type": "Question", "name": "Is a PPSR check enough?", "acceptedAnswer": {"@type": "Answer", "text": "No. It does not show the amount owing, past owners, the odometer reading or unpaid fines, and the PPSR says its stolen and written-off data is not always up to date. Check the paperwork and the car too, and have a mechanic inspect it."}}, {"@type": "Question", "name": "Do I get a warranty when I buy a used car privately?", "acceptedAnswer": {"@type": "Answer", "text": "No statutory warranty or consumer guarantees apply to a private sale. Any factory warranty left still applies. You can buy an Integrity warranty on a privately bought car once a licensed mechanic completes a vehicle condition report."}}, {"@type": "Question", "name": "Should I get a pre-purchase inspection?", "acceptedAnswer": {"@type": "Answer", "text": "A mechanic sees what a test drive misses: leaks under the car, worn suspension parts, fault codes and crash repairs. It costs far less than most of the faults it finds. The choice is yours."}}, {"@type": "Question", "name": "What service history should a used car have?", "acceptedAnswer": {"@type": "Answer", "text": "Stamps or invoices with dates and odometer readings, about every 12 months or 10,000 to 15,000 km, or as the maker's schedule says. Gaps or a missing book are worth asking about before you agree a price."}}]}]</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Used car buying checklist: what to check before you pay", "description": "Printable used car checklist for Australia: $2 PPSR check, paperwork, inspection, test drive and mechanic check, for dealer and private sales.", "url": "https://mydriveshield.com.au/used-car-buying-checklist/", "mainEntityOfPage": "https://mydriveshield.com.au/used-car-buying-checklist/", "datePublished": "2026-12-09", "dateModified": "2026-12-09", "inLanguage": "en-AU", "author": {"@type": "Organization", "@id": "https://mydriveshield.com.au/#organization", "name": "MyDriveShield", "url": "https://mydriveshield.com.au/", "logo": {"@type": "ImageObject", "url": "https://mydriveshield.com.au/logo-512.png"}}, "publisher": {"@type": "Organization", "@id": "https://mydriveshield.com.au/#organization", "name": "MyDriveShield", "url": "https://mydriveshield.com.au/", "logo": {"@type": "ImageObject", "url": "https://mydriveshield.com.au/logo-512.png"}}, "image": "https://mydriveshield.com.au/img/hero/hatchback-1920.jpg"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="ic-repair" viewBox="0 0 64 64">
+      <rect x="4" y="4" width="56" height="56" rx="16" fill="#EAF0FA"/>
+      <path d="M12 40v-6.5c0-1.3.8-2.4 2-2.8l5.2-1.7 5.3-7.2c.8-1.1 2-1.8 3.4-1.8h11.6c1.4 0 2.7.7 3.5 1.8l4.3 6.2 3.4 1.1c1.4.5 2.3 1.7 2.3 3.2V40" fill="#fff" stroke="#0B2545" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M10 40h44" stroke="#0B2545" stroke-width="2.6" stroke-linecap="round"/>
+      <circle cx="21" cy="41" r="4.6" fill="#fff" stroke="#0B2545" stroke-width="2.6"/>
+      <circle cx="43" cy="41" r="4.6" fill="#fff" stroke="#0B2545" stroke-width="2.6"/>
+      <path d="M26 29.5h14" stroke="#0B2545" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M44.5 11.5a6 6 0 0 0-6.8 7.9l-6.2 6.2 2.9 2.9 6.2-6.2a6 6 0 0 0 7.9-6.8l-3.4 3.4-2.6-.6-.6-2.6z" fill="#F97316" stroke="#C2410C" stroke-width="1.2" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="ic-breakdown" viewBox="0 0 64 64">
+      <rect x="4" y="4" width="56" height="56" rx="16" fill="#EAF0FA"/>
+      <path d="M8 44v-6.5c0-1.3.8-2.4 2-2.8l5.2-1.7 5.3-7.2c.8-1.1 2-1.8 3.4-1.8h9.6c1.4 0 2.7.7 3.5 1.8l4.3 6.2 3.4 1.1c1.4.5 2.3 1.7 2.3 3.2V44" fill="#fff" stroke="#0B2545" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M6 44h42" stroke="#0B2545" stroke-width="2.6" stroke-linecap="round"/>
+      <circle cx="17" cy="45" r="4.6" fill="#fff" stroke="#0B2545" stroke-width="2.6"/>
+      <circle cx="37" cy="45" r="4.6" fill="#fff" stroke="#0B2545" stroke-width="2.6"/>
+      <path d="M48.5 12.5l9 15.6c.5.9-.1 2-1.2 2H40.7c-1 0-1.7-1.1-1.2-2l9-15.6c.5-.9 1.7-.9 2 0z" fill="#F97316" stroke="#C2410C" stroke-width="1.2" stroke-linejoin="round"/>
+      <path d="M49 18v5.2" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+      <circle cx="49" cy="26.4" r="1.4" fill="#fff"/>
+    </symbol>
+    <symbol id="ic-warranty" viewBox="0 0 64 64">
+      <rect x="4" y="4" width="56" height="56" rx="16" fill="#EAF0FA"/>
+      <path d="M32 10l17 6v13.5c0 11.2-7.2 20.3-17 24.5-9.8-4.2-17-13.3-17-24.5V16z" fill="#fff" stroke="#0B2545" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M32 15.5l12 4.2v9.8c0 8-4.9 14.8-12 18.2" fill="#DCE6F5"/>
+      <circle cx="32" cy="31" r="7.2" fill="#F97316" stroke="#C2410C" stroke-width="1.2"/>
+      <circle cx="32" cy="31" r="2.8" fill="#fff"/>
+      <path d="M32 21.4v3M32 37.6v3M22.4 31h3M38.6 31h3M25.2 24.2l2.1 2.1M36.7 35.7l2.1 2.1M38.8 24.2l-2.1 2.1M27.3 35.7l-2.1 2.1" stroke="#C2410C" stroke-width="2.4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="ic-roadside" viewBox="0 0 64 64">
+      <rect x="4" y="4" width="56" height="56" rx="16" fill="#EAF0FA"/>
+      <path d="M14 54c0-8 8-9 13-13s3-9 9-12 12-3 12-11" fill="none" stroke="#0B2545" stroke-width="7" stroke-linecap="round"/>
+      <path d="M14 54c0-8 8-9 13-13s3-9 9-12 12-3 12-11" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="3 4"/>
+      <path d="M46 8.5a7 7 0 0 0-7 7c0 5.3 7 11.5 7 11.5s7-6.2 7-11.5a7 7 0 0 0-7-7z" fill="#F97316" stroke="#C2410C" stroke-width="1.2"/>
+      <path d="M46 12.3v6.4M42.8 15.5h6.4" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header id="hdr">
+  <div class="wrap">
+    <nav>
+      <a href="/" class="logo" aria-label="MyDriveShield home">
+        <svg class="mark" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="MyDriveShield"><circle cx="24" cy="24" r="21" fill="#F97316"/><circle cx="24" cy="24" r="17.5" stroke="#0B2545" stroke-width="1.3" opacity=".5"/><path d="M10 33c9-2.5 19-2.5 28 0" stroke="#0B2545" stroke-width="2" stroke-linecap="round" opacity=".8"/><path d="M19 33c1.2-7.5 3-13.5 5-19 2 5.5 3.8 11.5 5 19" stroke="#0B2545" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 20v2.6M24 27v2.6" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <b>MyDrive<span class="o">Shield</span><span class="tm" aria-hidden="true" style="font-family:Arial,Helvetica,sans-serif;font-size:.45em;font-weight:500;line-height:1;vertical-align:top;margin-left:2px;letter-spacing:0">™</span></b>
+      </a>
+      <div class="menu" id="menu">
+        <a href="/extended-car-warranty/">Warranty</a>
+        <a href="/roadside-assistance/">Roadside</a>
+        <a href="/private-sale-car-warranty/">Private sale</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/documents/">Documents</a>
+        <a href="/partners">Partners</a>
+        <a href="/#contact">Contact</a>
+        <div class="mm" onclick="if(event.target.closest('a'))this.parentNode.classList.remove('open')"><a class="mm-cta" href="/?start=warranty#quote">Get my instant price</a><div class="mm-sec"><p class="mm-st"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Warranties</p><div class="mm-grid"><a href="/extended-car-warranty/">Car, ute or 4WD</a><a href="/caravan-warranty/">Caravan</a><a href="/motorhome-warranty/">Motorhome</a><a href="/motorbike-warranty/">Motorbike</a><a href="/boat-warranty/">Boat</a><a href="/jet-ski-warranty/">Jet ski</a><a href="/truck-warranty/">Truck</a><a href="/machinery-warranty/">Machinery</a><a class="mm-wide" href="/roadside-assistance/">Roadside assistance</a></div></div><div class="mm-sec"><p class="mm-st"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M5.6 5.6l3.9 3.9M14.5 14.5l3.9 3.9M18.4 5.6l-3.9 3.9M9.5 14.5l-3.9 3.9"/></svg>Help and claims</p><div class="mm-list"><a class="mm-row" href="tel:1800357227"><i><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></i><span><b>Make a claim</b><small>Call 1800 357 227</small></span><span class="mm-go" aria-hidden="true">&rsaquo;</span></a><a class="mm-row" href="tel:1800422772"><i><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17V9h9l3 4h5v4"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg></i><span><b>Broken down? Roadside</b><small>Call 1800 422 772</small></span><span class="mm-go" aria-hidden="true">&rsaquo;</span></a><a class="mm-row" href="/faq/"><i><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6"/><path d="M12 17h.01"/></svg></i><span><b>Common questions</b></span><span class="mm-go" aria-hidden="true">&rsaquo;</span></a><a class="mm-row" href="/documents/"><i><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></i><span><b>Product terms and forms</b></span><span class="mm-go" aria-hidden="true">&rsaquo;</span></a><a class="mm-row" href="/vehicle-condition-report/"><i><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></i><span><b>Condition report</b><small>Do I need one? Get the form</small></span><span class="mm-go" aria-hidden="true">&rsaquo;</span></a><a class="mm-row" href="/private-sale-car-warranty/"><i><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg></i><span><b>Bought a car privately?</b></span><span class="mm-go" aria-hidden="true">&rsaquo;</span></a></div></div><div class="mm-sec"><p class="mm-st"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Talk to us</p><div class="mm-btns"><a class="mm-mail" href="mailto:quotes@mydriveshield.com.au"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6 8.5-6"/></svg>Email us</a><a class="mm-call" href="tel:0485007300"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>Call us</a></div></div><p class="mm-foot"><a href="/guides/">All guides</a><a href="/search/">Search the site</a><a href="/partners">Partner login</a></p></div>
+      </div>
+      <div class="nav-cta">
+        <a href="/search/" class="nav-search" aria-label="Search this site" title="Search"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></a>
+        <a href="/?start=warranty#quote" class="btn btn-primary btn-pill">Get my price</a>
+        <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+      </div>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/guides/">Guides</a> / <span aria-current="page">Used car buying checklist</span></nav>
+    <h1>Used car buying checklist: what to check before you pay</h1>
+    <p>A step-by-step checklist for buying a used car in Australia, from a dealer or privately. Tick it off on your phone at the inspection, or print it.</p>
+    <div class="hx-actions"><button type="button" class="btn btn-primary btn-lg" onclick="document.querySelectorAll('details.more').forEach(function(d){d.open=true});window.print()">Print the checklist</button></div>
+  </div>
+</section>
+<div class="doc">
+<style>.chk{list-style:none;padding-left:0}.chk li{margin:8px 0}.chk label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}.chk input{margin-top:5px;width:18px;height:18px;flex:none;accent-color:var(--orange,#F97316)}@media print{header,footer,.hx-actions,.cta-row,.toc,#chat,.chat{display:none!important}details.more>summary{list-style:none}}</style>
+<p><b>Short answer:</b> run a $2 PPSR search on the VIN, check the paperwork matches the car, inspect it cold, test drive it for at least 20 minutes, and have a mechanic look at it before you pay. The full list is below.</p>
+<div class="toc"><b>On this page</b><ul><li><a href="#before">Before you go</a></li><li><a href="#papers">Paperwork to see</a></li><li><a href="#outside">Outside the car</a></li><li><a href="#bonnet">Under the bonnet (engine cold)</a></li><li><a href="#inside">Inside the car</a></li><li><a href="#drive">Test drive (at least 20 minutes)</a></li><li><a href="#mechanic">Before you pay</a></li><li><a href="#warranty">Warranty after you buy</a></li><li><a href="#faq">Common questions</a></li></ul></div>
+
+<details class="more" open><summary><h2 id="before">Before you go</h2></summary>
+<ul class="chk"><li><label><input type="checkbox"> Run a PPSR search on the VIN at ppsr.gov.au. It costs $2 online and shows money owing, stolen and written-off records.</label></li><li><label><input type="checkbox"> Compare the asking price with similar cars for sale and a price guide.</label></li><li><label><input type="checkbox"> Get an insurance quote for the exact car, so the running cost holds no surprise.</label></li><li><label><input type="checkbox"> Ask the seller for the VIN, rego number and odometer reading before you travel.</label></li><li><label><input type="checkbox"> Look up the factory warranty end date if the car is under 10 years old; most brands give 5 to 7 years.</label></li></ul>
+</details>
+<details class="more" open><summary><h2 id="papers">Paperwork to see</h2></summary>
+<ul class="chk"><li><label><input type="checkbox"> Registration papers in the seller&#x27;s name, matching their ID and address.</label></li><li><label><input type="checkbox"> Service history: stamps or invoices with dates and odometer readings, roughly every 12 months or 10,000 to 15,000 km.</label></li><li><label><input type="checkbox"> VIN on the car matches the rego papers and the PPSR result (check the plate and the windscreen).</label></li><li><label><input type="checkbox"> Roadworthy or safety certificate where your state requires one, such as a Roadworthy Certificate in Victoria or a Safety Certificate in Queensland.</label></li><li><label><input type="checkbox"> Receipts for any recent major work, such as a timing belt, clutch or gearbox.</label></li></ul>
+</details>
+<details class="more" open><summary><h2 id="outside">Outside the car</h2></summary>
+<ul class="chk"><li><label><input type="checkbox"> Panel gaps even and paint colour matching on every panel (uneven gaps can mean crash repairs).</label></li><li><label><input type="checkbox"> No rust bubbles around wheel arches, door bottoms, the boot floor and under the car.</label></li><li><label><input type="checkbox"> Tyres worn evenly across the tread; uneven wear can mean alignment or suspension problems.</label></li><li><label><input type="checkbox"> Windscreen free of cracks and chips in the driver&#x27;s view.</label></li><li><label><input type="checkbox"> All lights, indicators and the brake lights work.</label></li></ul>
+</details>
+<details class="more" open><summary><h2 id="bonnet">Under the bonnet (engine cold)</h2></summary>
+<ul class="chk"><li><label><input type="checkbox"> Ask the seller not to start the car before you arrive, so you can hear a cold start.</label></li><li><label><input type="checkbox"> Oil on the dipstick at the right level and not milky or gritty.</label></li><li><label><input type="checkbox"> Coolant at the right level, not rusty or oily.</label></li><li><label><input type="checkbox"> No oil or coolant leaks on the engine or on the ground under it.</label></li><li><label><input type="checkbox"> Belts and hoses not cracked or perished.</label></li><li><label><input type="checkbox"> Cold start: no rattle, knocking or blue or white smoke from the exhaust.</label></li></ul>
+</details>
+<details class="more" open><summary><h2 id="inside">Inside the car</h2></summary>
+<ul class="chk"><li><label><input type="checkbox"> No warning lights stay on after the engine starts.</label></li><li><label><input type="checkbox"> Odometer reading matches the service history and the wear on the seats, wheel and pedals.</label></li><li><label><input type="checkbox"> Air conditioning blows cold, and the heater works.</label></li><li><label><input type="checkbox"> Windows, locks, mirrors, seat belts, infotainment and reversing camera all work.</label></li><li><label><input type="checkbox"> No damp carpet or musty smell (signs of a leak or flood damage).</label></li></ul>
+</details>
+<details class="more" open><summary><h2 id="drive">Test drive (at least 20 minutes)</h2></summary>
+<ul class="chk"><li><label><input type="checkbox"> Drive at low speed, in traffic and at highway speed.</label></li><li><label><input type="checkbox"> Gear changes smooth, with no slipping, jerking or delay (manual: clutch bites without slipping).</label></li><li><label><input type="checkbox"> Car tracks straight; no pull under braking.</label></li><li><label><input type="checkbox"> Brakes firm, no grinding or shudder.</label></li><li><label><input type="checkbox"> No knocks over bumps, and no whine or hum that changes with speed.</label></li><li><label><input type="checkbox"> After the drive, check again for leaks and warning lights.</label></li></ul>
+</details>
+<details class="more" open><summary><h2 id="mechanic">Before you pay</h2></summary>
+<ul class="chk"><li><label><input type="checkbox"> Get a pre-purchase inspection from a licensed mechanic or a mobile inspection service.</label></li><li><label><input type="checkbox"> On a private sale, ask the mechanic to complete a vehicle condition report at the same time if you want an Integrity warranty.</label></li><li><label><input type="checkbox"> Pay by a traceable method, and get a written receipt with the VIN, price, date and both parties&#x27; details.</label></li><li><label><input type="checkbox"> Transfer the registration within the time your state sets (often 14 days).</label></li></ul>
+</details>
+
+<details class="more" open><summary><h2 id="warranty">Warranty after you buy</h2></summary>
+<p>From a dealer, the car comes with consumer guarantees, and in some states a statutory warranty. See <a href="/statutory-warranty-used-car/">statutory warranty by state</a>. From a private seller, there is neither.</p>
+<p>Any factory warranty left on the car still applies; see <a href="/new-car-warranty-by-brand/">new car warranty by brand</a>. After it, an Integrity extended warranty can cover repairs. On a private purchase you'll need a <a href="/vehicle-condition-report/">vehicle condition report</a> from a licensed mechanic, which can be done at the same visit as the pre-purchase inspection. Prices start at $746 for a year.</p>
+</details>
+
+<details class="more"><summary><h2 id="faq">Buying a used car: common questions</h2></summary>
+<div class="faq" style="margin:0"><div class="qa"><button aria-expanded="false">What should I check first when buying a used car?<span class="plus">+</span></button><div class="ans"><p>Run a PPSR search on the VIN before you travel. For $2 it shows whether money is owing on the car and whether it is recorded as stolen or written off. A car with finance owing can be repossessed even after you pay for it.</p></div></div><div class="qa"><button aria-expanded="false">Is a PPSR check enough?<span class="plus">+</span></button><div class="ans"><p>No. It does not show the amount owing, past owners, the odometer reading or unpaid fines, and the PPSR says its stolen and written-off data is not always up to date. Check the paperwork and the car too, and have a mechanic inspect it.</p></div></div><div class="qa"><button aria-expanded="false">Do I get a warranty when I buy a used car privately?<span class="plus">+</span></button><div class="ans"><p>No statutory warranty or consumer guarantees apply to a private sale. Any factory warranty left still applies. You can buy an Integrity warranty on a privately bought car once a licensed mechanic completes a vehicle condition report.</p></div></div><div class="qa"><button aria-expanded="false">Should I get a pre-purchase inspection?<span class="plus">+</span></button><div class="ans"><p>A mechanic sees what a test drive misses: leaks under the car, worn suspension parts, fault codes and crash repairs. It costs far less than most of the faults it finds. The choice is yours.</p></div></div><div class="qa"><button aria-expanded="false">What service history should a used car have?<span class="plus">+</span></button><div class="ans"><p>Stamps or invoices with dates and odometer readings, about every 12 months or 10,000 to 15,000 km, or as the maker&#x27;s schedule says. Gaps or a missing book are worth asking about before you agree a price.</p></div></div></div>
+</details>
+
+<div class="cta-row"><a href="/?start=warranty#quote" class="btn btn-primary btn-lg">See warranty prices for the car</a></div>
+<p>Related guides: <a href="/private-sale-car-warranty/">cover after a private sale</a>, <a href="/statutory-warranty-used-car/">statutory warranty by state</a>, <a href="/extended-warranty-vs-consumer-rights/">a warranty and your consumer rights</a>, <a href="/high-kilometre-car-warranty/">older and high-kilometre cars</a>, <a href="/guides/">all guides</a>.</p>
+<p style="font-size:13.5px;color:var(--muted)">PPSR fee and search details from ppsr.gov.au, checked 09/12/2026.</p>
+<p style="font-size:13.5px;color:var(--muted)">MyDriveShield gives factual information and arranges cover as Integrity Car Care's Authorised Representative. We don't give general or personal advice. Read the PDS before you buy.</p>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="f-top">
+      <div>
+        <a href="/" class="logo" aria-label="MyDriveShield home"><svg class="mark" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="MyDriveShield"><circle cx="24" cy="24" r="21" fill="#F97316"/><circle cx="24" cy="24" r="17.5" stroke="#0B2545" stroke-width="1.3" opacity=".5"/><path d="M10 33c9-2.5 19-2.5 28 0" stroke="#0B2545" stroke-width="2" stroke-linecap="round" opacity=".8"/><path d="M19 33c1.2-7.5 3-13.5 5-19 2 5.5 3.8 11.5 5 19" stroke="#0B2545" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 20v2.6M24 27v2.6" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg><b>MyDrive<span class="o">Shield</span><span class="tm" aria-hidden="true" style="font-family:Arial,Helvetica,sans-serif;font-size:.45em;font-weight:500;line-height:1;vertical-align:top;margin-left:2px;letter-spacing:0">™</span></b></a>
+        <p class="f-about">Extended warranties for cars, caravans, motorhomes, motorbikes, boats, jet skis, trucks and machinery, plus roadside assistance, across Australia. Warranties issued by Integrity Car Care Pty Ltd.</p>
+      </div>
+      <div class="f-col"><h4>Warranties</h4><a href="/extended-car-warranty/">Extended car warranty (car, ute, 4WD)</a><a href="/caravan-warranty/">Caravan</a><a href="/motorhome-warranty/">Motorhome</a><a href="/motorbike-warranty/">Motorbike</a><a href="/boat-warranty/">Boat</a><a href="/jet-ski-warranty/">Jet ski</a><a href="/truck-warranty/">Truck</a><a href="/machinery-warranty/">Machinery</a><a href="/roadside-assistance/">Roadside assistance</a></div>
+        <div class="f-col"><h4>Car guides</h4><a href="/guides/">All guides</a><a href="/what-extended-car-warranty-covers/">What a warranty covers</a><a href="/private-sale-car-warranty/">Bought privately?</a><a href="/high-kilometre-car-warranty/">Older or high-km cars</a><a href="/hybrid-electric-car-warranty/">Hybrid and electric cars</a><a href="/ute-4wd-extended-warranty/">Ute and 4WD warranty</a><a href="/car-warranty-claim-process/">How to claim</a><a href="/integrity-car-care-warranty/">Integrity Car Care warranty prices</a><a href="/extended-warranty-vs-consumer-rights/">Your rights vs a warranty</a><a href="/statutory-warranty-used-car/">Dealer warranty by state</a><a href="/used-car-warranty-nsw/">NSW</a><a href="/used-car-warranty-vic/">Victoria</a><a href="/used-car-warranty-wa/">WA</a><a href="/roadside-assistance-cost/">Roadside assistance cost compared</a></div>
+        <div class="f-col"><h4>Car brands</h4><a href="/hyundai-extended-warranty/">Hyundai</a><a href="/kia-extended-warranty/">Kia</a><a href="/mazda-extended-warranty/">Mazda</a><a href="/mitsubishi-extended-warranty/">Mitsubishi</a><a href="/nissan-extended-warranty/">Nissan</a><a href="/subaru-extended-warranty/">Subaru</a><a href="/ford-extended-warranty/">Ford</a><a href="/gwm-haval-extended-warranty/">GWM and Haval</a><a href="/honda-extended-warranty/">Honda</a><a href="/isuzu-extended-warranty/">Isuzu</a><a href="/mg-extended-warranty/">MG</a><a href="/suzuki-extended-warranty/">Suzuki</a><a href="/jeep-extended-warranty/">Jeep</a><a href="/lexus-extended-warranty/">Lexus</a><a href="/porsche-extended-warranty/">Porsche</a><a href="/skoda-extended-warranty/">Skoda</a><a href="/volvo-extended-warranty/">Volvo</a><a href="/toyota-extended-warranty/">Toyota</a><a href="/bmw-extended-warranty/">BMW</a><a href="/mercedes-extended-warranty/">Mercedes-Benz</a><a href="/audi-extended-warranty/">Audi</a><a href="/volkswagen-extended-warranty/">Volkswagen</a><a href="/land-rover-extended-warranty/">Land Rover</a></div>
+        <div class="f-col"><h4>Documents and forms</h4><a href="/documents/">Product terms (PDS)</a><a href="/docs/vehicle-condition-report.pdf" target="_blank" rel="noopener">Condition report form (PDF)</a><a href="/faq/#forms">Transfer and cancel forms</a><a href="/faq/">All questions</a><a href="/search/">Search the site</a></div>
+        <div class="f-col f-contact" id="contact"><h4>Get in touch</h4><p class="f-c-txt">Australian team, Sydney office.</p><div class="f-btns"><a class="f-btn" href="mailto:quotes@mydriveshield.com.au">Email us</a><a class="f-btn f-btn-call" href="tel:0485007300"><svg class="ph-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>Call us</a></div><a href="/?callback=contact#quote">Request a callback</a><a href="/contact/">All contact details</a><span class="f-claim">To make a claim, call <a href="tel:1800357227">1800 357 227</a></span></div>
+      </div>
+      <p class="f-legal">MyDriveShield (ABN 36 667 087 685) is Authorised Representative No. 001323971 of Integrity Car Care Pty Ltd (ABN 58 056 621 893, AFSL 247069), which issues the warranties. We give factual information only, not financial product advice. A warranty is not insurance. Cover depends on eligibility and the product terms. Please read the <a href="/documents/">Product Disclosure Statement</a> before you buy. © 2026 MyDriveShield. All rights reserved.</p>
+    <div class="f-bottom"><span><a href="/privacy">Privacy Policy</a> · <a href="/terms/">Terms of Use</a> · <a href="/complaints/">Complaints</a> · <a href="/partners">Partner login</a></span></div>
+  </div>
+<script>(function(){if(!matchMedia('(max-width:640px)').matches)return;document.querySelectorAll('footer .f-col').forEach(function(c){var h=c.querySelector('h4');if(!h||c.classList.contains('fc'))return;c.classList.add('fc');h.setAttribute('role','button');h.setAttribute('tabindex','0');h.setAttribute('aria-expanded','false');if(c.classList.contains('f-contact')&&innerHeight>=760){c.classList.add('op');h.setAttribute('aria-expanded','true');}function t(){var o=c.classList.toggle('op');h.setAttribute('aria-expanded',o?'true':'false');}h.addEventListener('click',t);h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();t();}});});})();</script>
+<script>(function(){var f=document.querySelector('footer .f-legal');if(!f)return;var d=document.documentElement,r=0;function u(){r=0;var t=f.getBoundingClientRect().top;var on=t<innerHeight;d.classList.toggle('fb-in',on);if(on)d.style.setProperty('--chat-lift',Math.max(64,Math.round(innerHeight-t+8))+'px');var ft=document.querySelector('footer .f-top');d.classList.toggle('fb-hide',on&&!!ft&&(t-ft.getBoundingClientRect().bottom)<72);}addEventListener('scroll',function(){if(!r){r=1;requestAnimationFrame(u);}},{passive:true});addEventListener('resize',u);u();})();</script>
+</footer>
+<script>
+  const hdr=document.getElementById('hdr');
+  addEventListener('scroll',()=>hdr.classList.toggle('scrolled',scrollY>10));
+  const burger=document.getElementById('burger'),menu=document.getElementById('menu');
+  burger.addEventListener('click',()=>menu.classList.toggle('open'));
+  document.querySelectorAll('.qa button').forEach(b=>b.addEventListener('click',()=>{
+    const qa=b.parentElement, open=qa.classList.contains('open');
+    document.querySelectorAll('.qa').forEach(x=>{x.classList.remove('open'); const bb=x.querySelector('button'); if(bb) bb.setAttribute('aria-expanded','false');});
+    if(!open){qa.classList.add('open'); b.setAttribute('aria-expanded','true');}
+  }));
+</script>
+<script>(function(){function o(){var id=location.hash.slice(1);if(!id)return;var e=document.getElementById(id);if(!e)return;var d=e.closest("details");if(d&&!d.open)d.open=true;e.scrollIntoView();}window.addEventListener("hashchange",o);o();})();</script>
+<script src="/assets/chat.js?v=20261028" defer></script>
+</body>
+</html>
