@@ -115,6 +115,7 @@ def build(shell, key, s, published, modified):
     ]
     faq_html = "".join(f'<div class="qa"><button aria-expanded="false">{html.escape(q)}<span class="plus">+</span></button><div class="ans"><p>{html.escape(a)}</p></div></div>' for q, a in faqs)
     comp_rows = OURS + s["rows"]
+    others = ", ".join(f'<a href="/roadside-assistance-{k}/">{v["short"]}</a>' for k, v in STATES.items() if k != key)
     src_url, src_label, src_note = s["source"]
     main = f'''<main id="main">
 <section class="page-hero">
@@ -154,6 +155,7 @@ def build(shell, key, s, published, modified):
 <p>This is a summary. Benefits, limits and conditions are set out in the EDS roadside membership terms, sent with your membership confirmation. Membership fees are non-refundable.</p>
 <div class="cta-row"><a href="/?start=roadside#quote" class="btn btn-primary btn-lg">Buy roadside assistance</a></div>
 <p>Related: <a href="/roadside-assistance/">roadside assistance plans in full</a>, <a href="/roadside-assistance-cost/">roadside assistance cost compared</a>, <a href="{s['used']}">{s['used_label']}</a>.</p>
+<p>Other states and territories: {others}.</p>
 </div>
 </main>'''
     t = shell
@@ -166,7 +168,7 @@ def build(shell, key, s, published, modified):
     t = re.sub(r'(<meta property="og:url" content=")[^"]*', lambda m: m.group(1) + url, t, count=1)
     # replace all JSON-LD blocks with fresh ones
     t = re.sub(r'<script type="application/ld\+json">.*?</script>\n?', "", t, flags=re.S)
-    org = {"@type": "Organization", "name": "MyDriveShield", "url": BASE + "/", "logo": {"@type": "ImageObject", "url": BASE + "/apple-touch-icon.png"}}
+    org = {"@type": "Organization", "@id": BASE + "/#organization", "name": "MyDriveShield", "url": BASE + "/", "logo": {"@type": "ImageObject", "url": BASE + "/apple-touch-icon.png"}}
     ld = [
       {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Home", "item": BASE + "/"},
@@ -192,5 +194,10 @@ if __name__ == "__main__":
     shell = open("roadside-assistance-cost/index.html").read()
     for key, s in STATES.items():
         os.makedirs(f"roadside-assistance-{key}", exist_ok=True)
-        open(f"roadside-assistance-{key}/index.html", "w").write(build(shell, key, s, today, today))
+        path = f"roadside-assistance-{key}/index.html"
+        published = today
+        if os.path.exists(path):  # keep the first publish date when a page is rebuilt
+            m = re.search(r'"datePublished": "([0-9-]+)"', open(path).read())
+            if m: published = m.group(1)
+        open(path, "w").write(build(shell, key, s, published, today))
         print("built", key)
