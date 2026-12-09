@@ -10,13 +10,6 @@
   to   = "/docs/integrity-endurance-warranty-pds-v2.2.pdf"
   status = 301
 
-# Comparison page removed 02/12/2026 at Integrity's request until approved (temporary)
-[[redirects]]
-  from = "/best-extended-car-warranty-australia/*"
-  to   = "/extended-car-warranty/"
-  status = 302
-  force = true
-
 # Competitor page removed 03/12/2026: Integrity prefers that other companies are not named
 [[redirects]]
   from = "/presidian-vs-integrity-warranty/*"
