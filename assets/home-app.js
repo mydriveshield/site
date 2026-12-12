@@ -1665,6 +1665,7 @@ async function staffSendLink(){
         b.style.cssText = 'margin:0 0 18px;padding:14px 16px;border-radius:var(--r-sm);background:#EEF6FF;border:1px solid #BFDBFE;font-size:14px;line-height:1.5;color:var(--gray-700)';
         b.textContent = 'Welcome back'+(d.first ? ', '+String(d.first).replace(/[<>&"]/g,'') : '')+'. Your quote is ready. Add your details to finish. The final price is confirmed at checkout.';
         s3.insertBefore(b, s3.firstChild); }
+      if(window.mdsScreens && window.mdsScreens.open) window.mdsScreens.open(); // phone and desktop quote screens: show the restored quote, not the first screen
     }).catch(()=>{});
 })();
 
