@@ -170,6 +170,7 @@ def build_index():
         if f in SKIP: continue
         s = open(f, encoding='utf-8').read()
         if re.search(r'<meta name="robots" content="[^"]*noindex', s): continue
+        if '<title>' not in s: continue  # e.g. the Google site verification file
         url = '/' + f.replace('index.html', '') if f.endswith('index.html') else '/' + (f[:-5] if f in ('partners.html', 'privacy.html') else f)
         title = text_of(re.search(r'<title>(.*?)</title>', s, re.S).group(1)).split(' | ')[0]
         m = re.search(r'<main\b.*?</main>', s, re.S)
