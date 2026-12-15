@@ -356,13 +356,168 @@ def worth_it_page():
                 h1="Is an extended car warranty worth it? The costs, limits and exclusions side by side", crumb="Is an extended warranty worth it?",
                 image=BASE + "/img/hero/hatchback-1920.jpg", main=main, faqs=faqs)
 
+# ---------------------------------------------------------------- how to negotiate a used car price
+def negotiate_page():
+    faqs = [
+      ("How much can you negotiate off a used car?",
+       "There is no fixed amount. It depends on how the asking price compares with similar cars for sale, how long the car has been listed, and what an inspection finds. A price backed by evidence, such as cheaper comparable listings or a quote for a fault, is easier for a seller to accept than a round number."),
+      ("Is it better to negotiate with a dealer or a private seller?",
+       "They are different. A licensed dealer's price includes protections a private seller doesn't give: consumer guarantees, clear title and, in some states, a statutory warranty. A private price is usually lower because you take on those risks yourself."),
+      ("What should I check before making an offer?",
+       "A PPSR search for money owing, write-offs and theft ($2 on the government site), the registration, the service history and an independent pre-purchase inspection. Each one either confirms the price or gives you a reason for a lower offer."),
+      ("Should I tell the seller my budget?",
+       "You don't have to. Many buyers make an offer based on what the car is worth to them and the evidence they have, and keep their upper limit to themselves."),
+      ("Can I negotiate the dealer's extended warranty?",
+       "Yes. A warranty a dealer offers on top of the sale is optional, and its price and term can be discussed like anything else. You can also buy the car without it and arrange a warranty yourself afterwards."),
+      ("When should I walk away?",
+       "When the seller won't allow an inspection, the PPSR search shows money owing or a write-off, the paperwork doesn't match the car, or you feel rushed. There will be another car."),
+    ]
+    main = f'''<section class="page-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/guides/">Guides</a> / <span aria-current="page">Negotiating a used car price</span></nav>
+    <h1>How to negotiate a used car price: a step-by-step guide</h1>
+    <p>What to check before you make an offer, what to say, what else you can ask for besides money off, and when to walk away. For dealer and private sales in Australia.</p>
+    <div class="hx-actions"><a href="/used-car-buying-checklist/" class="btn btn-primary btn-lg">Open the used car checklist</a></div>
+  </div>
+</section>
+<div class="doc">
+<p><b>Short answer:</b> the offer that works is one you can back up. Find what similar cars are selling for, get the car checked, and put a price on anything the check finds. Then make one clear offer, explain it, and be ready to leave.</p>
+{toc([("before","Before you make an offer"),("offer","Making the offer"),("dealer","Dealer or private seller"),("extras","What to ask for besides money off"),("walk","When to walk away"),("faq","Common questions")])}
+{section("before", "Before you make an offer", """<ol>
+<li><b>Find the going price.</b> Look up the same model, year, variant and similar kilometres on the car sales sites. Note the range, and save two or three cheaper listings you can point to.</li>
+<li><b>Run a PPSR search.</b> It costs $2 on the government PPSR site and shows money owing on the car, and whether it has been written off or reported stolen.</li>
+<li><b>Read the service history.</b> Gaps and overdue services are a cost you will carry. They can also limit what a warranty will cover later.</li>
+<li><b>Get an independent inspection.</b> A mechanic's pre-purchase report lists faults and what they cost to fix. That list is the strongest thing you can bring to a negotiation.</li>
+<li><b>Decide your limit before you go.</b> Work out the most you will pay with all costs in: stamp duty, transfer fee, registration, insurance and any repairs the inspection found.</li>
+</ol>
+<p>The <a href="/used-car-buying-checklist/">used car buying checklist</a> has each of these as a tick box.</p>""", True)}
+{section("offer", "Making the offer", """<ul>
+<li><b>Ask questions first.</b> Why are they selling, how long has it been listed, has anyone else made an offer? The answers tell you how much room there is.</li>
+<li><b>Give a number and a reason.</b> "Two similar cars are listed for less, and the inspection found the front tyres and a service are due. I can offer this much." A reason is harder to dismiss than a round number.</li>
+<li><b>Then stop talking.</b> Let the seller answer. Filling the silence usually means raising your own offer.</li>
+<li><b>Ask for the drive-away price.</b> With a dealer, check that the figure includes stamp duty, registration, transfer and any dealer delivery fee. Compare totals, not sticker prices.</li>
+<li><b>Get it in writing.</b> Anything the seller agrees to fix or include goes on the contract or receipt before you pay.</li>
+</ul>""")}
+{section("dealer", "Dealer or private seller", """<p>The two prices are not for the same thing.</p>
+<ul>
+<li><b>Licensed dealer.</b> The car must have clear title. The consumer guarantees apply, so it has to be of acceptable quality for its age and price. In some states the dealer must also give a statutory warranty on cars under set age and kilometre limits. See <a href="/statutory-warranty-used-car/">statutory warranty by state</a>. Some states also give a cooling-off period on dealer sales; your state's fair trading office has the rules.</li>
+<li><b>Private seller.</b> There is no statutory warranty and generally no consumer guarantee about the car's quality. What you see is what you get, which is why the PPSR search and the inspection matter more. The price should reflect that. See <a href="/private-sale-car-warranty/">warranty after a private sale</a>.</li>
+</ul>""")}
+{section("extras", "What to ask for besides money off", """<p>A seller who won't move on price will often move on something else:</p>
+<ul>
+<li>a fresh service before handover, with the invoice</li>
+<li>new tyres, brake pads or a battery if the inspection flagged them</li>
+<li>longer registration, or a roadworthy or safety certificate where your state needs one</li>
+<li>a second key, the service book and the owner's manual</li>
+<li>a full tank and a detail</li>
+</ul>
+<p><b>Add-ons a dealer offers</b>, such as paint protection, tinting or an extended warranty, are optional. Ask for the price of each one in writing, and for the warranty's limit per claim and exclusions. You can say no, and you can buy a warranty separately after the sale. Our prices are published, so you can compare: <a href="/extended-car-warranty/">extended car warranty, every price</a>.</p>""")}
+{section("walk", "When to walk away", """<ul>
+<li>The seller won't allow an independent inspection.</li>
+<li>The PPSR search shows money owing, a write-off or a stolen report.</li>
+<li>The VIN, engine number or registration papers don't match the car.</li>
+<li>The seller isn't the registered owner and can't explain why.</li>
+<li>You are being rushed, or asked for a deposit before you have seen the car.</li>
+<li>The total has gone past the limit you set at home.</li>
+</ul>
+<p>Leaving is a normal part of negotiating. Sellers often call back, and if they don't, the limit you set has done its job.</p>""")}
+{section("faq", "Negotiating a used car price: common questions", faq_html(faqs))}
+<div class="cta-row"><a href="/used-car-buying-checklist/" class="btn btn-primary btn-lg">Open the used car checklist</a></div>
+<p>Related guides: <a href="/used-car-buying-checklist/">used car buying checklist</a>, <a href="/vehicle-condition-report/">vehicle condition report</a>, <a href="/private-sale-car-warranty/">warranty after a private sale</a>, <a href="/is-extended-car-warranty-worth-it/">is an extended warranty worth it?</a>, <a href="/guides/">all guides</a>.</p>
+{DISCLAIMER}
+</div>'''
+    return dict(path="/how-to-negotiate-used-car-price/",
+                title="How to Negotiate a Used Car Price in Australia | MyDriveShield",
+                desc="A step-by-step guide to negotiating a used car price in Australia: what to check first, what to say, dealer or private, extras to ask for and when to walk away.",
+                h1="How to negotiate a used car price: a step-by-step guide", crumb="Negotiating a used car price",
+                image=BASE + "/img/hero/hatchback-1920.jpg", main=main, faqs=faqs)
+
+# ---------------------------------------------------------------- 24/7 roadside assistance: what is included
+RS_INCL = [
+ ("Call-outs", "4 a year", "Unlimited (subject to excessive use)"),
+ ("Towing in a city or town", "Up to 20 km", "Up to 50 km"),
+ ("Towing in the country", "Up to 50 km", "Up to 100 km"),
+ ("Flat battery: jumpstart and battery test", "Yes", "Yes"),
+ ("Battery delivery", "Yes, battery at your cost", "Yes, battery at your cost"),
+ ("Flat tyre change", "Yes, with a roadworthy spare", "Yes, with a roadworthy spare"),
+ ("Emergency fuel", "Up to 10 litres, fuel at your cost", "Up to 10 litres, fuel at your cost"),
+ ("Locked out", "No", "Yes, you pay costs over $70"),
+ ("Car hire, more than 100 km from home", "No", "Up to $140 a day for 5 days, if the car is off the road more than 48 hours"),
+ ("Accommodation, more than 100 km from home", "No", "Accident: up to $100 a night for 3 nights. Major breakdown: up to $140 a night for 5 nights"),
+ ("Price, 1 year", "$88", "$154"),
+]
+
+def roadside_247_page():
+    rows = "".join(f"<tr><td><strong>{e(a)}</strong></td><td>{e(b)}</td><td>{e(c)}</td></tr>" for a, b, c in RS_INCL)
+    table = ('<div class="ptable-wrap"><table class="ptable"><thead><tr><th scope="col">Help</th><th scope="col">3 Star</th><th scope="col">5 Star</th></tr></thead><tbody>' + rows + "</tbody></table></div>")
+    faqs = [
+      ("What does 24/7 roadside assistance include?",
+       "A call-out at any hour for a breakdown: a jumpstart and battery test, a flat tyre change using your roadworthy spare, emergency fuel, and a tow to the nearest repairer or place of safety within the plan's distance limit. 5 Star adds lockout help, and car hire and accommodation when you break down more than 100 km from home."),
+      ("Does roadside assistance cover a flat tyre?",
+       "Yes. The flat is swapped for your spare, which must be roadworthy. If you have no usable spare, tell the operator when you call so the right help is sent."),
+      ("Does roadside assistance cover running out of fuel?",
+       "Yes. Up to 10 litres of fuel is brought to you so you can reach a service station. You pay for the fuel."),
+      ("How far will roadside assistance tow my car?",
+       "On 3 Star, up to 20 km in a city or town and up to 50 km in the country. On 5 Star, up to 50 km in a city or town and up to 100 km in the country. The tow is to the nearest available repairer or place of safety. A longer tow can be arranged and is paid to the tow provider."),
+      ("What is not covered by roadside assistance?",
+       "Accidents, faults that existed before the membership started, and vehicles that are unregistered or unroadworthy. Parts, fuel and batteries supplied at the roadside are at your cost. Towing covers vehicles up to 3.5 tonnes and 5.5 metres."),
+      ("Can I buy roadside assistance after I have already broken down?",
+       "Cover starts two working days after payment. If you need help before then, a $160 emergency join-up fee applies."),
+    ]
+    main = f'''<section class="page-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/roadside-assistance/">Roadside assistance</a> / <span aria-current="page">What is included</span></nav>
+    <h1>24/7 roadside assistance: what is included and what isn't</h1>
+    <p>Flat battery, flat tyre, no fuel, locked out or needing a tow: what each plan does at the roadside, what you pay for yourself, and where the limits are.</p>
+    <div class="hx-actions"><a href="/roadside-assistance/" class="btn btn-primary btn-lg">See roadside plans from $88 a year</a></div>
+  </div>
+</section>
+<div class="doc">
+<p><b>Short answer:</b> roadside assistance sends help at any hour to get you moving, or tows you to a repairer if it can't. It covers the <b>call-out and the labour at the roadside</b>. It does not pay for parts, fuel, a new battery or the repair itself.</p>
+{toc([("included","What is included"),("situations","Flat tyre, flat battery, no fuel, locked out"),("towing","Towing limits"),("not","What isn't included"),("call","How to call"),("faq","Common questions")])}
+{section("included", "What is included on each plan", table + '<p style="font-size:13.5px;color:var(--muted)">Prices include GST. Cover applies in every state and territory, 24 hours a day, 7 days a week. This is a summary; benefits, limits and conditions are set out in the roadside membership terms sent with your confirmation.</p>', True)}
+{section("situations", "Flat tyre, flat battery, no fuel, locked out", """<ul>
+<li><b>Flat tyre.</b> The flat is changed for your spare, which must be roadworthy. If you have no usable spare, tell the operator when you call.</li>
+<li><b>Flat battery.</b> A jumpstart and a battery test. If the battery needs replacing, one can be delivered; you pay for the battery.</li>
+<li><b>Out of fuel.</b> Up to 10 litres is brought to you. You pay for the fuel.</li>
+<li><b>Locked out.</b> 5 Star includes lockout help, and you pay any costs over $70. 3 Star does not include it.</li>
+<li><b>Won't start or can't be driven.</b> If it can't be fixed at the roadside, the car is towed to the nearest available repairer or place of safety.</li>
+</ul>""")}
+{section("towing", "Towing limits", """<p>The towing limit depends on the plan and on where you break down.</p>
+<ul>
+<li><b>In a city or town</b>, including regional towns: 3 Star up to 20 km, 5 Star up to 50 km.</li>
+<li><b>Outside a town</b>: 3 Star up to 50 km, 5 Star up to 100 km.</li>
+</ul>
+<p>The tow is to the nearest available repairer or place of safety. Towing further, or to a repairer of your choice, can be arranged. The tow provider quotes it and you pay them at the time. Towing covers vehicles up to 3.5 tonnes and 5.5 metres.</p>""")}
+{section("not", "What isn't included", """<ul>
+<li><b>The repair.</b> Roadside assistance gets you moving or gets you towed. The repair bill is yours, unless a warranty covers the part. See <a href="/what-extended-car-warranty-covers/">what a warranty covers</a>.</li>
+<li><b>Parts, fuel and batteries</b> supplied at the roadside.</li>
+<li><b>Accidents.</b> That is what car insurance is for.</li>
+<li><b>Faults that were there before the membership started.</b></li>
+<li><b>Unregistered or unroadworthy vehicles.</b></li>
+<li><b>Help in the first two working days</b> after payment, unless you pay the $160 emergency join-up fee.</li>
+</ul>
+<p>Membership fees are non-refundable.</p>""")}
+{section("call", "How to call when you break down", """<p>Members call the 24-hour roadside line on their membership confirmation, <a href="tel:1800422772">1800 422 772</a>. Have your registration number and your location ready. If you are in danger or on a busy road, call 000 first.</p>
+<p>Our sales line is for buying and order questions. It isn't an emergency line.</p>""")}
+{section("faq", "24/7 roadside assistance: common questions", faq_html(faqs))}
+<div class="cta-row"><a href="/roadside-assistance/" class="btn btn-primary btn-lg">See roadside plans from $88 a year</a></div>
+<p>Related guides: <a href="/roadside-assistance/">roadside assistance plans</a>, <a href="/roadside-assistance-cost/">roadside assistance cost compared</a>, <a href="/new-car-roadside-assistance-by-brand/">free roadside with a new car, by brand</a>, <a href="/guides/">all guides</a>.</p>
+{DISCLAIMER}
+</div>'''
+    return dict(path="/24-7-roadside-assistance/",
+                title="24/7 Roadside Assistance: What Is Included | MyDriveShield",
+                desc="What 24/7 roadside assistance includes in Australia: flat tyres, flat batteries, emergency fuel, lockouts and towing limits, and what you pay for yourself.",
+                h1="24/7 roadside assistance: what is included and what isn't", crumb="What is included",
+                image=BASE + "/img/hero/hatchback-1920.jpg", main=main, faqs=faqs)
+
 # ---------------------------------------------------------------- guides hub
 HUB = [
- ("Buying a used car", [("/used-car-buying-checklist/","Used car buying checklist"),("/private-sale-car-warranty/","Warranty after a private sale"),("/vehicle-condition-report/","Vehicle condition report"),("/statutory-warranty-used-car/","Statutory warranty by state"),("/used-car-warranty-nsw/","Used car warranty NSW"),("/used-car-warranty-vic/","Used car warranty VIC"),("/used-car-warranty-wa/","Used car warranty WA"),("/extended-warranty-vs-consumer-rights/","A warranty and your consumer rights")]),
+ ("Buying a used car", [("/used-car-buying-checklist/","Used car buying checklist"),("/how-to-negotiate-used-car-price/","How to negotiate a used car price"),("/private-sale-car-warranty/","Warranty after a private sale"),("/vehicle-condition-report/","Vehicle condition report"),("/statutory-warranty-used-car/","Statutory warranty by state"),("/used-car-warranty-nsw/","Used car warranty NSW"),("/used-car-warranty-vic/","Used car warranty VIC"),("/used-car-warranty-wa/","Used car warranty WA"),("/extended-warranty-vs-consumer-rights/","A warranty and your consumer rights")]),
  ("Car warranties explained", [("/extended-car-warranty/","Extended car warranty: every price"),("/new-car-warranty-by-brand/","New car warranty by brand"),("/is-extended-car-warranty-worth-it/","Is an extended warranty worth it?"),("/best-extended-car-warranty-australia/","Warranty options compared"),("/what-extended-car-warranty-covers/","What a warranty covers"),("/dealer-warranty-expiring/","Dealer warranty about to expire"),("/high-kilometre-car-warranty/","Older and high-kilometre cars"),("/hybrid-electric-car-warranty/","Hybrid and EV warranty"),("/ute-4wd-extended-warranty/","Ute and 4WD warranty"),("/integrity-car-care-warranty/","Integrity Car Care warranty"),("/endurance-warranty/","Endurance Warranty"),("/car-warranty-claim-process/","How to make a claim")]),
  ("Warranty by car brand", None),
  ("Caravans, boats and more", [("/caravan-warranty/","Caravan"),("/motorhome-warranty/","Motorhome"),("/motorbike-warranty/","Motorbike"),("/boat-warranty/","Boat"),("/jet-ski-warranty/","Jet ski"),("/truck-warranty/","Truck"),("/machinery-warranty/","Machinery")]),
- ("Roadside assistance", [("/roadside-assistance/","Roadside assistance plans"),("/roadside-assistance-cost/","Roadside assistance cost compared"),("/new-car-roadside-assistance-by-brand/","Free roadside with a new car, by brand")] + [(f"/roadside-assistance-{k}/", f"Roadside assistance {k.upper()}") for k in ["nsw","vic","qld","sa","wa","tas","nt","act"]]),
+ ("Roadside assistance", [("/roadside-assistance/","Roadside assistance plans"),("/24-7-roadside-assistance/","24/7 roadside: what is included"),("/roadside-assistance-cost/","Roadside assistance cost compared"),("/new-car-roadside-assistance-by-brand/","Free roadside with a new car, by brand")] + [(f"/roadside-assistance-{k}/", f"Roadside assistance {k.upper()}") for k in ["nsw","vic","qld","sa","wa","tas","nt","act"]]),
 ]
 
 def hub_page():
@@ -420,7 +575,7 @@ def render(shell, p, published, modified):
 if __name__ == "__main__":
     today = sys.argv[1]
     shell = open("dealer-warranty-expiring/index.html", encoding="utf-8").read()
-    for make in (brand_page, checklist_page, roadside_brand_page, worth_it_page, hub_page):
+    for make in (brand_page, checklist_page, roadside_brand_page, worth_it_page, negotiate_page, roadside_247_page, hub_page):
         p = make()
         assert len(p["desc"]) <= 160, (p["path"], len(p["desc"]))
         path = p["path"].strip("/") + "/index.html"
