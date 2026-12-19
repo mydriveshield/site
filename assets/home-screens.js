@@ -117,7 +117,7 @@
       { k:'model', q:'What model is it?', hint:'For example Corolla, Ranger or CX-5.', els:()=>[grp('v-model')], ok:()=> val('v-model').length>=2 || need('__','Please type the model.') },
       { k:'year',  q:'What year was it made?', hint:'Tap a year, or type it for an older car. It is on your registration papers.', els:()=>[grp('v-year')], ok:()=>yearOk() },
       { k:'odo',   q:'How many kilometres has it done?', hint:'The number on the dashboard. Close enough is fine for a price.', els:()=>[grp('v-odo')], ok:()=> (val('v-odo')!=='' && parseInt(val('v-odo'),10)>=0) || need('__','Please type the kilometres.') },
-      { k:'fueldrive', q:'Fuel and drive type', hint:'Tap one in each row. 4WD and AWD cost $110 more.', els:()=>[grp('fuel-opts'), $('drive-group')], skip:isRs, ok:()=> (fuelChosen() || need('__','Please choose the fuel type.')) && (state.driveSet || need('__','Please choose 2WD or 4WD.')) }
+      { k:'fueldrive', q:'Fuel and drive type', hint:'Two quick taps. 4WD and AWD cost $110 more.', els:()=>[grp('fuel-opts'), $('drive-group')], skip:isRs, ok:()=> (fuelChosen() || need('__','Please choose the fuel type.')) && (state.driveSet || need('__','Please choose 2WD or 4WD.')) }
     ],
     2: [
       { k:'product', q:'Choose your warranty', hint:'These are the warranties your car can have. Tap one.', els:()=>[$('ps-car'), quote.querySelector('#step-2 .product-sel-grid'), $('roadside-only-note')] },

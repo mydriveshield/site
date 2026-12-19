@@ -1258,3 +1258,15 @@ html.screens #quote input[type=file]::file-selector-button{margin-right:12px;pad
 html.screens #app-msg{padding:12px 14px;border:1px solid #f5b5ae;border-left:4px solid #c0392b;border-radius:10px;background:#fdf1ef;color:#8a1f13;font-size:15px;font-weight:600;line-height:1.45;margin:14px 0 4px}
 html.screens #app-msg:empty{display:none}
 html.screens #quote .dur-btn.selected .yr-label{color:#fff}
+
+/* Clarity pass 2 (20/12/2026) */
+body[data-screen=fueldrive] #fuel-opts::before,body[data-screen=fueldrive] #drv-opts::before{display:block;grid-column:1/-1;width:100%;font-size:13.5px;font-weight:700;letter-spacing:.02em;color:var(--gray-600);margin:0 0 2px}
+body[data-screen=fueldrive] #fuel-opts::before{content:"1. What does it run on?"}
+body[data-screen=fueldrive] #drv-opts::before{content:"2. Which wheels drive it?";margin-top:10px}
+html.screens #step-3 .sq-toggle{margin-top:14px;display:inline-block}
+.rs-two{margin:6px 0 14px;padding-top:16px;border-top:1px solid var(--gray-200);font-size:13.5px;color:var(--gray-600)}
+.rs-two strong{display:block;font-size:15.5px;color:var(--navy);margin-bottom:2px}
+html.screens body[data-screen=pay] #pay-accepts{display:none!important}
+html.screens body.app-on[data-screen=pay] #app-bar{display:none!important}
+html.screens #step-3 #rs-help{margin-bottom:6px}
+html.screens #quote #payment-element{margin-top:14px}

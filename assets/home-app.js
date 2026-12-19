@@ -1371,7 +1371,19 @@ function showCallback(from){
   else if(from === 'absolute') intro.textContent = 'Not ready to pay today? Leave your details and a MyDriveShield consultant will call you within one business day to confirm eligibility and finalise your cover.';
   else intro.textContent = 'Leave your details and a MyDriveShield consultant will call you within one business day with a personalised quote.';
   const instantBox = document.getElementById('cb-instant');
-  if(instantBox) instantBox.style.display = (from === 'endurance' || CAT_LABELS[from]) ? 'none' : 'block';
+  if(instantBox){
+    instantBox.style.display = (from === 'endurance') ? 'none' : 'block';
+    const it = document.getElementById('cb-instant-text'), ib = instantBox.querySelector('a.btn');
+    const CAT_PAGES = {caravan:'/caravan-warranty/', jetski:'/jet-ski-warranty/', marine:'/boat-warranty/', motorbike:'/motorbike-warranty/', motorhome:'/motorhome-warranty/', machinery:'/machinery-warranty/', truck:'/truck-warranty/'};
+    if(it && !it.dataset.d) it.dataset.d = it.innerHTML;
+    if(CAT_PAGES[from]){
+      if(it) it.innerHTML = '<strong>Just after a price?</strong> You do not need to wait for a call. Answer a few quick questions and see your ' + CAT_LABELS[from].toLowerCase() + ' price straight away.';
+      if(ib){ ib.setAttribute('href', CAT_PAGES[from] + '?price=1'); ib.onclick = null; ib.removeAttribute('onclick'); }
+    } else {
+      if(it) it.innerHTML = it.dataset.d;
+      if(ib){ ib.setAttribute('href', '#quote'); ib.onclick = function(){ cbInstantQuote(); return false; }; }
+    }
+  }
   for(let i=1;i<=4;i++){ const el=document.getElementById('step-'+i); if(el) el.style.display='none'; }
   document.getElementById('step-callback').style.display='block';
   document.getElementById('cb-success').style.display='none';
