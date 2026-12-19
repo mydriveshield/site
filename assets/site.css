@@ -406,7 +406,8 @@
 .wizard-nav{display:flex;justify-content:space-between;align-items:center;margin-top:24px}
 .step-back{background:none;border:none;color:var(--gray-500);font-size:15px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px;padding:8px 0}
 .step-back:hover{color:var(--gray-800)}
-#payment-message{color:var(--accent);font-size:14px;margin-top:10px;display:none}
+#payment-message{display:none;margin:0 0 12px;padding:12px 14px;border:1px solid #f5b5ae;border-left:4px solid #c0392b;border-radius:10px;background:#fdf1ef;color:#8a1f13;font-size:15px;font-weight:600;line-height:1.45;scroll-margin:90px}
+#payment-message a{color:#8a1f13;text-decoration:underline}
 .price-line{display:flex;justify-content:space-between;gap:12px;padding:7px 0;font-size:14.5px;color:var(--gray-600)}
 .price-line.total{border-top:1px solid var(--gray-200);margin-top:8px;padding-top:12px;font-weight:800;color:var(--primary);font-size:16px}
 .price-line .amount{color:var(--accent);font-weight:800}

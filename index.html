@@ -756,7 +756,7 @@ document.addEventListener('click', function(ev){
           <span style="font-size:12px;font-weight:700;background:#000;color:#fff;padding:4px 10px;border-radius:5px;letter-spacing:.5px"> Apple Pay</span>
         </div>
         <div id="payment-element"></div>
-        <div id="payment-message"></div>
+        <p id="payment-loading" class="pay-load" style="display:none">Loading the secure card form…</p>
         <div id="rs-terms" style="display:none;margin:14px 0 0;padding:14px;border:1px solid var(--gray-200);border-radius:var(--r-sm);font-size:13px;line-height:1.55;color:var(--gray-700)">
           <strong style="color:var(--gray-800)">Roadside assistance key terms</strong>
           <ul style="margin:6px 0 0 18px;padding:0">
@@ -772,8 +772,9 @@ document.addEventListener('click', function(ev){
           <input type="checkbox" id="pay-accept" style="width:auto;margin-top:3px">
           <label for="pay-accept" style="font-weight:500;font-size:13.5px;line-height:1.5">I have read the <a href="/docs/integrity-absolute-warranty-pds-v3.5.pdf" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700">Integrity Absolute Motor Vehicle Warranty Financial Services Guide and PDS</a> (including the servicing requirements and the need to obtain Integrity's authorisation before any repair) and I agree to them. I confirm the vehicle details I entered are accurate. *</label>
         </div>
+        <div id="payment-message" role="alert" tabindex="-1"></div>
         <button class="btn btn-primary btn-lg" id="pay-btn" onclick="submitPayment()" style="width:100%;justify-content:center;margin-top:4px">
-          <span id="pay-btn-text">Pay Securely Now</span>
+          <span id="pay-btn-text">Pay securely</span>
         </button>
         <p style="font-size:14px;text-align:center;margin-top:14px">Not ready to pay today? <a href="#quote" onclick="showCallback('absolute');return false" style="color:var(--accent);font-weight:700">Request a callback instead →</a></p>
         <p style="font-size:12px;color:var(--gray-400);text-align:center;margin-top:12px">🔒 Payments secured by Stripe. We never store your card details. Instalment options with Klarna are shown at checkout for eligible orders.</p>
