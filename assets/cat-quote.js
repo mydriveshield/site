@@ -565,7 +565,7 @@ function addrSuggest(){
   var go = function(){ try{ window.MDSAddr.attach(document.getElementById('cq-suburb'), document.getElementById('cq-pc'), document.getElementById('cq-state')); }catch(e){} };
   if(window.MDSAddr){ go(); return; }
   if(document.getElementById('mds-addr-js')) { document.getElementById('mds-addr-js').addEventListener('load', go); return; }
-  var sc = document.createElement('script'); sc.id = 'mds-addr-js'; sc.src = '/assets/addr-suggest.js?v=20261220a'; sc.onload = go; document.head.appendChild(sc);
+  var sc = document.createElement('script'); sc.id = 'mds-addr-js'; sc.src = '/assets/addr-suggest.js?v=20261220b'; sc.onload = go; document.head.appendChild(sc);
 }
 var payMethod = '';
 function payLabel(){

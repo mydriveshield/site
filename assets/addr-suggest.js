@@ -7,7 +7,7 @@
   function load(){
     if(DATA) return Promise.resolve(DATA);
     if(loading) return loading;
-    loading = fetch('/assets/au-suburbs.txt?v=20261220a').then(function(r){ if(!r.ok) throw 0; return r.text(); }).then(function(t){
+    loading = fetch('/assets/au-suburbs.txt?v=20261220b').then(function(r){ if(!r.ok) throw 0; return r.text(); }).then(function(t){
       DATA = t.split('\n').map(function(l){ var p = l.split('|'); return { n: p[0], p: p[1], s: p[2] }; }).filter(function(x){ return x.s; });
       return DATA;
     }).catch(function(){ loading = null; return []; });
