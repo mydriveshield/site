@@ -1234,3 +1234,15 @@ html.screens #step-3 #rs-duration>label{display:none!important}
 .hm-grid .hm-ill .pic{display:flex!important;align-items:center;justify-content:center;overflow:hidden}
 .hm-grid .hm-ill .pic img{width:auto!important;height:auto!important;max-width:100%!important;max-height:100%!important;min-height:0;object-fit:contain}
 .hm-car .hm-art,.hm-rs .hm-rs-ico{overflow:hidden}
+
+/* Readability pass (19/12/2026): small print was 11-12px at about 2.6:1 contrast; placeholders looked like typed answers */
+html.screens #quote .form-group .hint,html.screens #quote .hint{font-size:13.5px;line-height:1.5;color:var(--gray-600)}
+html.screens #quote p[style*="font-size:12px"]{font-size:13px!important;line-height:1.55!important}
+html.screens #quote [style*="color:var(--gray-400)"]{color:var(--gray-600)!important}
+html.screens #quote .dur-btn .yr-label{font-size:12.5px;color:var(--gray-600)}
+html.screens #quote input::placeholder,html.screens #quote textarea::placeholder{color:#9AA6B8;font-weight:400;opacity:1}
+html.screens #quote input:not([type=checkbox]):not([type=radio]):not([type=file]),html.screens #quote select{color:#0F1E3D;font-weight:600}
+.pay-fine{margin:12px 0 0;text-align:center}
+.pay-fine summary{display:inline-block;cursor:pointer;font-size:13.5px;font-weight:600;color:var(--gray-600);text-decoration:underline;padding:6px 4px}
+.pay-fine p{font-size:13px;line-height:1.55;color:var(--gray-600);margin:6px 0 0;text-align:left}
+.pay-load{font-size:14px;color:var(--gray-600);margin:8px 0}

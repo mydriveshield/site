@@ -118,3 +118,10 @@ body.cq-lock{overflow:hidden}
   .doc .faq{gap:7px!important}
   .doc>h2.snap{margin-top:30px}
 }
+
+/* Readability pass (19/12/2026) */
+body.cq-lock .mdsc-btn{display:none!important}
+.cq-note{font-size:13.5px;color:#475569}
+.cq-in::placeholder{color:#9AA6B8;font-weight:400;opacity:1}
+.cq-bar small#cq-bar-sub{font-size:12.5px;text-align:right;white-space:nowrap}
+@media(max-width:430px){[data-p="0"] .cq-2col{grid-template-columns:1fr}}
