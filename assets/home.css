@@ -1246,3 +1246,14 @@ html.screens #quote input:not([type=checkbox]):not([type=radio]):not([type=file]
 .pay-fine summary{display:inline-block;cursor:pointer;font-size:13.5px;font-weight:600;color:var(--gray-600);text-decoration:underline;padding:6px 4px}
 .pay-fine p{font-size:13px;line-height:1.55;color:var(--gray-600);margin:6px 0 0;text-align:left}
 .pay-load{font-size:14px;color:var(--gray-600);margin:8px 0}
+
+/* Yes/No answers as large tap targets, boxed error messages, readable file pickers (19/12/2026) */
+html.screens #quote label:has(>input[type=radio]){display:inline-flex!important;align-items:center;gap:8px;min-height:46px;padding:0 18px;margin:0 8px 8px 0!important;border:1.5px solid var(--gray-300);border-radius:999px;background:#fff;font-size:15.5px!important;font-weight:600!important;color:var(--gray-800);cursor:pointer}
+html.screens #quote label:has(>input[type=radio]:checked){border-color:var(--orange);background:#FFF4EC}
+html.screens #quote input[type=radio]{width:20px!important;height:20px!important;accent-color:var(--orange);flex:none;margin:0}
+html.screens #quote .q-item>p[style]{font-size:15px!important;line-height:1.55!important}
+html.screens #quote .q-plain{font-size:14px;color:var(--gray-600)}
+html.screens #quote input[type=file]{padding:10px;font-size:14px;color:var(--gray-600)}
+html.screens #quote input[type=file]::file-selector-button{margin-right:12px;padding:10px 16px;border:0;border-radius:8px;background:#0B2545;color:#fff;font:600 14px inherit;cursor:pointer}
+html.screens #app-msg{padding:12px 14px;border:1px solid #f5b5ae;border-left:4px solid #c0392b;border-radius:10px;background:#fdf1ef;color:#8a1f13;font-size:15px;font-weight:600;line-height:1.45;margin:14px 0 4px}
+html.screens #app-msg:empty{display:none}

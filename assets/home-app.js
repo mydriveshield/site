@@ -551,7 +551,8 @@ function mmRender(){
   const esc = t => String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
   menu.innerHTML = (all ? '<div class="mm-head">'+esc(make)+' models</div>' : '') +
     (items.length ? items.map((m,i)=>'<button type="button" class="mm-opt" role="option" id="mm-o'+i+'" data-v="'+esc(m)+'" onmousedown="event.preventDefault()" onclick="mmPick(this.dataset.v)">'+esc(m)+'</button>').join('')
-                  : '<div class="mm-empty">Not in our list. Keep typing your model and continue. We check it before your cover is lodged.</div>');
+                  : (()=>{ const t=(document.getElementById('v-model').value||'').trim().toLowerCase(); const mk=document.getElementById('v-make'); const isMake = t.length>=3 && mk && [...mk.options].some(o=>o.value && (o.value.toLowerCase()===t || o.text.toLowerCase()===t));
+                      return isMake ? '<div class="mm-empty">That is the make. Type the model, for example Corolla, Ranger or A3.</div>' : '<div class="mm-empty">We do not have that model listed. You can keep going: we check it before your cover is lodged.</div>'; })());
 }
 function mmOpen(ev){ mmRender(); if(ev && ev.type==='focus' && innerWidth<700){ const i=document.getElementById('v-model'); const y=i.getBoundingClientRect().top; if(y>120) window.scrollBy({top:y-90, behavior:'smooth'}); } const m=document.getElementById('v-model-menu'); m.classList.add('open'); document.getElementById('v-model').setAttribute('aria-expanded','true'); }
 function mmClose(){ const m=document.getElementById('v-model-menu'); if(m) m.classList.remove('open'); const i=document.getElementById('v-model'); if(i) i.setAttribute('aria-expanded','false'); }
