@@ -1270,3 +1270,20 @@ html.screens body[data-screen=pay] #pay-accepts{display:none!important}
 html.screens body.app-on[data-screen=pay] #app-bar{display:none!important}
 html.screens #step-3 #rs-help{margin-bottom:6px}
 html.screens #quote #payment-element{margin-top:14px}
+
+/* Roadside plans, pay choice, hero pay line (20/12/2026) */
+.rs-feats{list-style:none;margin:8px 0 10px;padding:0;text-align:left}
+.rs-feats li{position:relative;padding:3px 0 3px 24px;font-size:14.5px;line-height:1.4;color:var(--gray-700)}
+.rs-feats li::before{content:"";position:absolute;left:3px;top:9px;width:11px;height:6px;border-left:2.5px solid #16A34A;border-bottom:2.5px solid #16A34A;transform:rotate(-45deg)}
+.rs-feats li b{color:var(--navy)}
+.rs-feats li.plus{font-weight:600;color:var(--navy)}
+.rs-feats li.plus::before{content:"+";border:0;transform:none;top:2px;left:2px;width:auto;height:auto;font-weight:800;font-size:16px;color:var(--orange)}
+.rs-fine{font-size:13px;line-height:1.5;color:var(--gray-600);margin:14px 0 4px}
+html.screens #step-3 .roadside-opt{text-align:left}
+body.rs-only #step-3 .save-quote,body.rs-only #step-4 .sq-note{display:none!important}
+.pay-how{font-size:19px;font-weight:800;color:var(--navy);margin:22px 0 2px}
+.pay-how-sub{font-size:14px;color:var(--gray-600);margin:0 0 4px}
+.pay-klarna-note{margin:12px 0 0;padding:12px 14px;background:#FFF5F8;border:1px solid #FBCFE0;border-radius:10px;font-size:14px;line-height:1.5;color:#334155}
+.pay-klarna-note b{color:#0F172A}.pay-klarna-note a{color:inherit;text-decoration:underline}
+.hm-pay{margin:14px 0 0;font-size:14.5px;line-height:1.45}
+.hm-pay small{display:block;font-size:12.5px;opacity:.8;margin-top:2px}
