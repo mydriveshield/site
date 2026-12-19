@@ -551,7 +551,8 @@ function mmRender(){
   const esc = t => String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
   menu.innerHTML = (all ? '<div class="mm-head">'+esc(make)+' models</div>' : '') +
     (items.length ? items.map((m,i)=>'<button type="button" class="mm-opt" role="option" id="mm-o'+i+'" data-v="'+esc(m)+'" onmousedown="event.preventDefault()" onclick="mmPick(this.dataset.v)">'+esc(m)+'</button>').join('')
-                  : '<div class="mm-empty">Not in our list. Keep typing your model and continue. We check it before your cover is lodged.</div>');
+                  : (()=>{ const t=(document.getElementById('v-model').value||'').trim().toLowerCase(); const mk=document.getElementById('v-make'); const isMake = t.length>=3 && mk && [...mk.options].some(o=>o.value && (o.value.toLowerCase()===t || o.text.toLowerCase()===t));
+                      return isMake ? '<div class="mm-empty">That is the make. Type the model, for example Corolla, Ranger or A3.</div>' : '<div class="mm-empty">We do not have that model listed. You can keep going: we check it before your cover is lodged.</div>'; })());
 }
 function mmOpen(ev){ mmRender(); if(ev && ev.type==='focus' && innerWidth<700){ const i=document.getElementById('v-model'); const y=i.getBoundingClientRect().top; if(y>120) window.scrollBy({top:y-90, behavior:'smooth'}); } const m=document.getElementById('v-model-menu'); m.classList.add('open'); document.getElementById('v-model').setAttribute('aria-expanded','true'); }
 function mmClose(){ const m=document.getElementById('v-model-menu'); if(m) m.classList.remove('open'); const i=document.getElementById('v-model'); if(i) i.setAttribute('aria-expanded','false'); }
@@ -885,7 +886,8 @@ function goStep(n){
   if(n===4 && state.product==='roadside' && state.roadside==='none') selectRoadside('star3');
   if(n===4){ syncWarrantyOnly(); syncVcrNotice(); }
   if(n===4){ applyRoadsideOnlyUI(); syncRoadsideTerms(); }
-  if(n===4) initStripe();
+  if(n===4){ try{ initStripe(); }catch(e){ ensurePayForm(); } }
+  if(n===4) setPayLabel();
   if(n===4 && window.mdsTrack) window.mdsTrack('begin_checkout', { value: calcTotal().total, currency:'AUD', product: productLabel() });
 
   for(let i=1;i<=4;i++){
@@ -896,7 +898,7 @@ function goStep(n){
     dot.classList.toggle('done', i<n);
   }
   curStep = n;
-  if(n<=3) updatePrices();
+  updatePrices(); // also at payment: on the roadside-only path the vehicle is entered after the plan, so the summary must be redrawn
   window.scrollTo({top: document.getElementById('quote').offsetTop - 80, behavior:'smooth'});
 }
 
@@ -1083,6 +1085,20 @@ function signupPayload(){
 // The payment form loads without creating anything in Stripe. The Stripe payment record is created
 // only when the customer presses Pay (submitPayment), so people who look at the price and leave
 // no longer show up as "incomplete" payments.
+// Stripe's script loads async. On a slow connection, or where a browser blocks third-party scripts, it may not be ready
+// when the customer reaches payment. Never throw: wait for it, then tell the customer clearly if it still isn't there.
+function stripeReady(ms){ return new Promise(res=>{ const t0=Date.now(); (function w(){ if(window.Stripe) return res(true); if(Date.now()-t0>ms) return res(false); setTimeout(w,250); })(); }); }
+async function ensurePayForm(){
+  if(paymentElement) return true;
+  const load = document.getElementById('payment-loading'); if(load) load.style.display='block';
+  const ok = await stripeReady(12000);
+  if(load) load.style.display='none';
+  if(ok){ try{ initStripe(); return true; }catch(e){} }
+  showError('The secure card form did not load. This is usually a slow connection, or a browser privacy setting blocking it. <a href="#" onclick="retryPayForm();return false">Try again</a>, or call <a href="tel:0485007300">0485 007 300</a> and we will take your order over the phone.', true);
+  return false;
+}
+async function retryPayForm(){ const el=document.getElementById('payment-message'); if(el) el.style.display='none'; if(await ensurePayForm()) setPayLabel(); }
+function setPayLabel(){ try{ document.getElementById('pay-btn-text').textContent = 'Pay ' + fmt(calcTotal().total) + ' securely'; }catch(e){} }
 function initStripe(){
   const amountCents = Math.round(calcTotal().total * 100);
   if(paymentElement){ try{ elements.update({ amount: amountCents }); }catch(e){} return; }
@@ -1217,19 +1233,20 @@ async function submitPayment(){
   const postcode = document.getElementById('c-postcode').value.trim();
   const accepted = document.getElementById('pay-accept').checked;
 
-  if(!first||!last||!email||!phone||!suburb||!stateV||!postcode){
-    msg.style.display='block'; msg.textContent='Please fill in all required fields.'; return;
-  }
+  const missing = [['your first name',first],['your last name',last],['your email',email],['your mobile number',phone],['the suburb',suburb],['the state',stateV],['the postcode',postcode]].filter(x=>!x[1]).map(x=>x[0]);
+  if(missing.length){ showError('Please add ' + missing.join(', ') + '. Tap Back to fix it.'); return; }
   const signupErr = validateSignup();
-  if(signupErr){ msg.style.display='block'; msg.textContent=signupErr; return; }
+  if(signupErr){ showError(signupErr); return; }
+  if(!/^\d{4}$/.test(postcode)){ showError('Please enter a valid 4-digit Australian postcode.'); return; }
   if(!accepted){
-    msg.style.display='block'; msg.textContent='Please read the warranty PDS and Terms and Conditions and tick the box to confirm you agree to them.'; return;
+    showError(isWarrantySale() ? 'Please tick the box above to confirm you have read the warranty PDS and terms and agree to them. Then tap Pay again.' : 'Please tick the box above to confirm you have read the roadside key terms and agree to them. Then tap Pay again.');
+    const t = document.getElementById('pay-terms'); if(t){ t.style.outline='2px solid #c0392b'; setTimeout(()=>{ t.style.outline=''; }, 3500); }
+    return;
   }
   state.termsAcceptedAt = new Date().toISOString();
-  if(!/^\d{4}$/.test(postcode)){
-    msg.style.display='block'; msg.textContent='Please enter a valid 4-digit Australian postcode.'; return;
-  }
+  if(!elements || !paymentElement){ btn.disabled = true; const ok = await ensurePayForm(); btn.disabled = false; if(!ok) return; }
 
+  msg.style.display = 'none';
   btn.disabled = true;
   document.getElementById('pay-btn-text').innerHTML = '<span class="spinner"></span> Processing…';
   if(window.mdsTrack) window.mdsTrack('checkout_details', { value: calcTotal().total, currency:'AUD', product: productLabel() });
@@ -1283,7 +1300,8 @@ async function submitPayment(){
     });
     const data = await res.json();
     clientSecret = data.clientSecret;
-  } catch(e){ showError('Could not connect to payment server. Please try again.'); return; }
+  } catch(e){ showError('We could not start your payment, and nothing has been charged. Please tap Pay again. If it keeps happening, call 0485 007 300.'); return; }
+  if(!clientSecret){ showError('We could not start your payment, and nothing has been charged. Please tap Pay again. If it keeps happening, call 0485 007 300.'); return; }
 
   // Enhanced conversions: carry the customer's details across Stripe's redirect so
   // /confirmation.html can send hashed user_data with the purchase conversion.
@@ -1299,12 +1317,14 @@ async function submitPayment(){
   if(result.error) showError(result.error.message);
 }
 
-function showError(msg){
+function showError(msg, html){
   const el = document.getElementById('payment-message');
-  el.style.display='block'; el.textContent=msg;
+  el.style.display='block'; if(html) el.innerHTML = msg; else el.textContent = msg;
   const btn = document.getElementById('pay-btn');
   btn.disabled=false;
-  document.getElementById('pay-btn-text').textContent='Pay Securely Now';
+  setPayLabel();
+  // The message sits just above the Pay button; bring it into view so the customer always sees why nothing happened.
+  try{ el.scrollIntoView({block:'center', behavior:'smooth'}); el.focus({preventScroll:true}); }catch(e){}
 }
 
 // Endurance T&Cs: if the hosted PDF is not up yet, do not show a dead link at checkout.

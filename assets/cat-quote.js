@@ -111,10 +111,13 @@ function open(){
 function close(){ ov.classList.remove('on'); document.body.classList.remove('cq-lock'); }
 function go(id){ S.hist.push(id); show(id); }
 function back(){
+  if(partBack && partBack()) return;
   if(S.hist.length <= 1){ close(); return; }
   S.hist.pop(); show(S.hist[S.hist.length - 1]);
 }
+var partBack = null;
 function show(id){
+  partBack = null;
   var i = SCR.indexOf(id);
   prog.style.width = Math.round(((i < 0 ? SCR.length : i) + 1) / SCR.length * 100) + '%';
   var p = price();
@@ -134,7 +137,7 @@ function opt(html, cls, fn){
   var b = document.createElement('button'); b.type = 'button'; b.className = 'cq-opt' + (cls ? ' ' + cls : '');
   b.innerHTML = html; if(fn) b.addEventListener('click', fn); return b;
 }
-function err(t){ var e = body.querySelector('.cq-err'); if(!e) return; e.style.display = t ? 'block' : 'none'; e.textContent = t || ''; }
+function err(t){ var e = body.querySelector('.cq-err'); if(!e) return; e.style.display = t ? 'block' : 'none'; e.textContent = t || ''; if(t){ try{ e.scrollIntoView({ block: 'center', behavior: 'smooth' }); }catch(x){} } }
 
 /* ---- screens ---- */
 var R = {};
@@ -296,21 +299,38 @@ R.asset = function(){
       '<option value="__other"' + (other ? ' selected' : '') + '>Other (type it in)</option></select>' +
       '<input id="cq-make" placeholder="Type the make" value="' + esc(other ? mk : '') + '" style="margin-top:8px;' + (other ? '' : 'display:none') + '">'
     : '<input id="cq-make" placeholder="' + esc(D.makePh) + '" value="' + esc(mk) + '">';
-  h('<div class="cq-2col"><div class="cq-field"><label for="' + (D.makes && D.makes.length ? 'cq-make-sel' : 'cq-make') + '">Make</label>' + makeHtml + '</div>' +
+  h('<div data-p="0"><div class="cq-2col"><div class="cq-field"><label for="' + (D.makes && D.makes.length ? 'cq-make-sel' : 'cq-make') + '">Make</label>' + makeHtml + '</div>' +
     '<div class="cq-field"><label for="cq-model">Model</label><input id="cq-model" placeholder="' + esc(D.modelPh) + '" value="' + esc(S.asset.model || '') + '"></div></div>' +
-    '<div class="cq-field"><label for="cq-ident">' + esc(D.idLabel) + '</label><input id="cq-ident" value="' + esc(S.asset.ident || '') + '"><p class="cq-note" style="margin-top:6px">' + esc(D.idHelp || '') + '</p></div>' +
+    '<div class="cq-field"><label for="cq-ident">' + esc(D.idLabel) + '</label><input id="cq-ident" value="' + esc(S.asset.ident || '') + '"><p class="cq-note" style="margin-top:6px">' + esc(D.idHelp || '') + '</p></div></div><div data-p="1">' +
     (D.business ? '<div class="cq-2col"><div class="cq-field"><label for="cq-company">Company name <small>(if a business owns it)</small></label><input id="cq-company" autocomplete="organization" value="' + esc(S.asset.company || '') + '"></div>' +
       '<div class="cq-field"><label for="cq-abn">ABN <small>(optional)</small></label><input id="cq-abn" inputmode="numeric" maxlength="14" value="' + esc(S.asset.abn || '') + '"></div></div>' : '') +
     '<div class="cq-field"><label for="cq-street">Your street address</label><input id="cq-street" autocomplete="address-line1" value="' + esc(S.asset.street || '') + '"></div>' +
     '<div class="cq-2col"><div class="cq-field"><label for="cq-suburb">Suburb</label><input id="cq-suburb" autocomplete="address-level2" value="' + esc(S.asset.suburb || '') + '"></div>' +
     '<div class="cq-field"><label for="cq-state">State</label><select id="cq-state"><option value="">Select state</option><option>VIC</option><option>NSW</option><option>QLD</option><option>WA</option><option>SA</option><option>TAS</option><option>ACT</option><option>NT</option></select></div></div>' +
     '<div class="cq-field"><label for="cq-pc">Postcode</label><input id="cq-pc" inputmode="numeric" autocomplete="postal-code" maxlength="4" value="' + esc(S.asset.postcode || '') + '"></div>' +
-    '<div class="cq-field"><label>Is the ' + esc(D.noun) + ' still covered by a manufacturer\'s or dealer warranty?</label><div class="cq-radios">' +
+    '</div><div data-p="2"><div class="cq-field"><label>Is the ' + esc(D.noun) + ' still covered by a manufacturer\'s or dealer warranty?</label><div class="cq-radios">' +
       [['yes','Yes'],['no','No, it has ended'],['unsure','Not sure']].map(function(o){ return '<label><input type="radio" name="cq-ew" value="' + o[0] + '"' + (S.asset.ew === o[0] ? ' checked' : '') + '> ' + o[1] + '</label>'; }).join('') + '</div>' +
       '<div id="cq-ew-wrap" style="margin-top:10px;' + (S.asset.ew === 'yes' ? '' : 'display:none') + '"><label for="cq-ew-end">When does that warranty end?</label><input type="date" id="cq-ew-end" value="' + esc(S.asset.ewEnd || '') + '"></div>' +
       '<p class="cq-note" id="cq-ew-note" style="margin-top:6px;' + (S.asset.ew === 'yes' ? '' : 'display:none') + '">Two warranties can\'t run at the same time, so your Integrity cover starts the day after it ends. The term counts from that day.</p></div>' +
     (D.seaworthy && !STAFF ? '<label class="cq-tick"><input type="checkbox" id="cq-sea"> The ' + esc(D.noun) + ' is seaworthy and in working order (a PDS condition of cover).</label>' : '') +
-    '<div class="cq-err"></div><button class="cq-next" id="cq-asset-go">Continue →</button>');
+    '</div><div class="cq-err"></div><button class="cq-next" id="cq-asset-go">Continue →</button>');
+  /* Three short screens instead of one long form (19/12/2026): the thing, where it is kept, existing warranty. */
+  var part = 0;
+  var PARTS = [
+    { q: 'About the ' + D.noun, help: 'We use this to prepare your warranty with Integrity.' },
+    { q: 'Where is the ' + D.noun + ' kept?', help: 'Your street address. Your schedule and certificate are issued to it.' },
+    { q: 'Is it still under warranty?', help: 'A manufacturer\'s or dealer warranty that has not ended yet.' }
+  ];
+  function showPart(){
+    var parts = body.querySelectorAll('[data-p]');
+    for(var i = 0; i < parts.length; i++) parts[i].style.display = (+parts[i].getAttribute('data-p') === part) ? '' : 'none';
+    body.querySelector('.cq-q').textContent = PARTS[part].q; body.querySelector('.cq-help').textContent = PARTS[part].help;
+    var dupe = body.querySelector('[data-p="2"] .cq-field > label'); if(dupe) dupe.style.display = 'none'; /* the screen title already asks it */
+    err(''); document.getElementById('cq-body').scrollTop = 0;
+    track('cat_quote_screen', { screen: D.key + '_asset_' + part });
+  }
+  partBack = function(){ if(part > 0){ part--; showPart(); return true; } return false; };
+  showPart();
   if(S.asset.state) document.getElementById('cq-state').value = S.asset.state;
   var ewr = document.querySelectorAll('input[name="cq-ew"]');
   for(var ei = 0; ei < ewr.length; ei++) ewr[ei].addEventListener('change', function(e){ var y = e.target.value === 'yes'; document.getElementById('cq-ew-wrap').style.display = y ? '' : 'none'; document.getElementById('cq-ew-note').style.display = y ? '' : 'none'; });
@@ -319,11 +339,17 @@ R.asset = function(){
   document.getElementById('cq-asset-go').addEventListener('click', function(){
     var v = function(id){ return (document.getElementById(id).value || '').trim(); };
     var ms = document.getElementById('cq-make-sel'); var a = { make: ms && ms.value !== '__other' ? ms.value : v('cq-make'), model: v('cq-model'), ident: v('cq-ident'), street: v('cq-street'), suburb: v('cq-suburb'), state: v('cq-state'), postcode: v('cq-pc'), company: D.business ? v('cq-company') : '', abn: D.business ? v('cq-abn').replace(/\s/g,'') : '' };
-    if(!a.make || !a.model){ err('Please choose the make and enter the model.'); return; }
-    if(D.idRequired && !a.ident){ err('Please enter the ' + D.idLabel.charAt(0).toLowerCase() + D.idLabel.slice(1) + '.'); return; }
-    if(!a.street || !a.suburb || !a.state){ err('Please enter your street address, suburb and state.'); return; }
-    if(!/^\d{4}$/.test(a.postcode)){ err('Please enter a 4-digit postcode.'); return; }
-    if(a.abn && !/^\d{11}$/.test(a.abn)){ err('An ABN has 11 digits. Please check it, or leave it blank.'); return; }
+    if(part === 0){
+      if(!a.make || !a.model){ err('Please choose the make and enter the model.'); return; }
+      if(D.idRequired && !a.ident){ err('Please enter the ' + D.idLabel.charAt(0).toLowerCase() + D.idLabel.slice(1) + '.'); return; }
+      part = 1; showPart(); return;
+    }
+    if(part === 1){
+      if(!a.street || !a.suburb || !a.state){ err('Please enter your street address, suburb and state.'); return; }
+      if(!/^\d{4}$/.test(a.postcode)){ err('Please enter a 4-digit postcode.'); return; }
+      if(a.abn && !/^\d{11}$/.test(a.abn)){ err('An ABN has 11 digits. Please check it, or leave it blank.'); return; }
+      part = 2; showPart(); return;
+    }
     var ewc = document.querySelector('input[name="cq-ew"]:checked'); a.ew = ewc ? ewc.value : ''; a.ewEnd = a.ew === 'yes' ? v('cq-ew-end') : '';
     if(!a.ew){ err('Please tell us whether the ' + D.noun + ' is still covered by a manufacturer\'s or dealer warranty.'); return; }
     if(a.ew === 'yes' && !/^\d{4}-\d{2}-\d{2}$/.test(a.ewEnd)){ err('Please enter the date that warranty ends, so your cover can start the day after.'); return; }

@@ -442,7 +442,9 @@
 .wizard-nav{display:flex;justify-content:space-between;align-items:center;margin-top:24px}
 .step-back{background:none;border:none;color:var(--gray-500);font-size:15px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px;padding:8px 0}
 .step-back:hover{color:var(--gray-800)}
-#payment-message{color:var(--accent);font-size:14px;margin-top:10px;display:none}
+#payment-message{display:none;margin:0 0 12px;padding:12px 14px;border:1px solid #f5b5ae;border-left:4px solid #c0392b;border-radius:10px;background:#fdf1ef;color:#8a1f13;font-size:15px;font-weight:600;line-height:1.45;scroll-margin:90px}
+#payment-message a{color:#8a1f13;text-decoration:underline}
+.pay-retry{margin-top:8px}
 .price-line{display:flex;justify-content:space-between;gap:12px;padding:7px 0;font-size:14.5px;color:var(--gray-600)}
 .price-line.total{border-top:1px solid var(--gray-200);margin-top:8px;padding-top:12px;font-weight:800;color:var(--primary);font-size:16px}
 .price-line .amount{color:var(--accent);font-weight:800}
@@ -1228,8 +1230,30 @@ html.screens #step-3 .roadside-opt p{font-size:12.5px;line-height:1.35}
 html.screens #step-3 .roadside-opt .ro-price{margin-top:4px}
 html.screens #step-3 .roadside-grid{gap:8px;margin-bottom:0}
 html.screens #step-3 #rs-duration>label{display:none!important}
-@media(max-height:660px){html.screens #step-3 .roadside-opt p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}}
 /* Licensed illustration set v2 (09/12/2026): keep every picture inside its tile */
 .hm-grid .hm-ill .pic{display:flex!important;align-items:center;justify-content:center;overflow:hidden}
 .hm-grid .hm-ill .pic img{width:auto!important;height:auto!important;max-width:100%!important;max-height:100%!important;min-height:0;object-fit:contain}
 .hm-car .hm-art,.hm-rs .hm-rs-ico{overflow:hidden}
+
+/* Readability pass (19/12/2026): small print was 11-12px at about 2.6:1 contrast; placeholders looked like typed answers */
+html.screens #quote .form-group .hint,html.screens #quote .hint{font-size:13.5px;line-height:1.5;color:var(--gray-600)}
+html.screens #quote p[style*="font-size:12px"]{font-size:13px!important;line-height:1.55!important}
+html.screens #quote [style*="color:var(--gray-400)"]{color:var(--gray-600)!important}
+html.screens #quote .dur-btn .yr-label{font-size:12.5px;color:var(--gray-600)}
+html.screens #quote input::placeholder,html.screens #quote textarea::placeholder{color:#9AA6B8;font-weight:400;opacity:1}
+html.screens #quote input:not([type=checkbox]):not([type=radio]):not([type=file]),html.screens #quote select{color:#0F1E3D;font-weight:600}
+.pay-fine{margin:12px 0 0;text-align:center}
+.pay-fine summary{display:inline-block;cursor:pointer;font-size:13.5px;font-weight:600;color:var(--gray-600);text-decoration:underline;padding:6px 4px}
+.pay-fine p{font-size:13px;line-height:1.55;color:var(--gray-600);margin:6px 0 0;text-align:left}
+.pay-load{font-size:14px;color:var(--gray-600);margin:8px 0}
+
+/* Yes/No answers as large tap targets, boxed error messages, readable file pickers (19/12/2026) */
+html.screens #quote label:has(>input[type=radio]){display:inline-flex!important;align-items:center;gap:8px;min-height:46px;padding:0 18px;margin:0 8px 8px 0!important;border:1.5px solid var(--gray-300);border-radius:999px;background:#fff;font-size:15.5px!important;font-weight:600!important;color:var(--gray-800);cursor:pointer}
+html.screens #quote label:has(>input[type=radio]:checked){border-color:var(--orange);background:#FFF4EC}
+html.screens #quote input[type=radio]{width:20px!important;height:20px!important;accent-color:var(--orange);flex:none;margin:0}
+html.screens #quote .q-item>p[style]{font-size:15px!important;line-height:1.55!important}
+html.screens #quote .q-plain{font-size:14px;color:var(--gray-600)}
+html.screens #quote input[type=file]{padding:10px;font-size:14px;color:var(--gray-600)}
+html.screens #quote input[type=file]::file-selector-button{margin-right:12px;padding:10px 16px;border:0;border-radius:8px;background:#0B2545;color:#fff;font:600 14px inherit;cursor:pointer}
+html.screens #app-msg{padding:12px 14px;border:1px solid #f5b5ae;border-left:4px solid #c0392b;border-radius:10px;background:#fdf1ef;color:#8a1f13;font-size:15px;font-weight:600;line-height:1.45;margin:14px 0 4px}
+html.screens #app-msg:empty{display:none}
