@@ -1257,3 +1257,4 @@ html.screens #quote input[type=file]{padding:10px;font-size:14px;color:var(--gra
 html.screens #quote input[type=file]::file-selector-button{margin-right:12px;padding:10px 16px;border:0;border-radius:8px;background:#0B2545;color:#fff;font:600 14px inherit;cursor:pointer}
 html.screens #app-msg{padding:12px 14px;border:1px solid #f5b5ae;border-left:4px solid #c0392b;border-radius:10px;background:#fdf1ef;color:#8a1f13;font-size:15px;font-weight:600;line-height:1.45;margin:14px 0 4px}
 html.screens #app-msg:empty{display:none}
+html.screens #quote .dur-btn.selected .yr-label{color:#fff}
