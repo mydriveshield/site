@@ -662,6 +662,6 @@ function wire(){
     a.addEventListener('click', function(e){ e.preventDefault(); open(); });
   })(ctas[i]);
 }
-function boot(){ wire(); try{ liveBox(); }catch(e){} if(LINKQ) openLink(); else if(STAFF) open(); }
+function boot(){ wire(); try{ liveBox(); }catch(e){} if(LINKQ) openLink(); else if(STAFF || /[?&]price=1\b/.test(location.search)) open(); }
 if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();

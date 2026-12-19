@@ -75,7 +75,7 @@ document.addEventListener('click', function(ev){
   <div id="loading">Confirming your payment…</div>
 </div>
 <script>
-const stripe = Stripe('pk_live_51Tm4jMDGdlEAcSBwrosEcx9f5IYiW04BtT5TT2zmnp5klHlMtDxhBi1EgLfT0H9V2IGxHqPctQ0fljQ3tPdaMXDA008FZ69ZuB');
+const stripe = (typeof Stripe === 'function') ? Stripe('pk_live_51Tm4jMDGdlEAcSBwrosEcx9f5IYiW04BtT5TT2zmnp5klHlMtDxhBi1EgLfT0H9V2IGxHqPctQ0fljQ3tPdaMXDA008FZ69ZuB') : null;
 const params = new URLSearchParams(window.location.search);
 const clientSecret = params.get('payment_intent_client_secret');
 const photoPending = params.get('photo') === 'pending';
@@ -86,7 +86,13 @@ async function checkPayment() {
     showError('No payment reference found.');
     return;
   }
-  const { paymentIntent } = await stripe.retrievePaymentIntent(clientSecret);
+  let paymentIntent = null;
+  try{
+    if(!stripe) throw new Error('stripe not loaded');
+    paymentIntent = (await stripe.retrievePaymentIntent(clientSecret)).paymentIntent;
+  }catch(e){ showUnsure(); return; }
+  if(!paymentIntent){ showUnsure(); return; }
+  const rsOnly = /standalone/i.test((paymentIntent.metadata || {}).product || '');
   const card = document.getElementById('card');
   if (paymentIntent && paymentIntent.status === 'succeeded') {
     const meta = paymentIntent.metadata || {};
@@ -109,28 +115,34 @@ async function checkPayment() {
     card.innerHTML = `
       <div class="icon">✅</div>
       <h1>Payment received</h1>
-      <p>Thank you. We'll email your warranty schedule and certificate, usually the same or next business day once we have everything we need. Cover starts from the date on your schedule.</p>
+      <p>${rsOnly ? "Thank you. We'll email your roadside membership confirmation, including the number to call for help. Cover starts two working days after payment." : "Thank you. We'll email your warranty schedule and certificate, usually the same or next business day once we have everything we need. Cover starts from the date on your schedule."}</p>
       ${photoPending ? `<div class="detail-box" style="border:1px solid #F3C98B;background:#FFF7EA"><strong>One more step: your odometer photo.</strong><div style="padding-top:6px">We can't lodge your warranty until we have a clear photo of the odometer. Upload it now, or use the link in your confirmation email.</div><a class="btn" style="margin-top:12px" href="/upload.html?pi=${encodeURIComponent(paymentIntent.id)}">Upload odometer photo</a></div>` : ''}
       ${proofPending ? `<div class="detail-box" style="border:1px solid #F3C98B;background:#FFF7EA"><strong>${photoPending ? 'Also needed' : 'One more step'}: proof of purchase.</strong><div style="padding-top:6px">We can't lodge your warranty until we have the dealer's tax invoice or contract of sale. Upload it now, or later using the link in your confirmation email.</div><a class="btn" style="margin-top:12px" href="/upload.html?pi=${encodeURIComponent(paymentIntent.id)}">Upload proof of purchase</a></div>` : ''}
       <div class="detail-box">
         <div><strong>Product:</strong> ${meta.product || 'Absolute Warranty'}</div>
-        <div><strong>Vehicle:</strong> ${meta.vehicle_make || ''} ${meta.vehicle_year || ''}</div>
-        <div><strong>Duration:</strong> ${meta.duration_years || ''} year(s)</div>
+        ${(meta.vehicle_make || meta.vehicle_year) ? `<div><strong>Vehicle:</strong> ${meta.vehicle_make || ''} ${meta.vehicle_year || ''}</div>` : ''}
+        ${meta.duration_years ? `<div><strong>Duration:</strong> ${meta.duration_years} ${String(meta.duration_years) === '1' ? 'year' : 'years'}</div>` : ''}
         <div><strong>Amount paid:</strong> AUD $${(paymentIntent.amount / 100).toFixed(2)}</div>
         <div><strong>Reference:</strong> ${paymentIntent.id}</div>
       </div>
-      <p style="font-size:13px">To make a claim, have your repairer call Integrity Car Care on <strong>1800 357 227 (free call) or 03 9120 6666</strong>.</p>
+      ${rsOnly ? '' : `<p style="font-size:13px">To make a claim, have your repairer call Integrity Car Care on <strong>1800 357 227 (free call) or 03 9120 6666</strong>.</p>`}
       <a href="/" class="btn">Back to MyDriveShield</a>`;
+  } else if (paymentIntent.status === 'processing' || paymentIntent.status === 'requires_capture') {
+    card.innerHTML = `<div class="icon">⏳</div><h1>Payment processing</h1><p>Your payment is still being confirmed by your bank or Klarna. Please do not pay again. We will email you as soon as it is confirmed, usually within a few minutes.</p><p style="font-size:13px">Questions? Call <a href="tel:0485007300"><strong>0485 007 300</strong></a>.</p><a href="/" class="btn">Back to MyDriveShield</a>`;
   } else {
-    showError('Payment not completed. Please return and try again.');
+    showError('Your payment did not go through and you have not been charged. Please go back and try again, or call 0485 007 300.');
   }
+}
+
+function showUnsure() {
+  document.getElementById('card').innerHTML = `<div class="icon">⏳</div><h1>We are checking your payment</h1><p>This page could not confirm your payment just now. Please do not pay again. If your payment went through you will get an email receipt within a few minutes.</p><p style="font-size:13px">No email after 10 minutes? Call <a href="tel:0485007300"><strong>0485 007 300</strong></a> and we will check it for you.</p><a href="/" class="btn">Back to MyDriveShield</a>`;
 }
 
 function showError(msg) {
   document.getElementById('card').innerHTML = `<div class="icon">❌</div><h1>Something went wrong</h1><p>${msg}</p><a href="/" class="btn">Return to site</a>`;
 }
 
-checkPayment();
+checkPayment().catch(showUnsure);
 </script>
 <!-- Start of HubSpot Embed Code -->
 <script>window.hsConversationsSettings={loadImmediately:false};</script>
