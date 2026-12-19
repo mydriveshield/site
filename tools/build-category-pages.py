@@ -428,7 +428,7 @@ def page(p):
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="https://mydriveshield.com.au/img/hero/hilux-1920.jpg">
 <meta name="twitter:card" content="summary_large_image">
-{FONTS}<link rel="stylesheet" href="/assets/cat-quote.css?v=20261208a">\n<script type="application/ld+json">{json.dumps(ld)}</script>
+{FONTS}<link rel="stylesheet" href="/assets/cat-quote.css?v=20261220a">\n<script type="application/ld+json">{json.dumps(ld)}</script>
 '''
     cover_note = '<p>%s</p>' % p["cover_note"] if p.get("cover_note") else ""
     price_note = '<p>%s</p>' % p["price_note"] if p.get("price_note") else ""
@@ -503,7 +503,7 @@ def page(p):
 <p>{p["intro"]} The warranty is issued by Integrity Car Care. If the {p["noun"]} is still under the manufacturer's warranty, cover begins when that ends.{EXTRA[p["key"]]["alias"]}</p>
 <p>Integrity decides each claim, and its terms say it must do so fairly and on the merits and tell you the outcome. If you disagree, AFCA can review it for free. The claim limit is the most that can be paid for a listed part per claim, and an approved amount may be lower.</p>
 <script>window.CATQ={flow_json(p)}</script>
-<script src="/assets/cat-quote.js?v=20261208a" defer></script>
+<script src="/assets/cat-quote.js?v=20261220a" defer></script>
 <p style="font-size:13.5px;color:var(--muted)">MyDriveShield gives factual information and arranges cover as Integrity Car Care's Authorised Representative. We don't give general or personal advice. Read the <a href="{pds}">{p["pds_name"]}</a> to decide whether the product suits you. Eligibility is subject to Integrity's approval.</p>
 </div>
 </main>'''
