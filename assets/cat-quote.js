@@ -305,7 +305,7 @@ R.asset = function(){
     (D.business ? '<div class="cq-2col"><div class="cq-field"><label for="cq-company">Company name <small>(if a business owns it)</small></label><input id="cq-company" autocomplete="organization" value="' + esc(S.asset.company || '') + '"></div>' +
       '<div class="cq-field"><label for="cq-abn">ABN <small>(optional)</small></label><input id="cq-abn" inputmode="numeric" maxlength="14" value="' + esc(S.asset.abn || '') + '"></div></div>' : '') +
     '<div class="cq-field"><label for="cq-street">Your street address</label><input id="cq-street" autocomplete="address-line1" value="' + esc(S.asset.street || '') + '"></div>' +
-    '<div class="cq-2col"><div class="cq-field"><label for="cq-suburb">Suburb</label><input id="cq-suburb" autocomplete="address-level2" value="' + esc(S.asset.suburb || '') + '"></div>' +
+    '<div class="cq-2col"><div class="cq-field"><label for="cq-suburb">Suburb</label><input id="cq-suburb" autocomplete="address-level2" placeholder="Start typing, then pick from the list" value="' + esc(S.asset.suburb || '') + '"></div>' +
     '<div class="cq-field"><label for="cq-state">State</label><select id="cq-state"><option value="">Select state</option><option>VIC</option><option>NSW</option><option>QLD</option><option>WA</option><option>SA</option><option>TAS</option><option>ACT</option><option>NT</option></select></div></div>' +
     '<div class="cq-field"><label for="cq-pc">Postcode</label><input id="cq-pc" inputmode="numeric" autocomplete="postal-code" maxlength="4" value="' + esc(S.asset.postcode || '') + '"></div>' +
     '</div><div data-p="2"><div class="cq-field"><label>Is the ' + esc(D.noun) + ' still covered by a manufacturer\'s or dealer warranty?</label><div class="cq-radios">' +
@@ -332,6 +332,7 @@ R.asset = function(){
   partBack = function(){ if(part > 0){ part--; showPart(); return true; } return false; };
   showPart();
   if(S.asset.state) document.getElementById('cq-state').value = S.asset.state;
+  addrSuggest();
   var ewr = document.querySelectorAll('input[name="cq-ew"]');
   for(var ei = 0; ei < ewr.length; ei++) ewr[ei].addEventListener('change', function(e){ var y = e.target.value === 'yes'; document.getElementById('cq-ew-wrap').style.display = y ? '' : 'none'; document.getElementById('cq-ew-note').style.display = y ? '' : 'none'; });
   var msel = document.getElementById('cq-make-sel');
@@ -528,7 +529,7 @@ function renderPay(){
   h((S.link ? '<p class="cq-note">Quote ' + esc(S.link.ref) + (S.link.by ? ' from ' + esc(S.link.by) : '') + (S.link.expires ? ', valid until ' + esc(S.link.expires) : '') + '. Check the details below before you pay.</p>' : '') + sumHtml() +
     (S.link && D.seaworthy ? '<label class="cq-tick"><input type="checkbox" id="cq-sea"> The ' + esc(D.noun) + ' is seaworthy and in working order (a PDS condition of cover).</label>' : '') +
     '<label class="cq-tick"><input type="checkbox" id="cq-pds"> I’ve had the chance to read the <a href="' + D.pds + '" target="_blank" rel="noopener">' + esc(D.pdsName) + '</a> and the details I’ve given are true.</label>' +
-    '<div id="cq-payel"></div><div class="cq-err"></div>' +
+    '<h3 class="cq-payhow">How do you want to pay?</h3><p class="cq-note" id="cq-payhow-sub" style="margin-top:0">Tap one to choose it.</p><div id="cq-payel"></div><p class="cq-knote" id="cq-knote" style="display:none"></p><div class="cq-err"></div>' +
     '<button class="cq-next" id="cq-pay"><span id="cq-pay-t">Pay ' + money(p) + ' securely →</span></button>' +
     '<p class="cq-note">30-day cooling off with a full refund if no claim is paid. If your ' + esc(D.noun) + ' can’t be accepted by Integrity, we tell you and refund in full. Payments secured by Stripe; we never store card details.</p>');
   startStripe();
@@ -560,6 +561,25 @@ function intentPayload(){
     quoteRef: S.link ? S.link.ref : ''
   };
 }
+function addrSuggest(){
+  var go = function(){ try{ window.MDSAddr.attach(document.getElementById('cq-suburb'), document.getElementById('cq-pc'), document.getElementById('cq-state')); }catch(e){} };
+  if(window.MDSAddr){ go(); return; }
+  if(document.getElementById('mds-addr-js')) { document.getElementById('mds-addr-js').addEventListener('load', go); return; }
+  var sc = document.createElement('script'); sc.id = 'mds-addr-js'; sc.src = '/assets/addr-suggest.js?v=20261220a'; sc.onload = go; document.head.appendChild(sc);
+}
+var payMethod = '';
+function payLabel(){
+  var t = document.getElementById('cq-pay-t'), n = document.getElementById('cq-knote'); if(!t) return;
+  var p = price();
+  if(payMethod === 'klarna'){
+    t.textContent = 'Continue with Klarna →';
+    if(n){
+      var part = (Math.round(p * 100) / 4 / 100).toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      n.innerHTML = (p <= 2000 ? '<b>4 interest-free payments of $' + part + '</b>, one every 2 weeks. ' : '') + 'You finish on Klarna’s secure page after you tap the button. Subject to Klarna approval; fees may apply. <a href="https://www.klarna.com/au/payments/pay-in-4/" target="_blank" rel="noopener">How it works</a>';
+      n.style.display = '';
+    }
+  } else { t.textContent = 'Pay ' + money(p) + ' securely →'; if(n) n.style.display = 'none'; }
+}
 function startStripe(){
   payReady = false; elements = null; payEl = null;
   Promise.all([
@@ -571,8 +591,15 @@ function startStripe(){
     if(!secret) throw new Error('no clientSecret');
     stripe = Stripe(CFG.PK);
     elements = stripe.elements({ clientSecret: secret });
-    payEl = elements.create('payment', { layout: 'tabs' });
+    try{ payEl = elements.create('payment', { layout: { type: 'accordion', defaultCollapsed: true, radios: true, spacedAccordionItems: true } }); }
+    catch(e){ payEl = elements.create('payment', { layout: 'tabs' }); }
     payEl.mount('#cq-payel');
+    payMethod = '';
+    if(payEl.on) payEl.on('change', function(ev){
+      payMethod = (ev && !ev.collapsed && ev.value && ev.value.type) || '';
+      var sub = document.getElementById('cq-payhow-sub'); if(sub) sub.style.display = payMethod ? 'none' : '';
+      payLabel();
+    });
     payReady = true;
   }).catch(function(e){
     /* Payment can't be started (payment server not reachable or product not accepted yet).
@@ -611,7 +638,7 @@ function submitPay(){
   }).then(function(r){
     if(r && r.error) throw r.error;
   }).catch(function(e){
-    btn.disabled = false; document.getElementById('cq-pay-t').textContent = 'Pay ' + money(price()) + ' securely →';
+    btn.disabled = false; payLabel();
     err(e && e.message ? e.message : 'Sorry, the payment could not be completed. Please try again or call 0485 007 300.');
   });
 }

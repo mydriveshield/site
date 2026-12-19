@@ -782,12 +782,14 @@ function updateBnplMsg(){
   let total = 0; try{ total = calcTotal().total; }catch(e){}
   const html = klarnaMsgHtml(total);
   document.querySelectorAll('.price-summary').forEach(box=>{
+    // Not on the pay screen: there the customer picks Card or Klarna first, and the Klarna details show once it is chosen.
+    if(box.closest('#step-4')){ const old = box.querySelector('.bnpl-msg'); if(old) old.remove(); return; }
     let m = box.querySelector('.bnpl-msg');
     if(!m){ m = document.createElement('p'); m.className = 'bnpl-msg'; box.appendChild(m); }
     m.innerHTML = html; m.style.display = html ? '' : 'none';
   });
 }
-function updatePrices(){ updatePricesCore(); updateBnplMsg(); }
+function updatePrices(){ updatePricesCore(); updateBnplMsg(); try{ document.body.classList.toggle('rs-only', state.product === 'roadside'); }catch(e){} }
 function updatePricesCore(){
   if(state.product === 'roadside'){
     const {rs} = calcTotal();
@@ -1098,17 +1100,42 @@ async function ensurePayForm(){
   return false;
 }
 async function retryPayForm(){ const el=document.getElementById('payment-message'); if(el) el.style.display='none'; if(await ensurePayForm()) setPayLabel(); }
-function setPayLabel(){ try{ document.getElementById('pay-btn-text').textContent = 'Pay ' + fmt(calcTotal().total) + ' securely'; }catch(e){} }
+let payMethod = '';   // what the customer picked in the payment form: 'card', 'klarna', 'google_pay', ...
+function setPayLabel(){
+  try{
+    const t = document.getElementById('pay-btn-text'), n = document.getElementById('pay-klarna-note');
+    const total = calcTotal().total;
+    if(payMethod === 'klarna'){
+      t.textContent = 'Continue with Klarna';
+      if(n){
+        const part = (Math.round(total * 100) / 4 / 100).toLocaleString('en-AU', { minimumFractionDigits:2, maximumFractionDigits:2 });
+        n.innerHTML = (total <= KLARNA_MAX ? '<b>4 interest-free payments of $' + part + '</b>, one every 2 weeks. ' : '') + 'You finish on Klarna’s secure page after you tap the button. Subject to Klarna approval; fees may apply. <a href="https://www.klarna.com/au/payments/pay-in-4/" target="_blank" rel="noopener">How it works</a>';
+        n.style.display = '';
+      }
+    } else {
+      t.textContent = 'Pay ' + fmt(total) + ' securely';
+      if(n) n.style.display = 'none';
+    }
+  }catch(e){}
+}
 function initStripe(){
   const amountCents = Math.round(calcTotal().total * 100);
   if(paymentElement){ try{ elements.update({ amount: amountCents }); }catch(e){} return; }
   stripe = Stripe(CONFIG.STRIPE_PK);
   elements = stripe.elements({ mode:'payment', amount: amountCents, currency:'aud', captureMethod:'automatic_async' });
-  paymentElement = elements.create('payment', {
-    layout: 'tabs',
-    wallets: { googlePay: 'auto', applePay: 'auto' }
-  });
+  // A list the customer chooses from (Card, Klarna, and Google Pay or Apple Pay where the phone has one), nothing pre-opened.
+  const wallets = { googlePay: 'auto', applePay: 'auto' };
+  try{
+    paymentElement = elements.create('payment', { layout: { type:'accordion', defaultCollapsed:true, radios:true, spacedAccordionItems:true }, wallets });
+  }catch(e){
+    paymentElement = elements.create('payment', { layout: 'tabs', wallets });
+  }
   paymentElement.mount('#payment-element');
+  if(paymentElement.on) paymentElement.on('change', function(ev){
+    payMethod = (ev && !ev.collapsed && ev.value && ev.value.type) || '';
+    const sub = document.getElementById('pay-how-sub'); if(sub) sub.style.display = payMethod ? 'none' : '';
+    setPayLabel();
+  });
 }
 
 // === SAVE THIS QUOTE / UNFINISHED CHECKOUT ===
@@ -1207,7 +1234,8 @@ let lastCheckoutLead = '';
 function captureCheckoutLead(){
   if(window.mdsPayLink) return; // staff pay links are already on file
   const v = id => ((document.getElementById(id)||{}).value||'').trim();
-  const optOut = !!(document.getElementById('c-nofollow') && document.getElementById('c-nofollow').checked);
+  // Roadside-only buyers are not followed up: the notice and tick box are hidden for them, so treat it as opted out.
+  const optOut = state.product === 'roadside' || !!(document.getElementById('c-nofollow') && document.getElementById('c-nofollow').checked);
   const first = v('c-first'), last = v('c-last'), email = v('c-email'), phone = v('c-phone').replace(/[^\d+]/g,'');
   const okEmail = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email), okPhone = /^(\+?61|0)4\d{8}$/.test(phone);
   if(!first || !(okEmail || okPhone)) return;
@@ -1256,7 +1284,7 @@ async function submitPayment(){
   try{ elements.update({ amount: amountCents }); }catch(e){}
 
   const {error} = await elements.submit();
-  if(error){ showError(error.message); return; }
+  if(error){ showError(!payMethod ? 'Please choose how you want to pay. Tap Card or Klarna above, then fill it in.' : error.message); return; }
 
   let uploads = {};
   try{
