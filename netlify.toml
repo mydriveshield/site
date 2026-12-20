@@ -120,6 +120,71 @@
   [headers.values]
     Cache-Control = "public, max-age=604800"
 
+# Self-referencing canonical for each product document (added 17/12/2026).
+# The PDS files are Integrity's own documents, so identical copies sit on other sellers' sites
+# and Google was picking one of those as the original. Each file must be listed by name:
+# a /docs/* rule cannot put the file's own address in the header.
+
+[[headers]]
+  for = "/docs/integrity-absolute-warranty-pds-v3.5.pdf"
+  [headers.values]
+    Link = "<https://mydriveshield.com.au/docs/integrity-absolute-warranty-pds-v3.5.pdf>; rel=\"canonical\""
+
+[[headers]]
+  for = "/docs/integrity-caravan-warranty-pds-v2.2.pdf"
+  [headers.values]
+    Link = "<https://mydriveshield.com.au/docs/integrity-caravan-warranty-pds-v2.2.pdf>; rel=\"canonical\""
+
+[[headers]]
+  for = "/docs/integrity-endurance-warranty-pds-v2.2.pdf"
+  [headers.values]
+    Link = "<https://mydriveshield.com.au/docs/integrity-endurance-warranty-pds-v2.2.pdf>; rel=\"canonical\""
+
+[[headers]]
+  for = "/docs/integrity-ev-warranty-pds-v1.1.pdf"
+  [headers.values]
+    Link = "<https://mydriveshield.com.au/docs/integrity-ev-warranty-pds-v1.1.pdf>; rel=\"canonical\""
+
+[[headers]]
+  for = "/docs/integrity-jetski-warranty-pds-v2.2.pdf"
+  [headers.values]
+    Link = "<https://mydriveshield.com.au/docs/integrity-jetski-warranty-pds-v2.2.pdf>; rel=\"canonical\""
+
+[[headers]]
+  for = "/docs/integrity-machinery-warranty-pds-v1.0.pdf"
+  [headers.values]
+    Link = "<https://mydriveshield.com.au/docs/integrity-machinery-warranty-pds-v1.0.pdf>; rel=\"canonical\""
+
+[[headers]]
+  for = "/docs/integrity-marine-warranty-pds-v2.2.pdf"
+  [headers.values]
+    Link = "<https://mydriveshield.com.au/docs/integrity-marine-warranty-pds-v2.2.pdf>; rel=\"canonical\""
+
+[[headers]]
+  for = "/docs/integrity-motorbike-warranty-pds-v2.2.pdf"
+  [headers.values]
+    Link = "<https://mydriveshield.com.au/docs/integrity-motorbike-warranty-pds-v2.2.pdf>; rel=\"canonical\""
+
+[[headers]]
+  for = "/docs/integrity-motorhome-warranty-pds-v2.2.pdf"
+  [headers.values]
+    Link = "<https://mydriveshield.com.au/docs/integrity-motorhome-warranty-pds-v2.2.pdf>; rel=\"canonical\""
+
+[[headers]]
+  for = "/docs/integrity-total-cover-warranty-pds-v1.2.pdf"
+  [headers.values]
+    Link = "<https://mydriveshield.com.au/docs/integrity-total-cover-warranty-pds-v1.2.pdf>; rel=\"canonical\""
+
+[[headers]]
+  for = "/docs/integrity-truck-warranty-pds-v3.2.pdf"
+  [headers.values]
+    Link = "<https://mydriveshield.com.au/docs/integrity-truck-warranty-pds-v3.2.pdf>; rel=\"canonical\""
+
+[[headers]]
+  for = "/docs/vehicle-condition-report.pdf"
+  [headers.values]
+    Link = "<https://mydriveshield.com.au/docs/vehicle-condition-report.pdf>; rel=\"canonical\""
+
 # CSS and JS keep their names between releases, so cache for a day and revalidate in the background
 [[headers]]
   for = "/assets/*"
