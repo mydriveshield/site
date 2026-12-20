@@ -44,7 +44,10 @@
 
   // ---- Make: type to search, or tap (replaces the 75-item drop-down) ----
   const MAKE_TOP = ['TOYOTA','MAZDA','HYUNDAI','KIA','FORD','MITSUBISHI','NISSAN','SUBARU','VOLKSWAGEN','HONDA','MERCEDES-BENZ','BMW','AUDI','ISUZU','SUZUKI','HOLDEN'];
-  const MAKE_ALIAS = { vw:'VOLKSWAGEN', merc:'MERCEDES-BENZ', mercedes:'MERCEDES-BENZ', benz:'MERCEDES-BENZ', chevy:'CHEVROLET', landrover:'LAND ROVER', rangerover:'LAND ROVER', mini:'MINI', ssangyong:'SSANGYONG', greatwall:'GREAT WALL' };
+  const MAKE_ALIAS = { vw:'VOLKSWAGEN', merc:'MERCEDES-BENZ', mercedes:'MERCEDES-BENZ', benz:'MERCEDES-BENZ', chevy:'CHEVROLET', landrover:'LAND ROVER', rangerover:'LAND ROVER', mini:'MINI', ssangyong:'SSANGYONG', greatwall:'GREAT WALL', maybach:'MERCEDES-BENZ', mercedesmaybach:'MERCEDES-BENZ' };
+  // Sub-brands sold under another make: picking the make from this alias pre-fills the model box.
+  const ALIAS_MODEL = { maybach:'Maybach', mercedesmaybach:'Maybach' };
+  const aliasKey = q => MAKE_ALIAS[q] ? q : (q.length >= 3 ? Object.keys(MAKE_ALIAS).find(k => k.startsWith(q)) : '') || '';
   const makeNames = () => [...$('v-make').options].map(o => o.value).filter(Boolean);
   const pretty = m => m.length <= 3 ? m : m.toLowerCase().replace(/(^|[ -])([a-z])/g, (x,a,b) => a + b.toUpperCase());
   const compact = t => String(t||'').toLowerCase().replace(/[^a-z0-9]/g,'');
@@ -54,7 +57,7 @@
   function mkMatches(){
     const q = compact($('mk-q').value), all = makeNames();
     if(!q) return { items: MAKE_TOP.filter(m => all.includes(m)), top:true };
-    const alias = MAKE_ALIAS[q];
+    const alias = MAKE_ALIAS[aliasKey(q)];
     const starts = all.filter(m => compact(m).startsWith(q)), has = all.filter(m => !compact(m).startsWith(q) && compact(m).includes(q));
     let items = starts.concat(has);
     if(alias && all.includes(alias)) items = [alias].concat(items.filter(m => m !== alias));
@@ -62,13 +65,16 @@
   }
   function mkRender(){
     const { items, top } = mkMatches(), cur = $('v-make').value;
+    const ak = aliasKey(compact($('mk-q').value)), hint = ALIAS_MODEL[ak] || '';
     $('mk-list').innerHTML = (top ? '<div class="mk-head">Popular makes (or type yours above)</div>' : '') +
-      (items.length ? items.map(m => '<button type="button" class="mk-opt' + (m === cur ? ' on' : '') + '" role="option" data-v="' + m + '">' + pretty(m) + '</button>').join('')
+      (items.length ? items.map(m => '<button type="button" class="mk-opt' + (m === cur ? ' on' : '') + '" role="option" data-v="' + m + '">' + pretty(m) + (hint && m === MAKE_ALIAS[ak] ? ' <small style="font-weight:500;opacity:.75">(' + hint + ')</small>' : '') + '</button>').join('')
         : '<div class="mk-none">No match. Check the spelling, or call 0485 007 300 and we will help.</div>');
   }
   function mkPick(m){
+    const ak = aliasKey(compact($('mk-q').value)), pre = (MAKE_ALIAS[ak] === m && ALIAS_MODEL[ak]) || '';
     const sel = $('v-make'); sel.value = m; $('mk-q').value = pretty(m);
     sel.dispatchEvent(new Event('change', { bubbles:true }));
+    if(pre){ const mo = $('v-model'); if(mo){ mo.value = pre + ' '; mo.dispatchEvent(new Event('input', { bubbles:true })); } }
     mkRender();
   }
   $('mk-q').addEventListener('input', () => { $('v-make').value = ''; mkRender(); });
@@ -77,7 +83,7 @@
   function makeOk(){
     if(val('v-make')) return true;
     const { items } = mkMatches(); const q = compact($('mk-q').value);
-    if(q && items.length){ const exact = items.find(m => compact(m) === q) || (items.length === 1 ? items[0] : null); if(exact){ $('v-make').value = exact; $('v-make').dispatchEvent(new Event('change', { bubbles:true })); return true; } }
+    if(q && items.length){ const exact = items.find(m => compact(m) === q) || (items.length === 1 ? items[0] : null); if(exact){ mkPick(exact); return true; } }
     say(q ? 'Please tap the make from the list.' : 'Please type or tap the make.'); $('mk-q').focus(); return false;
   }
 
