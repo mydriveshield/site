@@ -1287,3 +1287,14 @@ body.rs-only #step-3 .save-quote,body.rs-only #step-4 .sq-note{display:none!impo
 .pay-klarna-note b{color:#0F172A}.pay-klarna-note a{color:inherit;text-decoration:underline}
 .hm-pay{margin:14px 0 0;font-size:14.5px;line-height:1.45}
 .hm-pay small{display:block;font-size:12.5px;opacity:.8;margin-top:2px}
+
+/* Levels by application, and cars just over the published limit (23/12/2026) */
+.lim-over{margin:0 0 16px;padding:12px 14px;border-left:4px solid var(--orange);background:#FFF7ED;border-radius:8px;font-size:14px;line-height:1.5;color:#334155}
+.lim-apply{margin:18px 0 8px;padding:16px;border:1px solid #E5E7EB;border-radius:16px;background:#fff}
+.lim-h{display:block;font-size:16px;color:var(--navy)}
+.lim-apply p{margin:4px 0 12px;font-size:14px;line-height:1.5;color:#475569}
+.lim-btn{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:10px 14px;margin-top:8px;border:1.5px solid #CBD5E1;border-radius:12px;background:#fff;text-align:left;font:inherit;cursor:pointer}
+.lim-btn:hover{border-color:var(--navy)}
+.lim-btn strong{display:block;font-size:15.5px;color:var(--navy)}
+.lim-btn small{display:block;font-size:13.5px;color:#475569}
+.lim-btn em{font-style:normal;font-weight:700;font-size:14.5px;color:var(--navy);text-decoration:underline;white-space:nowrap}

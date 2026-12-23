@@ -48,13 +48,18 @@ const EV_LIMIT = {A:['$1,000','$350'], C:['$3,000','$1,250'], D:['$5,000','$1,50
 const EV_IDX = {1:0, 3:1, 5:2};
 function isHev(){ return state.fuel==='hybrid' || state.fuel==='ev'; }
 function vehAgeKm(){ if(!state.year || !state.odo) return null; return [new Date().getFullYear() - parseInt(state.year,10), parseInt(state.odo,10)]; }
+// Integrity's system (Aspire) sells a level one year and 10% of kilometres past its published limit, and takes an application beyond that.
+// Tested in Aspire on 23/12/2026 across makes, price categories, products and asset types. To go back to the published limits set these to 0 and 1.
+const AGE_OVER = 1, KM_OVER = 1.1;
+function fitsLimit(q, ak){ return ak[0] <= q[0] + AGE_OVER && ak[1] <= Math.round(q[1] * KM_OVER); }
+function overPublished(q, ak){ return ak[0] > q[0] || ak[1] > q[1]; }
 function tcTable(){ return (state.tcPlus && isHev() && TOTAL_PLUS[state.cat]) ? TOTAL_PLUS : TOTAL_STD; }
 function tcAvailable(n){
   const row = tcTable()[state.cat] && tcTable()[state.cat][n];
   const ak = vehAgeKm(); if(!ak) return !!row;
-  return !!row && ak[0] <= TC_QUAL[n][0] && ak[1] < TC_QUAL[n][1];
+  return !!row && fitsLimit(TC_QUAL[n], ak);
 }
-function tcQualifies(){ const ak = vehAgeKm(); return !ak || (ak[0] <= 12 && ak[1] < 180000); }
+function tcQualifies(){ const ak = vehAgeKm(); return !ak || fitsLimit(TC_QUAL[1], ak); }
 function updateTcAvail(pickBest){
   const plusOk = isHev() && !!TOTAL_PLUS[state.cat];
   if(!plusOk) state.tcPlus = false;
@@ -63,7 +68,7 @@ function updateTcAvail(pickBest){
   document.getElementById('tcp1').classList.toggle('selected', !!state.tcPlus);
   let lastOk = 0;
   for(let n=1;n<=3;n++){ const ok = tcAvailable(n); document.getElementById('tl'+n).classList.toggle('disabled', !ok); if(ok) lastOk = n; }
-  document.getElementById('tc-poa-note').style.display = (state.cat===4 && tcQualifies() && vehAgeKm() && vehAgeKm()[0] <= 8 && vehAgeKm()[1] < 120000) ? 'block' : 'none';
+  document.getElementById('tc-poa-note').style.display = (state.cat===4 && tcQualifies() && vehAgeKm() && fitsLimit(TC_QUAL[3], vehAgeKm())) ? 'block' : 'none';
   const none = lastOk === 0;
   const isTc = state.product==='totalcover';
   document.getElementById('tc-none-note').style.display = (isTc && none) ? 'block' : 'none';
@@ -78,7 +83,7 @@ function selectTcLevel(n){
   updatePrices();
 }
 function setTcPlus(b){ state.tcPlus = !!b && isHev(); updateTcAvail(false); updatePrices(); }
-function evAvailable(pl){ const ak = vehAgeKm(); if(!ak) return true; return ak[0] <= EV_QUAL[pl][0] && ak[1] < EV_QUAL[pl][1]; }
+function evAvailable(pl){ const ak = vehAgeKm(); if(!ak) return true; return fitsLimit(EV_QUAL[pl], ak); }
 function updateEvAvail(pickBest){
   let best = 'A';
   ['A','C','D'].forEach(pl=>{ const ok = evAvailable(pl); document.getElementById('ev'+pl).classList.toggle('disabled', !ok); if(ok) best = pl; });
@@ -638,9 +643,7 @@ function roadsideProductLabel(){
 function levelAvailable(n){
   const priced = ABSOLUTE[state.cat][n] !== null;
   if(!state.year || !state.odo) return priced;
-  const age = new Date().getFullYear() - parseInt(state.year,10);
-  const [maxAge, maxKm] = LEVEL_QUAL[n];
-  return priced && age <= maxAge && parseInt(state.odo,10) < maxKm;
+  return priced && fitsLimit(LEVEL_QUAL[n], vehAgeKm());
 }
 
 function updateLevelAvail(pickBest){
@@ -678,9 +681,7 @@ function selectLevel(n){
 function endOptionAvailable(n){
   if(n===1) return true;
   if(!state.year || !state.odo) return true;
-  const age = new Date().getFullYear() - parseInt(state.year,10);
-  const [maxAge, maxKm] = END_QUAL[n];
-  return age <= maxAge && parseInt(state.odo,10) < maxKm;
+  return fitsLimit(END_QUAL[n], vehAgeKm());
 }
 function updateEndAvail(pickBest){
   let best = 1;
@@ -789,7 +790,45 @@ function updateBnplMsg(){
     m.innerHTML = html; m.style.display = html ? '' : 'none';
   });
 }
-function updatePrices(){ updatePricesCore(); updateBnplMsg(); try{ document.body.classList.toggle('rs-only', state.product === 'roadside'); }catch(e){} }
+// === BY APPLICATION, AND "SLIGHTLY OVER THE PUBLISHED LIMIT" ===
+const APPLY_SETS = {
+  absolute:   { box:'absolute-duration',   name:'Absolute Warranty',    keys:[1,2,3,4],     q:LEVEL_QUAL, ok:n=>levelAvailable(n),     lab:n=>'Level '+n,  lim:n=>['','up to $2,000 per claim','up to $5,000 per claim','up to $8,000 per claim','up to the market value of the car per claim'][n], cur:()=>state.level },
+  totalcover: { box:'totalcover-duration', name:'Total Cover Warranty', keys:[1,2,3],       q:TC_QUAL,    ok:n=>tcAvailable(n),        lab:n=>'Level '+n,  lim:n=>['','up to $5,000 per claim','up to $8,000 per claim','up to the market value of the car per claim'][n], cur:()=>state.tlevel },
+  ev:         { box:'ev-duration',         name:'EV Warranty',          keys:['A','C','D'], q:EV_QUAL,    ok:n=>evAvailable(n),        lab:n=>'Plan '+n,   lim:n=>EV_LIMIT[n].join(' / ')+' per claim', cur:()=>state.evplan },
+  endurance:  { box:'endurance-duration',  name:'Endurance Warranty',   keys:[1,2,3,4],     q:END_QUAL,   ok:n=>endOptionAvailable(n), lab:n=>'Option '+n, lim:n=>END_LIMIT[n].join(' / ')+' per claim', cur:()=>state.eopt }
+};
+function applyList(p){
+  const ak = vehAgeKm(), set = APPLY_SETS[p]; if(!ak || !set) return [];
+  const row = k => ({ p, k, name:set.name, lab:set.lab(k), lim:set.lim(k) });
+  const l = set.keys.filter(k => !fitsLimit(set.q[k], ak)).map(row);
+  // An older car sees only Endurance (or EV): offer an application for the bigger warranty too.
+  if(p==='endurance' && !isHev() && !APPLY_SETS.absolute.keys.some(levelAvailable)) l.unshift({ p:'absolute', k:1, name:'Absolute Warranty', lab:'Level 1', lim:APPLY_SETS.absolute.lim(1) });
+  return l;
+}
+function renderApply(){
+  const set = APPLY_SETS[state.product]; if(!set) return;
+  const host = document.getElementById(set.box); if(!host) return;
+  let over = host.querySelector('.lim-over'), app = host.querySelector('.lim-apply');
+  const sum = host.querySelector('.price-summary');
+  if(!over){ over = document.createElement('p'); over.className = 'lim-over'; host.insertBefore(over, sum); }
+  if(!app){ app = document.createElement('div'); app.className = 'lim-apply'; host.appendChild(app); }
+  const ak = vehAgeKm(), k = set.cur(), q = set.q[k];
+  const isOver = !!(ak && q && set.ok(k) && overPublished(q, ak));
+  over.style.display = isOver ? '' : 'none';
+  if(isOver) over.textContent = 'Your car is just over the published limit for ' + set.lab(k) + ' (' + q[0] + ' years, ' + q[1].toLocaleString('en-AU') + ' km). Integrity\u2019s system accepts cars slightly over it. We check yours before lodging, and if Integrity does not accept it we refund you in full.';
+  const l = applyList(state.product);
+  app.style.display = l.length ? '' : 'none';
+  app.innerHTML = l.length ? '<b class="lim-h">Want a higher claim limit?</b><p>Your car is outside the limits for these, so Integrity looks at each one and decides. It costs nothing to ask.</p>' +
+    l.map((x,i) => '<button type="button" class="lim-btn" data-i="' + i + '"><span><strong>' + (x.p!==state.product ? x.name + ' ' : '') + x.lab + '</strong><small>' + x.lim + '</small></span><em>Apply</em></button>').join('') : '';
+  app.onclick = e => { const b = e.target.closest('.lim-btn'); if(b) startApply(l[+b.dataset.i]); };
+}
+let applyFor = null;
+function startApply(x){
+  applyFor = x;
+  window.mdsTrack && window.mdsTrack('apply_click', { product:x.name + ' ' + x.lab });
+  showCallback('apply');
+}
+function updatePrices(){ updatePricesCore(); try{ renderApply(); }catch(e){} updateBnplMsg(); try{ document.body.classList.toggle('rs-only', state.product === 'roadside'); }catch(e){} }
 function updatePricesCore(){
   if(state.product === 'roadside'){
     const {rs} = calcTotal();
@@ -1383,7 +1422,7 @@ let callbackSource = '';
 const CAT_LABELS = {"caravan": "Caravan Warranty", "jetski": "Jetski Warranty", "marine": "Marine Warranty", "motorbike": "Motorbike Warranty", "motorhome": "Motorhome Warranty", "machinery": "Machinery Warranty", "truck": "Truck Warranty"};
 function showCallback(from){
   callbackSource = from || '';
-  callbackReturnStep = (from === 'absolute') ? 4 : (from === 'endurance') ? 2 : 1;
+  callbackReturnStep = (from === 'absolute') ? 4 : (from === 'endurance' || from === 'apply') ? 2 : 1;
   // Prefill from wizard state where possible
   const first = document.getElementById('c-first'); if(first && first.value && !document.getElementById('cb-first').value) document.getElementById('cb-first').value = first.value;
   const last  = document.getElementById('c-last');  if(last  && last.value  && !document.getElementById('cb-last').value)  document.getElementById('cb-last').value  = last.value;
@@ -1393,6 +1432,7 @@ function showCallback(from){
   const cbm = document.getElementById('cb-model'); if(cbm && !cbm.value && state.model) cbm.value = state.model;
   const intro = document.getElementById('cb-intro');
   if(from === 'roadside') intro.textContent = 'Just want roadside assistance? Leave your details and a MyDriveShield consultant will call you within one business day to set up 3-Star or 5-Star cover. You don’t need a warranty.';
+  else if(from === 'apply' && applyFor) intro.textContent = 'Application for ' + applyFor.name + ' ' + applyFor.lab + ' (' + applyFor.lim + '). Leave your details and we will ask Integrity whether they will accept your ' + [state.year, state.make, state.model].filter(Boolean).join(' ') + '. We contact you with the answer. Nothing is charged now.';
   else if(from === 'hybrid-ev') intro.textContent = 'Hybrid or electric vehicle? Leave your details and a MyDriveShield consultant will contact you within one business day with details of Integrity\'s Total Cover and EV warranty options for your vehicle.';
   else if(from === 'endurance') intro.textContent = 'Endurance Warranty pricing is customised to your vehicle and coverage option. Leave your details and a MyDriveShield consultant will contact you within one business day with a personalised quote.';
   else if(CAT_LABELS[from]) intro.textContent = 'Leave your details and a MyDriveShield consultant will call you within one business day with a quote for the Integrity ' + CAT_LABELS[from] + '. In the notes, tell us the make, model, year and hours or kilometres.';
@@ -1400,7 +1440,7 @@ function showCallback(from){
   else intro.textContent = 'Leave your details and a MyDriveShield consultant will call you within one business day with a personalised quote.';
   const instantBox = document.getElementById('cb-instant');
   if(instantBox){
-    instantBox.style.display = (from === 'endurance') ? 'none' : 'block';
+    instantBox.style.display = (from === 'endurance' || from === 'apply') ? 'none' : 'block';
     const it = document.getElementById('cb-instant-text'), ib = instantBox.querySelector('a.btn');
     const CAT_PAGES = {caravan:'/caravan-warranty/', jetski:'/jet-ski-warranty/', marine:'/boat-warranty/', motorbike:'/motorbike-warranty/', motorhome:'/motorhome-warranty/', machinery:'/machinery-warranty/', truck:'/truck-warranty/'};
     if(it && !it.dataset.d) it.dataset.d = it.innerHTML;
@@ -1475,14 +1515,16 @@ async function submitCallback(e){
   btn.disabled = true;
   document.getElementById('cb-btn-text').innerHTML = '<span class="spinner"></span> Sending…';
 
-  const est = (callbackSource!=='roadside' && !CAT_LABELS[callbackSource] && (state.product==='endurance' || state.product==='totalcover' || state.product==='ev' || (state.product==='absolute' && ABSOLUTE[state.cat] && ABSOLUTE[state.cat][state.level]))) ? calcTotal().total : 0;
-  const product = CAT_LABELS[callbackSource] ? CAT_LABELS[callbackSource]+' (quote request — confirm details on call)'
+  const applying = callbackSource==='apply' && applyFor;
+  const est = (!applying && callbackSource!=='roadside' && !CAT_LABELS[callbackSource] && (state.product==='endurance' || state.product==='totalcover' || state.product==='ev' || (state.product==='absolute' && ABSOLUTE[state.cat] && ABSOLUTE[state.cat][state.level]))) ? calcTotal().total : 0;
+  const product = applying ? 'APPLICATION (outside criteria): '+applyFor.name+' '+applyFor.lab+' '+state.duration+'yr' : CAT_LABELS[callbackSource] ? CAT_LABELS[callbackSource]+' (quote request — confirm details on call)'
                 : callbackSource==='roadside' ? 'Roadside Assistance ONLY (3 or 5 Star — confirm on call)'
                 : (state.product==='totalcover' || state.product==='ev') ? productLabel()+(state.roadside!=='none'?' + '+state.roadside.replace('star',' ')+' Star Roadside':'')
                 : state.product==='endurance' ? 'Endurance Warranty Option '+state.eopt+' '+state.duration+'yr'+(state.roadside!=='none'?' + '+state.roadside.replace('star',' ')+' Star Roadside':'')
                 : 'Absolute Warranty Cat '+state.cat+' Level '+state.level+' '+state.duration+'yr'+(state.roadside!=='none'?' + '+state.roadside.replace('star',' ')+' Star Roadside':'');
   const notes = [
     'WEBSITE CALLBACK REQUEST',
+    applying ? 'APPLY IN ASPIRE: '+applyFor.name+' '+applyFor.lab+'. Vehicle is outside the level criteria, use the APPLY button. No price was shown.' : '',
     'Preferred contact: '+v('cb-contact')+' ('+v('cb-time')+')',
     (window.mdsCbSel && CAT_LABELS[callbackSource]) ? 'Selected on site: '+window.mdsCbSel.text+(window.mdsCbSel.value ? ' | Price shown on site: $'+window.mdsCbSel.value.toLocaleString('en-AU')+' incl. GST' : '') : (est ? 'Indicative price shown on site: $'+est.toLocaleString('en-AU')+' incl. GST' : 'Price: on enquiry'),
     v('cb-notes') ? 'Customer note: '+v('cb-notes') : '',
