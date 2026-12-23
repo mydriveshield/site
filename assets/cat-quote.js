@@ -78,7 +78,7 @@ function levelOk(i){
 function overPublished(i){ var L = D.levels[i]; return (L.maxAge != null && age() > L.maxAge) || (L.maxKm != null && D.km && S.km > L.maxKm); }
 function applyFor(i){ S.mode = 'lead'; S.level = null; S.apply = i; track('apply_click', { category: D.key, level: D.levels[i].n }); go('who'); }
 function overNote(i){ var L = D.levels[i], x = []; if(L.maxAge != null) x.push(L.maxAge + ' years'); if(L.maxKm != null && D.km) x.push(L.maxKm.toLocaleString('en-AU') + ' ' + D.kmUnit);
-  return 'Just over the published limit for this level (' + x.join(', ') + '). Integrity\u2019s system accepts slightly over. We check before lodging, and refund in full if it is not accepted.'; }
+  return 'Just over the limit printed in the PDS (' + x.join(', ') + '). Integrity\u2019s system still accepts it, and we check before lodging.'; }
 function anyLevelOk(){ for(var i = 0; i < D.levels.length; i++) if(levelOk(i)) return true; return false; }
 function price(){
   if(S.link) return S.link.total;

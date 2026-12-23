@@ -815,7 +815,7 @@ function renderApply(){
   const ak = vehAgeKm(), k = set.cur(), q = set.q[k];
   const isOver = !!(ak && q && set.ok(k) && overPublished(q, ak));
   over.style.display = isOver ? '' : 'none';
-  if(isOver) over.textContent = 'Your car is just over the published limit for ' + set.lab(k) + ' (' + q[0] + ' years, ' + q[1].toLocaleString('en-AU') + ' km). Integrity\u2019s system accepts cars slightly over it. We check yours before lodging, and if Integrity does not accept it we refund you in full.';
+  if(isOver) over.textContent = 'Your car is just over the limit printed in the PDS for ' + set.lab(k) + ' (' + q[0] + ' years, ' + q[1].toLocaleString('en-AU') + ' km). Integrity\u2019s system still accepts it at this level, and we check it before we lodge your cover.';
   const l = applyList(state.product);
   app.style.display = l.length ? '' : 'none';
   app.innerHTML = l.length ? '<b class="lim-h">Want a higher claim limit?</b><p>Your car is outside the limits for these, so Integrity looks at each one and decides. It costs nothing to ask.</p>' +
