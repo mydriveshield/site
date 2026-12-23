@@ -132,3 +132,4 @@ body.cq-lock .mdsc-btn{display:none!important}
 .cq-payhow{font-size:19px;font-weight:800;color:#0F1E3D;margin:20px 0 2px}
 .cq-knote{margin:12px 0 0;padding:12px 14px;background:#FFF5F8;border:1px solid #FBCFE0;border-radius:10px;font-size:14px;line-height:1.5;color:#334155}
 .cq-knote a{color:inherit;text-decoration:underline}
+.cq-opt.apply{border-style:dashed;border-color:#CBD5E1}.cq-opt.apply .cq-price{font-size:15px;color:#0B2545;text-decoration:underline}
