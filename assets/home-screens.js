@@ -110,11 +110,10 @@
   function levelCount(){ const g = levelGrid(); return g ? [...g.querySelectorAll('.lv-btn')].filter(b => !b.classList.contains('disabled') && b.style.display !== 'none').length : 0; }
   function levelHint(){
     const g = levelGrid(), n = levelCount();
-    if(n > 1) return 'Drag the dot or tap a level. Your price is at the bottom.' + (g.querySelector('.lv-btn.disabled') ? ' Higher limits are by application, below.' : '');
-    const lock = g ? [...g.querySelectorAll('.lv-btn.disabled')].length : 0;
+    if(n > 1) return 'Drag the dot or tap a level. Your price is at the bottom.';
     const b = g && [...g.querySelectorAll('.lv-btn')].find(x => !x.classList.contains('disabled') && x.style.display !== 'none');
     const lim = b && b.querySelector('.lv-limit') ? b.querySelector('.lv-limit').textContent.replace('/claim',' per claim').trim() : '';
-    return 'Because of your car\'s age and kilometres, one level of cover is available' + (lim && lim.indexOf('/') < 0 ? ' (' + lim + ')' : '') + '. Choose how long you want it for.' + (lock ? ' Higher limits are by application, below.' : '');
+    return 'Because of your car\'s age and kilometres, one level of cover is available' + (lim && lim.indexOf('/') < 0 ? ' (' + lim + ')' : '') + '. Choose how long you want it for.';
   }
 
   const SUBS = {
