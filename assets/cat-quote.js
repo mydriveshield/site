@@ -76,7 +76,21 @@ function levelOk(i){
   return true;
 }
 function overPublished(i){ var L = D.levels[i]; return (L.maxAge != null && age() > L.maxAge) || (L.maxKm != null && D.km && S.km > L.maxKm); }
-function applyFor(i){ S.mode = 'lead'; S.level = null; S.apply = i; track('apply_click', { category: D.key, level: D.levels[i].n }); go('who'); }
+// Just past what Aspire sells (one more year, 10% more on the reading). Only then do we mention the next level up, by email.
+var NEAR_AGE = 1, NEAR_KM = 1.1;
+function nearLimit(i){
+  var L = D.levels[i];
+  if(!L || levelOk(i)) return false;
+  return (L.maxAge == null || age() <= L.maxAge + AGE_OVER + NEAR_AGE) && (L.maxKm == null || !D.km || S.km <= Math.round(L.maxKm * KM_OVER * NEAR_KM));
+}
+function higherNote(up, top){
+  if(STAFF || !nearLimit(up)) return;
+  var U = 'Level ' + D.levels[up].n, T = top === null ? '' : 'Level ' + D.levels[top].n;
+  var what = S.year + ' ' + D.noun + (D.km ? ', ' + S.km.toLocaleString('en-AU') + ' ' + D.kmUnit : '');
+  var txt = 'Vehicle: ' + what + '\nMake and model:\n\nWhy I would like ' + D.product + ' ' + U + ':\n\n\nMy name and phone number:\n\n\nI understand ' + (T ? U + ' costs more than ' + T + ', and that ' : '') + 'Integrity may say no.';
+  h('<p class="cq-note cq-higher">' + (T ? '<b>You can buy ' + T + ' now.</b> ' : '') + 'Your ' + esc(D.noun) + ' is just outside ' + U + '. Integrity may consider it, but ' + (T ? U + ' costs more than ' + T + ' and ' : '') + 'approval isn\u2019t certain. If you\u2019d still like us to ask, email <a href="mailto:quotes@mydriveshield.com.au?subject=' + encodeURIComponent(U + ' request: ' + what) + '&amp;body=' + encodeURIComponent(txt) + '">quotes@mydriveshield.com.au</a> and tell us why.</p>');
+  body.querySelector('.cq-higher a').addEventListener('click', function(){ track('higher_level_email', { category: D.key, level: D.levels[up].n }); });
+}
 function overNote(i){ var L = D.levels[i], x = []; if(L.maxAge != null) x.push(L.maxAge + ' years'); if(L.maxKm != null && D.km) x.push(L.maxKm.toLocaleString('en-AU') + ' ' + D.kmUnit);
   return 'Just over the limit printed in the PDS (' + x.join(', ') + '). Integrity\u2019s system still accepts it, and we check before lodging.'; }
 function anyLevelOk(){ for(var i = 0; i < D.levels.length; i++) if(levelOk(i)) return true; return false; }
@@ -205,27 +219,24 @@ R.level = function(){
   var g = document.createElement('div'); g.className = 'cq-opts';
   var okIdx = [];
   D.levels.forEach(function(L, i){ if(levelOk(i)) okIdx.push(i); });
-  D.levels.forEach(function(L, i){
-    var ok = levelOk(i);
-    var from = Math.min.apply(null, D.price[S.band][i]);
-    var tag = i === okIdx[0] && okIdx.length > 1 ? 'Lowest price' : (i === okIdx[okIdx.length - 1] && okIdx.length > 1 ? 'Highest claim limit' : '');
-    var html = '<span class="cq-price">' + (ok ? 'From ' + money(from) : 'Apply') + '</span><b>Level ' + L.n + (tag ? ' · ' + tag : '') + '</b>' +
+  okIdx.forEach(function(i){
+    var L = D.levels[i], from = Math.min.apply(null, D.price[S.band][i]);
+    var tag = okIdx.length > 1 ? (i === okIdx[0] ? 'Lowest price' : (i === okIdx[okIdx.length - 1] ? 'Highest claim limit' : '')) : '';
+    var html = '<span class="cq-price">From ' + money(from) + '</span><b>Level ' + L.n + (tag ? ' · ' + tag : '') + '</b>' +
                '<span>' + esc(L.cap) + ', most payable per claim</span>' +
-               '<span>' + esc(ok ? (overPublished(i) ? overNote(i) : L.who) : 'By application. Your ' + D.noun + ' is over this level’s limits (' + L.who.toLowerCase() + '), so Integrity decides. Tap to apply, nothing is charged.') + '</span>';
-    g.appendChild(opt(html, (ok ? '' : 'apply') + (S.level === i ? ' sel' : ''), ok ? function(){ if(S.apply != null){ S.apply = null; S.mode = null; } S.level = i; go('term'); } : function(){ applyFor(i); }));
+               '<span>' + esc(overPublished(i) ? overNote(i) : L.who) + '</span>';
+    g.appendChild(opt(html, S.level === i ? 'sel' : '', function(){ S.level = i; go('term'); }));
   });
   body.appendChild(g);
   h('<p class="cq-note">Every level is the same warranty; the claim limit, who qualifies and the price change. Full part-by-part limits are on this page and in the <a href="' + D.pds + '" target="_blank" rel="noopener">PDS</a>.</p>');
+  higherNote(okIdx[okIdx.length - 1] + 1, okIdx[okIdx.length - 1]);
 };
 
 function renderOverLimit(){
-  q('This ' + D.noun + ' is over the limits', 'Based on your answers, it is outside the age' + (D.km ? ' or ' + D.kmWord : '') + ' limits for every level. You can still apply: Integrity decides each one.');
+  q('We can\u2019t offer this warranty for your ' + D.noun, 'Based on your answers, it is outside the age' + (D.km ? ' or ' + D.kmWord : '') + ' limits for every level.');
   h('<div class="cq-opts"></div>');
-  var g = body.querySelector('.cq-opts');
-  D.levels.forEach(function(L, i){
-    g.appendChild(opt('<span class="cq-price">Apply</span><b>Level ' + L.n + '</b><span>' + esc(L.cap) + ', most payable per claim. Integrity looks at your ' + esc(D.noun) + ' and decides. Nothing is charged now.</span>', 'apply', function(){ applyFor(i); }));
-  });
-  g.appendChild(opt('<b>Change my answers</b><span>Go back and check the year' + (D.km ? ' and ' + D.kmWord : '') + '.</span>', '', back));
+  body.querySelector('.cq-opts').appendChild(opt('<b>Change my answers</b><span>Go back and check the year' + (D.km ? ' and ' + D.kmWord : '') + '.</span>', '', back));
+  higherNote(0, null);
 }
 
 R.term = function(){
@@ -474,7 +485,7 @@ function openLink(){
 function leadPayload(extraNote){
   var p = price();
   var notes = ['CATEGORY CHECKOUT (' + D.name + ')',
-    S.level !== null ? 'Selected on site: ' + productLabel() + ' | Price shown: ' + money(p) + ' incl. GST' : (S.apply != null ? 'APPLY IN ASPIRE: Level ' + D.levels[S.apply].n + '. Outside the level criteria, use the APPLY button. No price was shown' : 'Over eligibility limits. Asked us to check what is possible'),
+    S.level !== null ? 'Selected on site: ' + productLabel() + ' | Price shown: ' + money(p) + ' incl. GST' : 'Over eligibility limits. Asked us to check what is possible',
     cap1(D.noun) + ': ' + S.asset.make + ' ' + S.asset.model + ', ' + S.year + (S.km !== null ? ', ' + S.km.toLocaleString('en-AU') + ' ' + D.kmUnit : '') + (S.asset.ident ? ', ' + D.idLabel + ': ' + S.asset.ident : ''),
     (S.asset.ew ? 'Manufacturer/dealer warranty: ' + (S.asset.ew === 'yes' ? 'yes, ends ' + startText(S.asset.ewEnd, 0) + ' (Integrity cover starts ' + startText(S.asset.ewEnd, 1) + ')' : S.asset.ew === 'no' ? 'no, ended' : 'not sure') : ''),
     (S.asset.company ? 'Company: ' + S.asset.company + (S.asset.abn ? ', ABN ' + S.asset.abn : '') : ''),
@@ -484,7 +495,7 @@ function leadPayload(extraNote){
     partner: { firstName: 'Website', lastName: 'Category checkout', email: 'info@mydriveshield.com.au', phone: '', company: 'mydriveshield.com.au' + location.pathname, type: 'website' },
     client: { firstName: S.who.first, lastName: S.who.last, email: S.who.email, phone: S.who.phone, state: S.asset.state, suburb: S.asset.suburb, postcode: S.asset.postcode, street: S.asset.street, preferredContact: 'phone', bestTime: '' },
     vehicle: { make: S.asset.make, model: S.asset.model, year: S.year, odo: S.km, category: D.key },
-    productInterest: (S.level !== null ? productLabel() : (S.apply != null ? 'APPLICATION (outside criteria): ' + D.name + ' Level ' + D.levels[S.apply].n : D.name + ' (over limits, review)')) ,
+    productInterest: (S.level !== null ? productLabel() : D.name + ' (over limits, review)') ,
     estimatedValue: p || null, notes: notes,
     consent: { marketingContact: true, privacy: true, timestamp: new Date().toISOString(), text: 'Customer asked to be contacted about this quote (category checkout).' },
     attribution: { page: location.pathname, referrer: document.referrer || '' },
@@ -493,7 +504,7 @@ function leadPayload(extraNote){
 }
 function renderLead(){
   var p = price();
-  q(p !== null ? 'Lock in ' + money(p) : 'Nearly done', p !== null ? 'We’ll call to confirm the details, send you the PDS and a secure pay link. Nothing is charged now.' : (S.apply != null ? 'We’ll ask Integrity about Level ' + D.levels[S.apply].n + ' for your ' + D.noun + ' and contact you with the answer. Nothing is charged now.' : 'We’ll check what’s possible and call you back within one business day.'));
+  q(p !== null ? 'Lock in ' + money(p) : 'Nearly done', p !== null ? 'We’ll call to confirm the details, send you the PDS and a secure pay link. Nothing is charged now.' : 'We’ll check what’s possible and call you back within one business day.');
   h((p !== null ? sumHtml() : '') +
     '<label class="cq-tick"><input type="checkbox" id="cq-ok"> You may contact me by phone, SMS or email about this quote.</label>' +
     '<div class="cq-err"></div><button class="cq-next" id="cq-send">' + (p !== null ? 'Lock in this price →' : 'Send →') + '</button>');
